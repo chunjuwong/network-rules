@@ -157,7 +157,7 @@ test.each(["stash", "flclash"] as const)("standalone %s", (client) => {
   for (const advanced of [true, false])
     for (const remote of ["", "https://example.invalid/beta"]) {
       const c = parse(gen({ client, mode: "profile", advanced, remote }).body);
-      expect(c.rules.at(-1)).toBe("MATCH,NR-Main");
+      expect(c.rules.at(-1)).toBe("MATCH,🌐 主代理");
       expect(c["proxy-groups"]).toHaveLength(advanced ? 4 : 1);
       for (const g of c["proxy-groups"])
         expect(c["proxy-providers"][g.use[0]]).toBeTruthy();
@@ -192,7 +192,7 @@ test("no implicit devices or broad matches in profile", () => {
     expect(doc.tun).toBeUndefined();
     expect(doc.dns).toBeUndefined();
     expect(doc.rules).not.toContain("DOMAIN-SUFFIX,cn,DIRECT");
-    expect(doc.rules).not.toContain("DOMAIN-SUFFIX,cloudfront.net,NR-Main");
+    expect(doc.rules).not.toContain("DOMAIN-SUFFIX,cloudfront.net,🌐 主代理");
     expect(doc.rules).not.toContain("DOMAIN-SUFFIX,ad.doubleclick.net,REJECT");
   }
 });

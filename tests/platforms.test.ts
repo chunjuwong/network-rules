@@ -20,12 +20,27 @@ for (const version of ["managed", "filtered"]) {
     expect(Object.keys(platforms).length).toBe(561);
     const selectors = doc["proxy-groups"];
     expect(selectors.length).toBe(585);
+    expect(selectors.map((g: any) => g.name)).toEqual([
+      "🌐 主代理",
+      ...strategies,
+      ...Object.keys(platforms),
+      "🌍 其他海外服务",
+      "🐟 漏网之鱼",
+    ]);
+    for (const group of selectors.filter((g: any) =>
+      Object.hasOwn(platforms, g.name),
+    )) {
+      expect(group.icon).toMatch(/^data:image\/svg\+xml;base64,/);
+      const svg = Buffer.from(group.icon.split(",")[1], "base64").toString();
+      expect(svg).toContain("<path");
+      expect(svg).not.toMatch(/href|<script|<text/);
+    }
     for (const [i, g] of selectors.entries()) {
       const s = stash["proxy-groups"][i];
       expect(s.name).toBe(g.name);
       expect(s["include-all"]).toBe(true);
       const path =
-        i === 0 ? [] : ["NR-Main", ...(platforms[g.name]?.via ?? [])];
+        i === 0 ? [] : ["🌐 主代理", ...(platforms[g.name]?.via ?? [])];
       expect(s.proxies ?? []).toEqual(path);
       expect(g.proxies).toEqual([...path, node.name]);
     }

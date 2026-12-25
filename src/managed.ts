@@ -1,4 +1,5 @@
-import { platformPolicy } from "./platforms.ts";
+import { badge } from "./badges.ts";
+import { platformPolicy, platforms } from "./platforms.ts";
 import { parse, stringify } from "yaml";
 import { generate, type Catalog, type Options } from "./engine.ts";
 
@@ -28,7 +29,7 @@ function nodesOnly(c: Record<string, any>, policy: Record<string, any>) {
       (n) =>
         typeof n !== "string" ||
         !n.trim() ||
-        /^(NR-Main|DIRECT|REJECT|REJECT-DROP|PASS|GLOBAL)$/i.test(n),
+        /^(🌐 主代理|DIRECT|REJECT|REJECT-DROP|PASS|GLOBAL)$/i.test(n),
     ) ||
     new Set(names).size !== names.length
   )
@@ -37,7 +38,7 @@ function nodesOnly(c: Record<string, any>, policy: Record<string, any>) {
   const reserved = new Set(selectors.map((g: any) => g.name));
   if (names.some((n) => reserved.has(n)))
     throw Error("Network Rules: node conflicts with selector");
-  const main: Record<string, unknown> = { name: "NR-Main", type: "select" };
+  const main: Record<string, unknown> = { name: "🌐 主代理", type: "select" };
   if (names.length) main.proxies = names;
   if (providers.length) main.use = providers;
   const result: Record<string, unknown> = {
@@ -80,7 +81,7 @@ export function managed(
   delete doc["proxy-groups"];
   if (enabled) {
     const before =
-      doc.rules.indexOf("IP-CIDR,1.0.0.1/32,NR-Main,no-resolve") + 1;
+      doc.rules.indexOf("IP-CIDR,1.0.0.1/32,🌐 主代理,no-resolve") + 1;
     if (!before) throw Error("Missing DNS routes");
     if (options.remote) {
       doc["rule-providers"]["nr-filter"] = {
@@ -99,6 +100,9 @@ export function managed(
       );
   }
   doc["proxy-groups"] = platformPolicy(doc, data.domestic, filter);
+  if (!stash)
+    for (const g of doc["proxy-groups"])
+      if (Object.hasOwn(platforms, g.name)) g.icon = badge(g.name);
   const header = options.remote
     ? ""
     : (options.notice || "")
@@ -108,7 +112,7 @@ export function managed(
   if (!stash)
     return (
       header +
-      "function main(config) {\n  return (" +
+      "// Telegram and Deno marks belong to their owners. Independent project. https://github.com/chunjuwong/network-rules/blob/main/docs/icons.md\nfunction main(config) {\n  return (" +
       nodesOnly.toString() +
       ")(config," +
       JSON.stringify(doc) +
@@ -117,10 +121,10 @@ export function managed(
   const content = stringify(
     {
       name: enabled ? "Network Rules · 托管过滤" : "Network Rules · 托管",
-      desc: "使用订阅节点，替换策略组、规则、DNS 和 hosts。请检查 NR-Main 已选中有效节点。",
+      desc: "使用订阅节点，替换策略组、规则、DNS 和 hosts。请检查 🌐 主代理 已选中有效节点。",
       ...doc,
       "proxy-groups": [
-        { name: "NR-Main", type: "select", "include-all": true },
+        { name: "🌐 主代理", type: "select", "include-all": true },
         ...doc["proxy-groups"].map((g: any) => ({ ...g, "include-all": true })),
       ],
       "rule-providers": doc["rule-providers"] || {},

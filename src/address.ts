@@ -44,7 +44,7 @@ export function lookupAddress(ip: string, data: Catalog, o: Options) {
     if (local.some(match)) return "本地地址 · 直连";
     const prefix = o.geo && data[six ? "ipv6" : "ipv4"].find(match);
     if (prefix) return prefix + " · 国内直连";
-    return o.mode === "profile" ? "未匹配 · NR-Main" : "未匹配 · 沿用原配置";
+    return o.mode === "profile" ? "未匹配 · 🌐 主代理" : "未匹配 · 沿用原配置";
   } catch {
     return "请填写有效的 IPv4 或 IPv6 地址";
   }

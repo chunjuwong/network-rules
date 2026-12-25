@@ -70,7 +70,7 @@ for (const chosen of ["first", "second"]) {
     server: host,
     port: n.port,
   }));
-  c["proxy-groups"] = [{ name: "NR-Main", type: "select", proxies: [chosen] }];
+  c["proxy-groups"] = [{ name: "🌐 主代理", type: "select", proxies: [chosen] }];
   c.dns.listen = host + ":" + port;
   c.dns["fake-ip-filter"] = ["+.example.org"];
   c["log-level"] = "warning";
@@ -101,7 +101,7 @@ for (const chosen of ["first", "second"]) {
     if (hits.size !== 1 || !hits.has(chosen))
       throw Error("No matching DoH connection: " + log.slice(0, 550));
     console.log(
-      "DoH via NR-Main ->",
+      "DoH via 🌐 主代理 ->",
       chosen,
       "verified (mock transport, no forwarding)",
     );
