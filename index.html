@@ -440,7 +440,7 @@ function refresh(){
 }
 document.addEventListener("input",refresh)
 el("save").onclick=()=>{try{const r=generate(data,options()),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([r.body],{type:"text/plain;charset=utf-8"}));a.download=r.file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);el("url").value="";el("error").textContent=""}catch(e){el("error").textContent=e.message}}
-if(base)for(const f of ["stash/network.stoverride","flclash/main.js","manifest.json"]){const a=document.createElement("a");a.href=base+"/"+f;a.textContent=f;el("links").append(a,document.createElement("br"))}
+if(base)for(const f of ["stash/managed.stoverride","flclash/managed.js","stash/filtered.stoverride","flclash/filtered.js","stash/network.stoverride","flclash/main.js","manifest.json"]){const a=document.createElement("a");a.href=base+"/"+f;a.textContent=f;el("links").append(a,document.createElement("br"))}
 refresh()
 </script>
 <script>
