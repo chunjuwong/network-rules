@@ -18,7 +18,7 @@ export function generate(data: Catalog, o: Options) {
   const stash = o.client === "stash",
     full = o.mode === "profile";
   const group = full
-    ? "NR-Main"
+    ? "🌐 主代理"
     : o.auto && !stash
       ? "__NR_EXIT__"
       : o.group.trim();

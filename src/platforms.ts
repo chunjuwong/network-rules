@@ -5,7 +5,7 @@ export const platforms: Record<string, Entry> = JSON.parse(
 );
 const overseas = "🌍 其他海外服务";
 const unknown = "🐟 漏网之鱼";
-const main = "NR-Main";
+const main = "🌐 主代理";
 export const strategies = [
   ...new Set(Object.values(platforms).flatMap((x) => x.via)),
 ];
@@ -16,10 +16,10 @@ export function platformPolicy(
 ) {
   const owners = new Map<string, string>();
   const groups = [
-    overseas,
-    unknown,
     ...strategies,
     ...Object.keys(platforms),
+    overseas,
+    unknown,
   ].map((name) => ({
     name,
     type: "select",
@@ -44,10 +44,10 @@ export function platformPolicy(
   const rules: string[] = doc.rules;
   const first = rules.findIndex(
     (r) =>
-      r === "RULE-SET,nr-global,NR-Main" ||
-      (r.startsWith("DOMAIN-SUFFIX,") && r.endsWith(",NR-Main")),
+      r === "RULE-SET,nr-global,🌐 主代理" ||
+      (r.startsWith("DOMAIN-SUFFIX,") && r.endsWith(",🌐 主代理")),
   );
-  if (first < 0 || rules.at(-1) !== "MATCH,NR-Main")
+  if (first < 0 || rules.at(-1) !== "MATCH,🌐 主代理")
     throw Error("Unexpected managed fallback");
   // Keep more specific services such as aws.amazon.com ahead of parent domains.
   const productRules = [...owners]
@@ -59,7 +59,7 @@ export function platformPolicy(
     ...rules
       .slice(first, -1)
       .map((r) =>
-        r.endsWith(",NR-Main") ? r.slice(0, -main.length) + overseas : r,
+        r.endsWith(",🌐 主代理") ? r.slice(0, -main.length) + overseas : r,
       ),
     "MATCH," + unknown,
   ];

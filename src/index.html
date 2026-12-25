@@ -58,9 +58,9 @@ function refresh(){
  el("autoBox").hidden=stash
  el("group").disabled=o.auto
  el("remoteBox").hidden=!base
- el("note").textContent=full?"请使用提供 proxies 列表的订阅。文件含私人链接，请勿上传。未匹配流量走 NR-Main，国内未收录域名也可能走代理。":"请从客户端复制策略组名。新增规则优先于多数原有规则，未命中时沿用原配置。"
+ el("note").textContent=full?"请使用提供 proxies 列表的订阅。文件含私人链接，请勿上传。未匹配流量走 🌐 主代理，国内未收录域名也可能走代理。":"请从客户端复制策略组名。新增规则优先于多数原有规则，未命中时沿用原配置。"
  if(o.auto)el("note").textContent="不依赖组名与排列顺序。自动识别失败时请取消勾选并手动指定，避免误选出口。"
- el("help").textContent=(full?"将 YAML 作为新本地配置导入，刷新 nodes，在 NR-Main 中选择节点。更换供应商时重新生成。":stash?"将 .stoverride 导入 Stash 覆写并启用，核对主出口参数。不要与同类覆写重复启用。":"在 FlClash 脚本管理中新建本地脚本，粘贴 main.js 全文，关联到原订阅并检查预览。保持规则模式。")+"\n先测国内站点、海外站点与局域网。异常时"+(full?"切回原配置。":"停用本次增强并重新加载订阅。")
+ el("help").textContent=(full?"将 YAML 作为新本地配置导入，刷新 nodes，在 🌐 主代理 中选择节点。更换供应商时重新生成。":stash?"将 .stoverride 导入 Stash 覆写并启用，核对主出口参数。不要与同类覆写重复启用。":"在 FlClash 脚本管理中新建本地脚本，粘贴 main.js 全文，关联到原订阅并检查预览。保持规则模式。")+"\n先测国内站点、海外站点与局域网。异常时"+(full?"切回原配置。":"停用本次增强并重新加载订阅。")
  el("save").textContent="下载 "+(full?o.client+".yaml":stash?"network.stoverride":"main.js")
  el("error").textContent=""
  const h=el("host").value.trim().toLowerCase().replace(/\.$/,"")
@@ -68,7 +68,7 @@ function refresh(){
  if(h.includes(":")||/^[0-9.]+$/.test(h)){el("result").textContent=window.lookupAddress(h,data,o);return}
  const keys=["privacy","ai","media","download",...Object.keys(data)]
  const k=keys.find(k=>!["ipv4","ipv6"].includes(k)&&(k!=="privacy"||o.privacy)&&data[k].some(d=>h===d||h.endsWith("."+d)))
- el("result").textContent=!/^[a-z0-9.-]+$/.test(h)?"请只输入域名":h==="local"||h.endsWith(".local")||h==="localhost"||h.endsWith(".localhost")||h==="home.arpa"||h.endsWith(".home.arpa")?"局域网 · 直连":!k?full?"未收录 · NR-Main":"未收录 · 沿用原配置":k+" · "+(k==="privacy"?"拒绝":k==="domestic"?"直连":full&&o.advanced&&["ai","media","download"].includes(k)?"NR-"+k:"主出口")
+ el("result").textContent=!/^[a-z0-9.-]+$/.test(h)?"请只输入域名":h==="local"||h.endsWith(".local")||h==="localhost"||h.endsWith(".localhost")||h==="home.arpa"||h.endsWith(".home.arpa")?"局域网 · 直连":!k?full?"未收录 · 🌐 主代理":"未收录 · 沿用原配置":k+" · "+(k==="privacy"?"拒绝":k==="domestic"?"直连":full&&o.advanced&&["ai","media","download"].includes(k)?"NR-"+k:"主出口")
 }
 document.addEventListener("input",refresh)
 el("save").onclick=()=>{try{const r=generate(data,options()),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([r.body],{type:"text/plain;charset=utf-8"}));a.download=r.file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);el("url").value="";el("error").textContent=""}catch(e){el("error").textContent=e.message}}

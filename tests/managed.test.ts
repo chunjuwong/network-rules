@@ -36,7 +36,7 @@ for (const name of ["managed", "filtered"]) {
     );
     expect(x.rules.at(-1)).toBe("MATCH,🐟 漏网之鱼");
     expect(x["proxy-groups"].slice(0, 1)).toEqual([
-      { name: "NR-Main", type: "select", proxies: ["A"] },
+      { name: "🌐 主代理", type: "select", proxies: ["A"] },
     ]);
     expect(apply(name, x)).toEqual(x);
     expect(sample.rules[1]).toBe("MATCH,REJECT");
@@ -90,7 +90,7 @@ test("fail closed for empty or colliding static node names", () => {
   for (const proxies of [
     [],
     [...nodes, ...nodes],
-    [{ name: "NR-Main" }],
+    [{ name: "🌐 主代理" }],
     [{ name: "bypass", type: "direct" }],
   ])
     expect(() => apply("managed", { proxies })).toThrow();
