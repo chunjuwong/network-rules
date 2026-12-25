@@ -21,8 +21,8 @@
 
 | 版本 | Stash · 点击安装远程覆写 | FlClash · 复制链接地址 |
 | --- | --- | --- |
-| **业务版 · 默认** | [一键安装业务版](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed.stoverride) · [备用 URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed.stoverride) | [业务版脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/managed.js) |
-| **过滤版 · 可选** | [一键安装过滤版](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered.stoverride) · [备用 URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered.stoverride) | [过滤版脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/filtered.js) |
+| **业务版 · 默认** | [一键安装业务版](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed.stoverride) · [备用 URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed.stoverride) | [Network Rules · 业务版](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E4%B8%9A%E5%8A%A1%E7%89%88.js) |
+| **过滤版 · 可选** | [一键安装过滤版](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered.stoverride) · [备用 URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered.stoverride) | [Network Rules · 过滤版](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88.js) |
 
 **业务版**适合日常使用、广告投放和交易。广告请求按正常规则分流。**过滤版**额外拒绝部分广告与遥测域名，可能影响归因、登录或支付回传。两版均不解密 HTTPS。
 
@@ -33,6 +33,8 @@
 3. 保持远程资源更新开启，首次手动刷新核对更新时间。[官方安装链接说明](https://stash.wiki/en/faq/url-schema)
 
 ### FlClash
+
+新导入时脚本按链接文件名显示为「Network Rules · 业务版」或「Network Rules · 过滤版」。旧链接继续更新。若想替换已保存的旧名称，可从上表重新导入，再把订阅关联切到同一版本的新脚本。
 
 1. 长按或右键复制上表脚本链接。在「脚本 → 添加 → 通过 URL 导入」粘贴并保存。不要把 JS 填入节点订阅框。
 2. 打开当前订阅的扩展，选择刚添加的脚本并应用。切到规则模式，在 `🌐 主代理` 选择节点。更换订阅后重新关联即可。
