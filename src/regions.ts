@@ -65,7 +65,7 @@ export const regions = hints.map((row) => {
   if (!["LA", "NO", "IN", "AT", "ID", "IT", "BE"].includes(code))
     latin.push(code);
   return {
-    name: flag + " " + title,
+    name: "🌐 地区｜" + flag + " " + title,
     pattern:
       flag +
       "|" +

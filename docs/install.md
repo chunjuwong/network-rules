@@ -25,6 +25,14 @@
 
 带地区版列出全部 50 个地区。主代理与地区组首项为 REJECT，选中会拒绝连接。某地区只有 REJECT 时请换组。不同地区的名称匹配可能重叠。切换版本后请重载并重新检查主代理。
 
+### 指定代理集
+
+自动引入没有显示节点时，可用下面的对应入口**替换**原覆写。只启用一份，无需其他模块。支持 [Stash 参数](https://stash.wiki/configuration/override) 的客户端会在本机保存参数。请使用可信来源，仅在 Stash 参数中填入供应商的 HTTPS Clash YAML 地址。该地址必须返回含顶层 proxies 的[代理集](https://stash.wiki/proxy-protocols/proxy-providers)，不支持网页、纯文本链接列表或只包含其他代理集的配置。
+
+[业务版](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-provider.stoverride) · [业务版带地区分组](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-regions-provider.stoverride) · [过滤版](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-provider.stoverride) · [过滤版带地区分组](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-regions-provider.stoverride)
+
+更新 nr-user-nodes，展开主代理检查是否出现真实节点。地区组名例如 **🌐 地区｜🇺🇸 美国**，组内节点例如 **🇺🇸 美国家宽 02**。首次启用先在地区内选择实际节点，再设置主代理。若代理集下载失败或只出现 DIRECT 或 REJECT，请停用覆写并恢复原配置。不要分享展开参数后的配置。
+
 ## FlClash
 
 复制下列一个链接，添加远程脚本，在对应订阅中关联该脚本并刷新。[脚本选择逻辑](https://github.com/concord-net/FlClash/blob/v0.9.7/lib/common/recipe.dart#L136-L154)

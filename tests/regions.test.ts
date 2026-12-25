@@ -32,6 +32,8 @@ const names = [
   "澳门 02",
   "🇭🇰 香港",
   "RUSSIA",
+  "🇺🇸 美国家宽 02",
+  "🌐 地区｜🇭🇰 香港",
   "LA",
 ];
 const run = (version: string, c: any) =>
@@ -56,15 +58,17 @@ for (const [version, base] of [
     expect(tail.flatMap((g: any) => g.proxies).sort()).toEqual(
       [...names].sort(),
     );
-    expect(tail.find((g: any) => g.name === "🇭🇰 香港 · 分组").proxies).toEqual([
-      names[0],
-      names[7],
-    ]);
+    expect(
+      tail.find((g: any) => g.name === "🌐 地区｜🇭🇰 香港 · 分组").proxies,
+    ).toEqual([names[0], names[7], names[10]]);
+    expect(
+      tail.find((g: any) => g.name === "🌐 地区｜🇺🇸 美国").proxies,
+    ).toContain("🇺🇸 美国家宽 02");
     expect(tail.at(-1).proxies).toEqual(["火星", "SG / JP", "LA"]);
-    expect(tail.some((g: any) => g.name === "🇮🇳 印度")).toBe(false);
+    expect(tail.some((g: any) => g.name === "🌐 地区｜🇮🇳 印度")).toBe(false);
     expect(groups[0].proxies[0]).toBe(names[0]);
     for (const g of groups.slice(0, 585)) {
-      expect(g.proxies).toContain("🇯🇵 日本");
+      expect(g.proxies).toContain("🌐 地区｜🇯🇵 日本");
       expect(g.proxies).toContain(names[0]);
     }
     expect(run(name, out)).toEqual(out);
