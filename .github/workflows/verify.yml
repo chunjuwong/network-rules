@@ -1,0 +1,101 @@
+name: Verify and distribute
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: 发布渠道
+        type: choice
+        options: [check, beta, release]
+        default: check
+      version:
+        description: 稳定版本（例如 v1.0.0）
+        type: string
+      accepted:
+        description: 已验证同一提交的 Beta 下载、设备加载、连通性及回退
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24.24.0
+      - run: npm install -g pnpm@11.25.0 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm check && pnpm build && pnpm test
+      - name: Validate both core targets
+        run: |
+          curl -fLsS --retry 2 'https://github.com/concord-net/concord/releases/download/v0.1.1%2B3/concord-v0.1.1.3-x86_64-unknown-linux-gnu' -o "$RUNNER_TEMP/concord"
+          echo "99494c8e2e63b7ffae1751477dd5ea1575e3290777be8824089998cd4cac9369  $RUNNER_TEMP/concord" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/concord"
+          CONCORD="$RUNNER_TEMP/concord" node src/core.ts
+      - name: Test channel builds
+        env:
+          CHANNEL: beta
+        run: |
+          pnpm build && pnpm test
+          cp dist/manifest.json "$RUNNER_TEMP/expected"
+          pnpm build
+          cmp dist/manifest.json "$RUNNER_TEMP/expected"
+          CHANNEL= pnpm build
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: network-rules-offline
+          path: dist/
+      - if: github.event_name == 'schedule'
+        run: node src/verify.ts release
+  distribute:
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && (inputs.channel == 'beta' || (inputs.channel == 'release' && inputs.accepted))
+    concurrency: distribution
+    environment: ${{ inputs.channel }}
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24.24.0
+      - run: npm install -g pnpm@11.25.0 --ignore-scripts && pnpm install --frozen-lockfile --ignore-scripts
+      - run: bash scripts/publish.sh
+        env:
+          CHANNEL: ${{ inputs.channel }}
+          VERSION: ${{ inputs.version }}
+          EXPECTED_ID: ${{ vars.NETWORK_RULES_REPOSITORY_ID }}
+          ACTUAL_ID: ${{ github.repository_id }}
+  pages:
+    needs: distribute
+    if: inputs.channel == 'release' && vars.NETWORK_RULES_PAGES == 'true'
+    runs-on: ubuntu-latest
+    environment: github-pages
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: release
+          persist-credentials: false
+      - name: Check accepted source
+        env:
+          ACCEPTED_SOURCE: ${{ github.sha }}
+        run: node -e "if(require('./manifest.json').source !== process.env.ACCEPTED_SOURCE) process.exit(1)"
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: .
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e

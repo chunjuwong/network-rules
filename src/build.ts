@@ -1,0 +1,161 @@
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname } from "node:path";
+import { createHash } from "node:crypto";
+import { parse, stringify } from "yaml";
+import * as v from "valibot";
+import { generate, type Catalog, type Options } from "./engine.ts";
+const raw = v.parse(
+  v.record(v.string(), v.string()),
+  parse(readFileSync("src/catalog.yaml", "utf8")),
+);
+const data: Catalog = {},
+  seen = new Map<string, string>();
+for (const [key, line] of Object.entries(raw)) {
+  if (!/^[a-z]+$/.test(key)) throw Error(key);
+  data[key] = line.trim().toLowerCase().split(/\s+/).sort();
+  for (const d of data[key]) {
+    if (
+      !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(d) ||
+      seen.has(d) ||
+      d.length > 253
+    )
+      throw Error("invalid or duplicate " + d);
+    seen.set(d, key);
+  }
+}
+for (const [d, k] of seen)
+  for (const [parent, key] of seen) {
+    if (
+      d.endsWith("." + parent) &&
+      key !== k &&
+      (["privacy", "domestic"].includes(k) ||
+        ["privacy", "domestic"].includes(key))
+    )
+      throw Error("target conflict " + d);
+  }
+const files: Record<string, string> = {};
+function put(path: string, s: string) {
+  if (!s.endsWith("\n")) s += "\n";
+  if (
+    Buffer.byteLength(s) > 500000 ||
+    /PRIVATE KEY|gh[pousr]_\w{20}|github_pat_|[?&](token|key|auth)=|\b[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}\b/i.test(
+      s,
+    )
+  )
+    throw Error("unsafe file " + path);
+  if (/\.(yaml|stoverride)$/.test(path)) parse(s);
+  mkdirSync(dirname("dist/" + path), { recursive: true });
+  writeFileSync("dist/" + path, s);
+  files[path] = createHash("sha256").update(s).digest("hex");
+}
+const global = Object.entries(data)
+  .filter(([k]) => !["domestic", "privacy"].includes(k))
+  .flatMap(([, ds]) => ds);
+for (const [k, ds] of Object.entries({
+  ...data,
+  direct: data.domestic,
+  global,
+}))
+  put("rules/" + k + ".yaml", stringify({ payload: ds.map((d) => "+." + d) }));
+const repo = process.env.GITHUB_REPOSITORY,
+  ref = process.env.CHANNEL;
+if (
+  ref &&
+  (!repo ||
+    !/^[-\w.]+\/[-\w.]+$/.test(repo) ||
+    !/^(release|beta|v\d+\.\d+\.\d+(?:-beta\.\d+)?)$/.test(ref))
+)
+  throw Error("invalid repository or channel");
+const base = ref ? "https://raw.githubusercontent.com/" + repo + "/" + ref : "";
+const opts: Options = {
+  client: "stash",
+  mode: "overlay",
+  group: "PROXY",
+  url: "https://example.invalid/nodes",
+  privacy: false,
+  advanced: false,
+  dns: false,
+  wifi: false,
+  geo: false,
+  remote: base,
+};
+for (const client of ["stash", "flclash"] as const)
+  for (const mode of ["overlay", "profile"] as const) {
+    const { body, file } = generate(data, { ...opts, client, mode });
+    put(client + "/" + (mode === "profile" ? "template-" : "") + file, body);
+  }
+for (const k of ["domestic", "global", "privacy"]) {
+  const domains = k === "global" ? global : data[k];
+  const lines = domains.map(
+    (d) =>
+      "DOMAIN-SUFFIX," +
+      d +
+      "," +
+      (k === "global"
+        ? "$" + "{args.exit}"
+        : k === "privacy"
+          ? "REJECT"
+          : "DIRECT"),
+  );
+  put(
+    "stash/" + k + ".stoverride",
+    stringify({
+      name: "Network Rules " + k,
+      ...(k === "global"
+        ? {
+            "arguments-version": 1,
+            arguments: {
+              exit: { type: "input", title: "主出口策略组", default: "PROXY" },
+            },
+          }
+        : {}),
+      rules: lines,
+    }),
+  );
+}
+const dns = parse(generate(data, { ...opts, dns: true }).body).dns;
+put(
+  "stash/dns.stoverride",
+  stringify({ name: "Network Rules DNS", dns }).replace(
+    /nameserver:\n/g,
+    "nameserver: #!replace\n",
+  ),
+);
+const page = readFileSync("src/index.html", "utf8")
+  .replace("/*ENGINE*/", () => generate.toString())
+  .replace("/*DATA*/", () => JSON.stringify(data))
+  .replace("/*BASE*/", () => JSON.stringify(base));
+const { rolldown } = await import("rolldown");
+const bundle = await rolldown({ input: "src/import.ts", platform: "browser" });
+const { output } = await bundle.generate({ format: "iife", minify: true });
+await bundle.close();
+const license = readFileSync("node_modules/yaml/LICENSE", "utf8").replaceAll(
+  "\r",
+  "",
+);
+put(
+  "index.html",
+  page.replace(
+    "</script></html>",
+    () =>
+      "</script>\n<script>\n/*! " +
+      license +
+      " */\n" +
+      output[0].code +
+      "\n</script></html>",
+  ),
+);
+put(
+  "manifest.json",
+  JSON.stringify(
+    {
+      count: seen.size,
+      channel: ref || "offline",
+      source: process.env.GITHUB_SHA || "local",
+      files,
+    },
+    null,
+    2,
+  ),
+);
+console.log(seen.size, "domains,", Object.keys(files).length, "files");
