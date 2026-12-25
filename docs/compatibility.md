@@ -5,3 +5,7 @@
 [FlClash v0.9.7](https://github.com/concord-net/FlClash/releases/tag/v0.9.7) 固定 [Concord 子模块](https://github.com/concord-net/concord/blob/75f4014f32e149732979cf167485820199263400/docs/compatibility.md)。独立检查程序 v0.1.1+3 的加载通过不能代替应用内合并测试。缺失组或不合法规则可导致配置拒绝，个别节点也可能被内核隔离。
 
 DNS 选项使用 Cloudflare IP 形式 DoH，将命中国内域名集合和节点域名的查询交给国内公共解析器。可能公开解析查询，且 DoH 在某些网络不可达。FlClash 开启此项会启用 Fake-IP。没有自动验证 DNS 和业务出口一致。Stash 使用 follow-rule，Concord 使用 respect-rules。两端将 Cloudflare 两个地址的 /32 指向主组，国内解析器地址直连。后者是明文 DNS，非加密出口。地址规则还会影响直访这四个地址的其他协议。使用负载均衡、独立分组、系统 DNS、浏览器 DoH 或应用内 DNS 时无法推断同一公网出口。若需一致性请选择固定节点并让所有组跟随主组。
+
+## 远程托管
+
+[Stash 覆写合并](https://stash.wiki/configuration/override)使用 #!replace，[策略组](https://stash.wiki/proxy-protocols/proxy-groups)支持 include-all，空组可能直连。FlClash v0.9.7 支持[脚本 URL 导入](https://github.com/concord-net/FlClash/blob/v0.9.7/lib/views/config/scripts.dart)，[资源设置](https://github.com/concord-net/FlClash/blob/v0.9.7/lib/views/resources.dart)的自动更新控制[到期脚本刷新](https://github.com/concord-net/FlClash/blob/v0.9.7/lib/providers/actions/resources.dart)。这些是文档与源码依据，未实测后台定时更新。托管模式重置 DNS，不继承任意订阅自定义 Fake-IP 例外，需要此类例外请使用增强模式。

@@ -58,6 +58,46 @@ try {
           count++;
         }
       }
+  for (const file of ["managed", "filtered"]) {
+    const script = readFileSync("dist/flclash/" + file + ".js", "utf8");
+    for (const c of [
+      {
+        proxies: [
+          { name: "Example", type: "socks5", server: "127.0.0.1", port: 1081 },
+        ],
+        rules: ["MATCH,REJECT"],
+      },
+      {
+        "proxy-providers": {
+          nodes: {
+            type: "http",
+            url: "https://example.invalid/nodes",
+            path: "./providers/nodes.yaml",
+            interval: 86400,
+          },
+        },
+      },
+    ]) {
+      const built = runInNewContext(
+        script + "\nmain(c)",
+        { c },
+        { timeout: 3000 },
+      );
+      const path = join(dir, "managed.yaml");
+      writeFileSync(path, stringify(built));
+      for (const flags of [[], ["--android"]]) {
+        const r = JSON.parse(
+          execFileSync(
+            process.env.CONCORD || "concord",
+            ["-t", "-c", path, ...flags],
+            { encoding: "utf8" },
+          ),
+        );
+        if (r.warnings.length) throw Error(JSON.stringify(r));
+        count++;
+      }
+    }
+  }
   console.log(count, "Concord checks passed");
 } finally {
   rmSync(dir, { recursive: true, force: true });
