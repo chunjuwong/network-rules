@@ -1,0 +1,4794 @@
+name: Network Rules · 托管过滤
+desc: 使用订阅节点，替换策略组、规则、DNS 和 hosts。请检查 NR-Main 已选中有效节点。
+mode: rule
+rule-providers: #!replace
+  nr-global:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/chunjuwong/network-rules/v0.0.1/rules/global.yaml
+    interval: 86400
+  nr-direct:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/chunjuwong/network-rules/v0.0.1/rules/direct.yaml
+    interval: 86400
+  nr-cn-ipv4:
+    type: http
+    behavior: ipcidr
+    url: https://raw.githubusercontent.com/chunjuwong/network-rules/v0.0.1/rules/ipv4.yaml
+    interval: 86400
+  nr-cn-ipv6:
+    type: http
+    behavior: ipcidr
+    url: https://raw.githubusercontent.com/chunjuwong/network-rules/v0.0.1/rules/ipv6.yaml
+    interval: 86400
+  nr-filter:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/chunjuwong/network-rules/v0.0.1/rules/filter.yaml
+    interval: 86400
+dns: #!replace
+  follow-rule: true
+  nameserver:
+    - https://1.1.1.1/dns-query
+    - https://1.0.0.1/dns-query
+  proxy-server-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver-policy:
+    rule-set:nr-direct:
+      - 223.5.5.5
+      - 119.29.29.29
+rules: #!replace
+  - DOMAIN-SUFFIX,local,DIRECT
+  - DOMAIN-SUFFIX,localhost,DIRECT
+  - DOMAIN-SUFFIX,home.arpa,DIRECT
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
+  - IP-CIDR6,::1/128,DIRECT,no-resolve
+  - IP-CIDR6,fc00::/7,DIRECT,no-resolve
+  - IP-CIDR6,fe80::/10,DIRECT,no-resolve
+  - IP-CIDR6,ff00::/8,DIRECT,no-resolve
+  - IP-CIDR,223.5.5.5/32,DIRECT,no-resolve
+  - IP-CIDR,119.29.29.29/32,DIRECT,no-resolve
+  - IP-CIDR,1.1.1.1/32,NR-Main,no-resolve
+  - IP-CIDR,1.0.0.1/32,NR-Main,no-resolve
+  - RULE-SET,nr-filter,REJECT
+  - DOMAIN-SUFFIX,tiktokcdn-us.com.edgesuite.net,TikTok
+  - DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net,OpenAI
+  - DOMAIN-SUFFIX,northwestregisteredagent.com,Northwest Registered Agent
+  - DOMAIN-SUFFIX,tiktokcdn.com.akamaized.net,TikTok
+  - DOMAIN-SUFFIX,tiktokcdn.com.edgesuite.net,TikTok
+  - DOMAIN-SUFFIX,canadapost-postescanada.ca,Canada Post
+  - DOMAIN-SUFFIX,tiktokv.com.edgesuite.net,TikTok
+  - DOMAIN-SUFFIX,confluence.atlassian.com,Confluence
+  - DOMAIN-SUFFIX,tiktokv.com.edgekey.net,TikTok
+  - DOMAIN-SUFFIX,pubmed.ncbi.nlm.nih.gov,PubMed
+  - DOMAIN-SUFFIX,interactivebrokers.com,IBKR
+  - DOMAIN-SUFFIX,dropboxusercontent.com,Dropbox
+  - DOMAIN-SUFFIX,googleusercontent.com,Google
+  - DOMAIN-SUFFIX,tiktokglobalshopv.com,TikTok
+  - DOMAIN-SUFFIX,discordactivities.com,Discord
+  - DOMAIN-SUFFIX,protonusercontent.com,Proton
+  - DOMAIN-SUFFIX,chatgpt.livekit.cloud,OpenAI
+  - DOMAIN-SUFFIX,claudeusercontent.com,Anthropic
+  - DOMAIN-SUFFIX,githubusercontent.com,GitHub
+  - DOMAIN-SUFFIX,quickbooks.intuit.com,QuickBooks
+  - DOMAIN-SUFFIX,google-analytics.com,Google
+  - DOMAIN-SUFFIX,googleadservices.com,Google
+  - DOMAIN-SUFFIX,googletagmanager.com,Google
+  - DOMAIN-SUFFIX,youtube-nocookie.com,Google
+  - DOMAIN-SUFFIX,twittercommunity.com,X
+  - DOMAIN-SUFFIX,claudemcpcontent.com,Anthropic
+  - DOMAIN-SUFFIX,harborcompliance.com,Harbor Compliance
+  - DOMAIN-SUFFIX,microsoftonline.com,Microsoft
+  - DOMAIN-SUFFIX,claudemcpclient.com,Anthropic
+  - DOMAIN-SUFFIX,cricketwireless.com,Cricket Wireless
+  - DOMAIN-SUFFIX,play.geforcenow.com,NVIDIA GeForce NOW
+  - DOMAIN-SUFFIX,googleweblight.com,Google
+  - DOMAIN-SUFFIX,apple-cloudkit.com,Apple
+  - DOMAIN-SUFFIX,microsoftazure.com,Microsoft
+  - DOMAIN-SUFFIX,whispersystems.org,Signal
+  - DOMAIN-SUFFIX,oaiusercontent.com,OpenAI
+  - DOMAIN-SUFFIX,cjdropshipping.com,CJdropshipping
+  - DOMAIN-SUFFIX,jira.atlassian.com,Jira
+  - DOMAIN-SUFFIX,steamcommunity.com,Steam
+  - DOMAIN-SUFFIX,keepersecurity.com,Keeper
+  - DOMAIN-SUFFIX,bandainamcoent.com,Bandai Namco
+  - DOMAIN-SUFFIX,washingtonpost.com,The Washington Post
+  - DOMAIN-SUFFIX,springernature.com,Springer Nature
+  - DOMAIN-SUFFIX,windowsupdate.com,Microsoft
+  - DOMAIN-SUFFIX,tiktokrow-cdn.com,TikTok
+  - DOMAIN-SUFFIX,tiktokstaticb.com,TikTok
+  - DOMAIN-SUFFIX,discordstatus.com,Discord
+  - DOMAIN-SUFFIX,zohowebstatic.com,Zoho
+  - DOMAIN-SUFFIX,relay.firefox.com,Firefox Relay
+  - DOMAIN-SUFFIX,githubcopilot.com,GitHub
+  - DOMAIN-SUFFIX,githubpreview.dev,GitHub
+  - DOMAIN-SUFFIX,githubsupport.com,GitHub
+  - DOMAIN-SUFFIX,shopifystatus.com,Shopify
+  - DOMAIN-SUFFIX,paypalobjects.com,PayPal
+  - DOMAIN-SUFFIX,paramountplus.com,Paramount+
+  - DOMAIN-SUFFIX,stackoverflow.com,Stack Overflow
+  - DOMAIN-SUFFIX,post.japanpost.jp,Japan Post
+  - DOMAIN-SUFFIX,discoveryplus.com,Discovery+
+  - DOMAIN-SUFFIX,rockstargames.com,Rockstar Games
+  - DOMAIN-SUFFIX,sciencedirect.com,ScienceDirect
+  - DOMAIN-SUFFIX,microsoft365.com,Microsoft
+  - DOMAIN-SUFFIX,visualstudio.com,Microsoft
+  - DOMAIN-SUFFIX,portal.azure.com,Microsoft
+  - DOMAIN-SUFFIX,cdninstagram.com,Meta
+  - DOMAIN-SUFFIX,tiktok-minis.com,TikTok
+  - DOMAIN-SUFFIX,tiktokcdn-eu.com,TikTok
+  - DOMAIN-SUFFIX,tiktokcdn-us.com,TikTok
+  - DOMAIN-SUFFIX,tiktokeu-cdn.com,TikTok
+  - DOMAIN-SUFFIX,media-amazon.com,Amazon
+  - DOMAIN-SUFFIX,twitteroauth.com,X
+  - DOMAIN-SUFFIX,redditstatic.com,Reddit
+  - DOMAIN-SUFFIX,cdn-telegram.org,Telegram
+  - DOMAIN-SUFFIX,telegram-cdn.org,Telegram
+  - DOMAIN-SUFFIX,protonstatus.com,Proton
+  - DOMAIN-SUFFIX,forwardemail.net,Forward Email
+  - DOMAIN-SUFFIX,github.community,GitHub
+  - DOMAIN-SUFFIX,githubassets.com,GitHub
+  - DOMAIN-SUFFIX,githubstatus.com,GitHub
+  - DOMAIN-SUFFIX,pythonhosted.org,PyPI
+  - DOMAIN-SUFFIX,cloud.oracle.com,Oracle Cloud
+  - DOMAIN-SUFFIX,digitalocean.com,DigitalOcean
+  - DOMAIN-SUFFIX,privateemail.com,Namecheap
+  - DOMAIN-SUFFIX,shopifycloud.com,Shopify
+  - DOMAIN-SUFFIX,stripeassets.com,Stripe
+  - DOMAIN-SUFFIX,steamcontent.com,Steam
+  - DOMAIN-SUFFIX,steampowered.com,Steam
+  - DOMAIN-SUFFIX,unrealengine.com,Epic Games
+  - DOMAIN-SUFFIX,browserleaks.com,BrowserLeaks
+  - DOMAIN-SUFFIX,lycamobile.co.uk,Lyca Mobile UK
+  - DOMAIN-SUFFIX,mercadolibre.com,Mercado Libre
+  - DOMAIN-SUFFIX,buymeacoffee.com,Buy Me a Coffee
+  - DOMAIN-SUFFIX,lemonsqueezy.com,Lemon Squeezy
+  - DOMAIN-SUFFIX,sproutsocial.com,Sprout Social
+  - DOMAIN-SUFFIX,surveymonkey.com,SurveyMonkey
+  - DOMAIN-SUFFIX,researchgate.net,ResearchGate
+  - DOMAIN-SUFFIX,googlevideo.com,Google
+  - DOMAIN-SUFFIX,ttoverseaus.net,TikTok
+  - DOMAIN-SUFFIX,mastodon.social,Mastodon
+  - DOMAIN-SUFFIX,postmarkapp.com,Postmark
+  - DOMAIN-SUFFIX,ultramobile.com,Ultra Mobile
+  - DOMAIN-SUFFIX,claudepages.dev,Anthropic
+  - DOMAIN-SUFFIX,letsencrypt.org,Let's Encrypt
+  - DOMAIN-SUFFIX,woocommerce.com,WooCommerce
+  - DOMAIN-SUFFIX,bigcommerce.com,BigCommerce
+  - DOMAIN-SUFFIX,tradingview.com,TradingView
+  - DOMAIN-SUFFIX,shipstation.com,ShipStation
+  - DOMAIN-SUFFIX,crunchyroll.com,Crunchyroll
+  - DOMAIN-SUFFIX,playstation.com,PlayStation
+  - DOMAIN-SUFFIX,dnsleaktest.com,DNSLeakTest
+  - DOMAIN-SUFFIX,sourcegraph.com,Sourcegraph
+  - DOMAIN-SUFFIX,planetscale.com,PlanetScale
+  - DOMAIN-SUFFIX,squarespace.com,Squarespace
+  - DOMAIN-SUFFIX,square-enix.com,Square Enix
+  - DOMAIN-SUFFIX,theguardian.com,The Guardian
+  - DOMAIN-SUFFIX,asia.nikkei.com,Nikkei Asia
+  - DOMAIN-SUFFIX,khanacademy.org,Khan Academy
+  - DOMAIN-SUFFIX,tripadvisor.com,Tripadvisor
+  - DOMAIN-SUFFIX,deliveroo.co.uk,Deliveroo
+  - DOMAIN-SUFFIX,googleapis.com,Google
+  - DOMAIN-SUFFIX,googleblog.com,Google
+  - DOMAIN-SUFFIX,googlemail.com,Google
+  - DOMAIN-SUFFIX,googleplay.com,Google
+  - DOMAIN-SUFFIX,tik-tokapi.com,TikTok
+  - DOMAIN-SUFFIX,tiktok-row.net,TikTok
+  - DOMAIN-SUFFIX,tiktokminis.us,TikTok
+  - DOMAIN-SUFFIX,tiktokshop.com,TikTok
+  - DOMAIN-SUFFIX,tiktokvapp.com,TikTok
+  - DOMAIN-SUFFIX,primevideo.com,Amazon
+  - DOMAIN-SUFFIX,lemon8-app.com,Lemon8
+  - DOMAIN-SUFFIX,discordapp.com,Discord
+  - DOMAIN-SUFFIX,discordapp.net,Discord
+  - DOMAIN-SUFFIX,protonmail.com,Proton
+  - DOMAIN-SUFFIX,protonmail.net,Proton
+  - DOMAIN-SUFFIX,zohopublic.com,Zoho
+  - DOMAIN-SUFFIX,zohostatic.com,Zoho
+  - DOMAIN-SUFFIX,purelymail.com,Purelymail
+  - DOMAIN-SUFFIX,simplelogin.co,SimpleLogin
+  - DOMAIN-SUFFIX,simplelogin.io,SimpleLogin
+  - DOMAIN-SUFFIX,oaistatsig.com,OpenAI
+  - DOMAIN-SUFFIX,huggingface.co,Hugging Face
+  - DOMAIN-SUFFIX,midjourney.com,Midjourney
+  - DOMAIN-SUFFIX,dependabot.com,GitHub
+  - DOMAIN-SUFFIX,githubnext.com,GitHub
+  - DOMAIN-SUFFIX,aws.amazon.com,AWS
+  - DOMAIN-SUFFIX,cloudflare.com,Cloudflare
+  - DOMAIN-SUFFIX,shopifycdn.com,Shopify
+  - DOMAIN-SUFFIX,shopifysvc.com,Shopify
+  - DOMAIN-SUFFIX,aliexpress.com,AliExpress
+  - DOMAIN-SUFFIX,stripe.network,Stripe
+  - DOMAIN-SUFFIX,worldfirst.com,WorldFirst
+  - DOMAIN-SUFFIX,auspost.com.au,Australia Post
+  - DOMAIN-SUFFIX,similarweb.com,Similarweb
+  - DOMAIN-SUFFIX,slack-edge.com,Slack
+  - DOMAIN-SUFFIX,nflxsearch.net,Netflix
+  - DOMAIN-SUFFIX,disneyplus.com,Disney+
+  - DOMAIN-SUFFIX,soundcloud.com,SoundCloud
+  - DOMAIN-SUFFIX,mailersend.com,MailerSend
+  - DOMAIN-SUFFIX,mailerlite.com,MailerLite
+  - DOMAIN-SUFFIX,mintmobile.com,Mint Mobile
+  - DOMAIN-SUFFIX,vodafone.co.uk,Vodafone UK
+  - DOMAIN-SUFFIX,codesandbox.io,CodeSandbox
+  - DOMAIN-SUFFIX,chocolatey.org,Chocolatey
+  - DOMAIN-SUFFIX,salesforce.com,Salesforce
+  - DOMAIN-SUFFIX,freshbooks.com,FreshBooks
+  - DOMAIN-SUFFIX,yunexpress.com,YunExpress
+  - DOMAIN-SUFFIX,smartsheet.com,Smartsheet
+  - DOMAIN-SUFFIX,lucidchart.com,Lucidchart
+  - DOMAIN-SUFFIX,excalidraw.com,Excalidraw
+  - DOMAIN-SUFFIX,wetransfer.com,WeTransfer
+  - DOMAIN-SUFFIX,curseforge.com,CurseForge
+  - DOMAIN-SUFFIX,skillshare.com,Skillshare
+  - DOMAIN-SUFFIX,whatismyip.com,WhatIsMyIP
+  - DOMAIN-SUFFIX,skyscanner.net,Skyscanner
+  - DOMAIN-SUFFIX,freelancer.com,Freelancer.com
+  - DOMAIN-SUFFIX,google.com.hk,Google
+  - DOMAIN-SUFFIX,google.com.tw,Google
+  - DOMAIN-SUFFIX,recaptcha.net,Google
+  - DOMAIN-SUFFIX,microsoft.com,Microsoft
+  - DOMAIN-SUFFIX,minecraft.net,Microsoft
+  - DOMAIN-SUFFIX,office365.com,Microsoft
+  - DOMAIN-SUFFIX,instagram.com,Meta
+  - DOMAIN-SUFFIX,messenger.com,Meta
+  - DOMAIN-SUFFIX,tiktokcdn.com,TikTok
+  - DOMAIN-SUFFIX,ttlivecdn.com,TikTok
+  - DOMAIN-SUFFIX,ttwstatic.com,TikTok
+  - DOMAIN-SUFFIX,tweetdeck.com,X
+  - DOMAIN-SUFFIX,pinterest.com,Pinterest
+  - DOMAIN-SUFFIX,discord.media,Discord
+  - DOMAIN-SUFFIX,line-apps.com,LINE
+  - DOMAIN-SUFFIX,protonmail.ch,Proton
+  - DOMAIN-SUFFIX,protonvpn.com,Proton
+  - DOMAIN-SUFFIX,protonvpn.net,Proton
+  - DOMAIN-SUFFIX,startmail.com,StartMail
+  - DOMAIN-SUFFIX,mailfence.com,Mailfence
+  - DOMAIN-SUFFIX,mailchimp.com,Mailchimp
+  - DOMAIN-SUFFIX,bitwarden.com,Bitwarden
+  - DOMAIN-SUFFIX,1password.com,1Password
+  - DOMAIN-SUFFIX,oaistatic.com,OpenAI
+  - DOMAIN-SUFFIX,searchgpt.com,OpenAI
+  - DOMAIN-SUFFIX,anthropic.com,Anthropic
+  - DOMAIN-SUFFIX,perplexity.ai,Perplexity
+  - DOMAIN-SUFFIX,openrouter.ai,OpenRouter
+  - DOMAIN-SUFFIX,replicate.com,Replicate
+  - DOMAIN-SUFFIX,elevenlabs.io,ElevenLabs
+  - DOMAIN-SUFFIX,githubapp.com,GitHub
+  - DOMAIN-SUFFIX,bitbucket.org,Bitbucket
+  - DOMAIN-SUFFIX,kubernetes.io,Kubernetes
+  - DOMAIN-SUFFIX,jetbrains.com,JetBrains
+  - DOMAIN-SUFFIX,rust-lang.org,Rust
+  - DOMAIN-SUFFIX,amazonses.com,AWS
+  - DOMAIN-SUFFIX,namecheap.com,Namecheap
+  - DOMAIN-SUFFIX,spaceship.com,Spaceship
+  - DOMAIN-SUFFIX,wordpress.com,WordPress
+  - DOMAIN-SUFFIX,wordpress.org,WordPress
+  - DOMAIN-SUFFIX,shoplazza.com,Shoplazza
+  - DOMAIN-SUFFIX,stripe.events,Stripe
+  - DOMAIN-SUFFIX,stripe.global,Stripe
+  - DOMAIN-SUFFIX,stripecdn.com,Stripe
+  - DOMAIN-SUFFIX,airwallex.com,Airwallex
+  - DOMAIN-SUFFIX,pingpongx.com,PingPong
+  - DOMAIN-SUFFIX,legalzoom.com,LegalZoom
+  - DOMAIN-SUFFIX,adobesign.com,Adobe
+  - DOMAIN-SUFFIX,royalmail.com,Royal Mail
+  - DOMAIN-SUFFIX,aftership.com,AfterShip
+  - DOMAIN-SUFFIX,amplitude.com,Amplitude
+  - DOMAIN-SUFFIX,hootsuite.com,Hootsuite
+  - DOMAIN-SUFFIX,nflxvideo.net,Netflix
+  - DOMAIN-SUFFIX,peacocktv.com,Peacock
+  - DOMAIN-SUFFIX,epicgames.com,Epic Games
+  - DOMAIN-SUFFIX,riotgames.com,Riot Games
+  - DOMAIN-SUFFIX,wikimedia.org,Wikipedia
+  - DOMAIN-SUFFIX,wikipedia.org,Wikipedia
+  - DOMAIN-SUFFIX,bloomberg.com,Bloomberg
+  - DOMAIN-SUFFIX,test-ipv6.com,test-ipv6
+  - DOMAIN-SUFFIX,deepinfra.com,DeepInfra
+  - DOMAIN-SUFFIX,grammarly.com,Grammarly
+  - DOMAIN-SUFFIX,higgsfield.ai,Higgsfield
+  - DOMAIN-SUFFIX,photoroom.com,Photoroom
+  - DOMAIN-SUFFIX,insomnia.rest,Insomnia
+  - DOMAIN-SUFFIX,sonarcloud.io,SonarQube Cloud
+  - DOMAIN-SUFFIX,packagist.org,Packagist
+  - DOMAIN-SUFFIX,datadoghq.com,Datadog
+  - DOMAIN-SUFFIX,backblaze.com,Backblaze
+  - DOMAIN-SUFFIX,cloudways.com,Cloudways
+  - DOMAIN-SUFFIX,hostinger.com,Hostinger
+  - DOMAIN-SUFFIX,rakuten.co.jp,Rakuten
+  - DOMAIN-SUFFIX,tokopedia.com,Tokopedia
+  - DOMAIN-SUFFIX,robinhood.com,Robinhood
+  - DOMAIN-SUFFIX,gls-group.com,GLS
+  - DOMAIN-SUFFIX,shiprocket.in,Shiprocket
+  - DOMAIN-SUFFIX,fullstory.com,FullStory
+  - DOMAIN-SUFFIX,appsflyer.com,AppsFlyer
+  - DOMAIN-SUFFIX,freshdesk.com,Freshdesk
+  - DOMAIN-SUFFIX,whimsical.com,Whimsical
+  - DOMAIN-SUFFIX,mediafire.com,MediaFire
+  - DOMAIN-SUFFIX,plus.espn.com,ESPN+
+  - DOMAIN-SUFFIX,hoyoverse.com,HoYoverse 国际服
+  - DOMAIN-SUFFIX,supercell.com,Supercell
+  - DOMAIN-SUFFIX,wargaming.net,Wargaming
+  - DOMAIN-SUFFIX,nexusmods.com,Nexus Mods
+  - DOMAIN-SUFFIX,economist.com,The Economist
+  - DOMAIN-SUFFIX,aljazeera.com,Al Jazeera
+  - DOMAIN-SUFFIX,speedtest.net,Speedtest by Ookla
+  - DOMAIN-SUFFIX,foodpanda.com,foodpanda
+  - DOMAIN-SUFFIX,instacart.com,Instacart
+  - DOMAIN-SUFFIX,glassdoor.com,Glassdoor
+  - DOMAIN-SUFFIX,wellfound.com,Wellfound
+  - DOMAIN-SUFFIX,google.co.jp,Google
+  - DOMAIN-SUFFIX,google.co.uk,Google
+  - DOMAIN-SUFFIX,mzstatic.com,Apple
+  - DOMAIN-SUFFIX,onedrive.com,Microsoft
+  - DOMAIN-SUFFIX,facebook.com,Meta
+  - DOMAIN-SUFFIX,whatsapp.com,Meta
+  - DOMAIN-SUFFIX,whatsapp.net,Meta
+  - DOMAIN-SUFFIX,ttcdn-us.com,TikTok
+  - DOMAIN-SUFFIX,amazon.co.jp,Amazon
+  - DOMAIN-SUFFIX,amazon.co.uk,Amazon
+  - DOMAIN-SUFFIX,snapchat.com,Snapchat
+  - DOMAIN-SUFFIX,linkedin.com,LinkedIn
+  - DOMAIN-SUFFIX,tdesktop.com,Telegram
+  - DOMAIN-SUFFIX,telegram.dog,Telegram
+  - DOMAIN-SUFFIX,telegram.org,Telegram
+  - DOMAIN-SUFFIX,signal.group,Signal
+  - DOMAIN-SUFFIX,zohoapis.com,Zoho
+  - DOMAIN-SUFFIX,zohomail.com,Zoho
+  - DOMAIN-SUFFIX,yastatic.net,Yandex
+  - DOMAIN-SUFFIX,tutanota.com,Tuta
+  - DOMAIN-SUFFIX,fastmail.com,Fastmail
+  - DOMAIN-SUFFIX,hushmail.com,Hushmail
+  - DOMAIN-SUFFIX,anonaddy.com,Addy.io
+  - DOMAIN-SUFFIX,improvmx.com,ImprovMX
+  - DOMAIN-SUFFIX,hcaptcha.com,hCaptcha
+  - DOMAIN-SUFFIX,1password.eu,1Password
+  - DOMAIN-SUFFIX,canokeys.org,CanoKey
+  - DOMAIN-SUFFIX,skinny.co.nz,Skinny
+  - DOMAIN-SUFFIX,three.com.hk,3HK
+  - DOMAIN-SUFFIX,t-mobile.com,T-Mobile
+  - DOMAIN-SUFFIX,usmobile.com,US Mobile
+  - DOMAIN-SUFFIX,getnomad.app,Nomad
+  - DOMAIN-SUFFIX,sendgrid.com,Twilio
+  - DOMAIN-SUFFIX,sendgrid.net,Twilio
+  - DOMAIN-SUFFIX,windsurf.com,Windsurf
+  - DOMAIN-SUFFIX,stability.ai,Stability AI
+  - DOMAIN-SUFFIX,runwayml.com,Runway
+  - DOMAIN-SUFFIX,anaconda.com,Conda
+  - DOMAIN-SUFFIX,anaconda.org,Conda
+  - DOMAIN-SUFFIX,supabase.com,Supabase
+  - DOMAIN-SUFFIX,namesilo.com,NameSilo
+  - DOMAIN-SUFFIX,shopline.com,Shopline
+  - DOMAIN-SUFFIX,printful.com,Printful
+  - DOMAIN-SUFFIX,printify.com,Printify
+  - DOMAIN-SUFFIX,payoneer.com,Payoneer
+  - DOMAIN-SUFFIX,checkout.com,Checkout.com
+  - DOMAIN-SUFFIX,firstbase.io,Firstbase
+  - DOMAIN-SUFFIX,docusign.com,DocuSign
+  - DOMAIN-SUFFIX,docusign.net,DocuSign
+  - DOMAIN-SUFFIX,goshippo.com,Shippo
+  - DOMAIN-SUFFIX,easyship.com,Easyship
+  - DOMAIN-SUFFIX,flexport.com,Flexport
+  - DOMAIN-SUFFIX,mixpanel.com,Mixpanel
+  - DOMAIN-SUFFIX,intercom.com,Intercom
+  - DOMAIN-SUFFIX,airtable.com,Airtable
+  - DOMAIN-SUFFIX,evernote.com,Evernote
+  - DOMAIN-SUFFIX,fortnite.com,Epic Games
+  - DOMAIN-SUFFIX,blizzard.com,Battle.net
+  - DOMAIN-SUFFIX,nintendo.com,Nintendo
+  - DOMAIN-SUFFIX,coursera.org,Coursera
+  - DOMAIN-SUFFIX,substack.com,Substack
+  - DOMAIN-SUFFIX,fireworks.ai,Fireworks AI
+  - DOMAIN-SUFFIX,descript.com,Descript
+  - DOMAIN-SUFFIX,synthesia.io,Synthesia
+  - DOMAIN-SUFFIX,character.ai,Character.AI
+  - DOMAIN-SUFFIX,nextdoor.com,Nextdoor
+  - DOMAIN-SUFFIX,dashlane.com,Dashlane
+  - DOMAIN-SUFFIX,nordpass.com,NordPass
+  - DOMAIN-SUFFIX,giffgaff.com,giffgaff
+  - DOMAIN-SUFFIX,roamless.com,Roamless
+  - DOMAIN-SUFFIX,hashnode.com,Hashnode
+  - DOMAIN-SUFFIX,circleci.com,CircleCI
+  - DOMAIN-SUFFIX,rubygems.org,RubyGems
+  - DOMAIN-SUFFIX,scaleway.com,Scaleway
+  - DOMAIN-SUFFIX,bluehost.com,Bluehost
+  - DOMAIN-SUFFIX,shipmonk.com,ShipMonk
+  - DOMAIN-SUFFIX,squareup.com,Square
+  - DOMAIN-SUFFIX,afterpay.com,Afterpay
+  - DOMAIN-SUFFIX,zellepay.com,Zelle
+  - DOMAIN-SUFFIX,fidelity.com,Fidelity
+  - DOMAIN-SUFFIX,coinbase.com,Coinbase
+  - DOMAIN-SUFFIX,rippling.com,Rippling
+  - DOMAIN-SUFFIX,bamboohr.com,BambooHR
+  - DOMAIN-SUFFIX,nzpost.co.nz,NZ Post
+  - DOMAIN-SUFFIX,shiphero.com,ShipHero
+  - DOMAIN-SUFFIX,matomo.cloud,Matomo Cloud
+  - DOMAIN-SUFFIX,calendly.com,Calendly
+  - DOMAIN-SUFFIX,ticktick.com,TickTick 国际版
+  - DOMAIN-SUFFIX,basecamp.com,Basecamp
+  - DOMAIN-SUFFIX,typeform.com,Typeform
+  - DOMAIN-SUFFIX,modrinth.com,Modrinth
+  - DOMAIN-SUFFIX,duolingo.com,Duolingo
+  - DOMAIN-SUFFIX,ubereats.com,Uber
+  - DOMAIN-SUFFIX,doordash.com,DoorDash
+  - DOMAIN-SUFFIX,gstatic.com,Google
+  - DOMAIN-SUFFIX,youtube.com,Google
+  - DOMAIN-SUFFIX,hotmail.com,Microsoft
+  - DOMAIN-SUFFIX,outlook.com,Microsoft
+  - DOMAIN-SUFFIX,threads.com,Meta
+  - DOMAIN-SUFFIX,threads.net,Meta
+  - DOMAIN-SUFFIX,tiktokd.net,TikTok
+  - DOMAIN-SUFFIX,tiktokd.org,TikTok
+  - DOMAIN-SUFFIX,tiktokv.com,TikTok
+  - DOMAIN-SUFFIX,audible.com,Amazon
+  - DOMAIN-SUFFIX,twitter.com,X
+  - DOMAIN-SUFFIX,bitmoji.com,Snapchat
+  - DOMAIN-SUFFIX,bsky.social,Bluesky
+  - DOMAIN-SUFFIX,telegram.me,Telegram
+  - DOMAIN-SUFFIX,discord.com,Discord
+  - DOMAIN-SUFFIX,discord.dev,Discord
+  - DOMAIN-SUFFIX,signal.link,Signal
+  - DOMAIN-SUFFIX,signal.tube,Signal
+  - DOMAIN-SUFFIX,zoho.com.au,Zoho
+  - DOMAIN-SUFFIX,zohocdn.com,Zoho
+  - DOMAIN-SUFFIX,tutanota.de,Tuta
+  - DOMAIN-SUFFIX,mailbox.org,Mailbox.org
+  - DOMAIN-SUFFIX,disroot.org,Disroot
+  - DOMAIN-SUFFIX,titan.email,Titan
+  - DOMAIN-SUFFIX,mxroute.com,MXroute
+  - DOMAIN-SUFFIX,mailgun.com,Mailgun
+  - DOMAIN-SUFFIX,klaviyo.com,Klaviyo
+  - DOMAIN-SUFFIX,spark.co.nz,Spark
+  - DOMAIN-SUFFIX,verizon.com,Verizon
+  - DOMAIN-SUFFIX,chatgpt.com,OpenAI
+  - DOMAIN-SUFFIX,claude.site,Anthropic
+  - DOMAIN-SUFFIX,together.ai,Together AI
+  - DOMAIN-SUFFIX,lmstudio.ai,LM Studio
+  - DOMAIN-SUFFIX,github.blog,GitHub
+  - DOMAIN-SUFFIX,yarnpkg.com,Yarn
+  - DOMAIN-SUFFIX,hetzner.com,Hetzner
+  - DOMAIN-SUFFIX,railway.app,Railway
+  - DOMAIN-SUFFIX,railway.com,Railway
+  - DOMAIN-SUFFIX,mongodb.com,MongoDB Atlas
+  - DOMAIN-SUFFIX,netlify.com,Netlify
+  - DOMAIN-SUFFIX,godaddy.com,GoDaddy
+  - DOMAIN-SUFFIX,dynadot.com,Dynadot
+  - DOMAIN-SUFFIX,porkbun.com,Porkbun
+  - DOMAIN-SUFFIX,zerossl.com,ZeroSSL
+  - DOMAIN-SUFFIX,webflow.com,Webflow
+  - DOMAIN-SUFFIX,shopify.com,Shopify
+  - DOMAIN-SUFFIX,shopify.dev,Shopify
+  - DOMAIN-SUFFIX,walmart.com,Walmart
+  - DOMAIN-SUFFIX,alibaba.com,Alibaba
+  - DOMAIN-SUFFIX,gumroad.com,Gumroad
+  - DOMAIN-SUFFIX,patreon.com,Patreon
+  - DOMAIN-SUFFIX,revolut.com,Revolut
+  - DOMAIN-SUFFIX,mercury.com,Mercury
+  - DOMAIN-SUFFIX,relayfi.com,Relay
+  - DOMAIN-SUFFIX,17track.net,17TRACK
+  - DOMAIN-SUFFIX,shipbob.com,ShipBob
+  - DOMAIN-SUFFIX,semrush.com,Semrush
+  - DOMAIN-SUFFIX,hubspot.com,HubSpot
+  - DOMAIN-SUFFIX,zendesk.com,Zendesk
+  - DOMAIN-SUFFIX,clickup.com,ClickUp
+  - DOMAIN-SUFFIX,obsidian.md,Obsidian
+  - DOMAIN-SUFFIX,dropbox.com,Dropbox
+  - DOMAIN-SUFFIX,netflix.com,Netflix
+  - DOMAIN-SUFFIX,netflix.net,Netflix
+  - DOMAIN-SUFFIX,nflxext.com,Netflix
+  - DOMAIN-SUFFIX,nflximg.com,Netflix
+  - DOMAIN-SUFFIX,nflximg.net,Netflix
+  - DOMAIN-SUFFIX,spotify.com,Spotify
+  - DOMAIN-SUFFIX,ubisoft.com,Ubisoft
+  - DOMAIN-SUFFIX,reuters.com,Reuters
+  - DOMAIN-SUFFIX,nytimes.com,The New York Times
+  - DOMAIN-SUFFIX,archive.org,Internet Archive
+  - DOMAIN-SUFFIX,cerebras.ai,Cerebras
+  - DOMAIN-SUFFIX,opencode.ai,OpenCode
+  - DOMAIN-SUFFIX,genspark.ai,Genspark
+  - DOMAIN-SUFFIX,lovable.dev,Lovable
+  - DOMAIN-SUFFIX,lumalabs.ai,Luma AI
+  - DOMAIN-SUFFIX,freepik.com,Freepik
+  - DOMAIN-SUFFIX,leonardo.ai,Leonardo.Ai
+  - DOMAIN-SUFFIX,ideogram.ai,Ideogram
+  - DOMAIN-SUFFIX,mailjet.com,Mailjet
+  - DOMAIN-SUFFIX,mailtrap.io,Mailtrap
+  - DOMAIN-SUFFIX,beehiiv.com,beehiiv
+  - DOMAIN-SUFFIX,visible.com,Visible
+  - DOMAIN-SUFFIX,2degrees.nz,2degrees
+  - DOMAIN-SUFFIX,holafly.com,Holafly
+  - DOMAIN-SUFFIX,postman.com,Postman
+  - DOMAIN-SUFFIX,flathub.org,Flathub
+  - DOMAIN-SUFFIX,upstash.com,Upstash
+  - DOMAIN-SUFFIX,grafana.com,Grafana Cloud
+  - DOMAIN-SUFFIX,coupang.com,Coupang
+  - DOMAIN-SUFFIX,bestbuy.com,Best Buy
+  - DOMAIN-SUFFIX,wayfair.com,Wayfair
+  - DOMAIN-SUFFIX,zalando.com,Zalando
+  - DOMAIN-SUFFIX,whatnot.com,Whatnot
+  - DOMAIN-SUFFIX,binance.com,Binance
+  - DOMAIN-SUFFIX,workday.com,Workday
+  - DOMAIN-SUFFIX,gorgias.com,Gorgias
+  - DOMAIN-SUFFIX,todoist.com,Todoist
+  - DOMAIN-SUFFIX,stan.com.au,Stan
+  - DOMAIN-SUFFIX,bilibili.tv,Bilibili 国际版
+  - DOMAIN-SUFFIX,pandora.com,Pandora
+  - DOMAIN-SUFFIX,quizlet.com,Quizlet
+  - DOMAIN-SUFFIX,booking.com,Booking.com
+  - DOMAIN-SUFFIX,expedia.com,Expedia
+  - DOMAIN-SUFFIX,google.com,Google
+  - DOMAIN-SUFFIX,google.dev,Google
+  - DOMAIN-SUFFIX,icloud.com,Apple
+  - DOMAIN-SUFFIX,office.com,Microsoft
+  - DOMAIN-SUFFIX,office.net,Microsoft
+  - DOMAIN-SUFFIX,oculus.com,Meta
+  - DOMAIN-SUFFIX,muscdn.com,TikTok
+  - DOMAIN-SUFFIX,musical.ly,TikTok
+  - DOMAIN-SUFFIX,tiktok.com,TikTok
+  - DOMAIN-SUFFIX,tiktokv.eu,TikTok
+  - DOMAIN-SUFFIX,tiktokv.us,TikTok
+  - DOMAIN-SUFFIX,tiktokw.eu,TikTok
+  - DOMAIN-SUFFIX,tiktokw.us,TikTok
+  - DOMAIN-SUFFIX,amazon.com,Amazon
+  - DOMAIN-SUFFIX,kindle.com,Amazon
+  - DOMAIN-SUFFIX,sc-cdn.net,Snapchat
+  - DOMAIN-SUFFIX,tumblr.com,Tumblr
+  - DOMAIN-SUFFIX,capcut.com,CapCut
+  - DOMAIN-SUFFIX,reddit.com,Reddit
+  - DOMAIN-SUFFIX,pinimg.com,Pinterest
+  - DOMAIN-SUFFIX,telegra.ph,Telegram
+  - DOMAIN-SUFFIX,telesco.pe,Telegram
+  - DOMAIN-SUFFIX,discord.gg,Discord
+  - DOMAIN-SUFFIX,signal.art,Signal
+  - DOMAIN-SUFFIX,signal.org,Signal
+  - DOMAIN-SUFFIX,yandex.com,Yandex
+  - DOMAIN-SUFFIX,runbox.com,Runbox
+  - DOMAIN-SUFFIX,rambler.ru,Rambler
+  - DOMAIN-SUFFIX,migadu.com,Migadu
+  - DOMAIN-SUFFIX,resend.com,Resend
+  - DOMAIN-SUFFIX,yubico.com,Yubico
+  - DOMAIN-SUFFIX,token2.com,Token2
+  - DOMAIN-SUFFIX,airalo.com,Airalo
+  - DOMAIN-SUFFIX,telnyx.com,Telnyx
+  - DOMAIN-SUFFIX,twilio.com,Twilio
+  - DOMAIN-SUFFIX,openai.com,OpenAI
+  - DOMAIN-SUFFIX,claude.app,Anthropic
+  - DOMAIN-SUFFIX,claude.com,Anthropic
+  - DOMAIN-SUFFIX,claude.dev,Anthropic
+  - DOMAIN-SUFFIX,claude.new,Anthropic
+  - DOMAIN-SUFFIX,cursor.com,Cursor
+  - DOMAIN-SUFFIX,ollama.com,Ollama
+  - DOMAIN-SUFFIX,zapier.com,Zapier
+  - DOMAIN-SUFFIX,github.com,GitHub
+  - DOMAIN-SUFFIX,github.dev,GitHub
+  - DOMAIN-SUFFIX,gitlab.com,GitLab
+  - DOMAIN-SUFFIX,nodejs.org,Node.js
+  - DOMAIN-SUFFIX,golang.org,Go Modules
+  - DOMAIN-SUFFIX,gradle.org,Gradle
+  - DOMAIN-SUFFIX,docker.com,Docker
+  - DOMAIN-SUFFIX,linode.com,Linode
+  - DOMAIN-SUFFIX,render.com,Render
+  - DOMAIN-SUFFIX,vercel.com,Vercel
+  - DOMAIN-SUFFIX,framer.com,Framer
+  - DOMAIN-SUFFIX,shopee.com,Shopee
+  - DOMAIN-SUFFIX,lazada.com,Lazada
+  - DOMAIN-SUFFIX,spocket.co,Spocket
+  - DOMAIN-SUFFIX,paypal.com,PayPal
+  - DOMAIN-SUFFIX,stripe.com,Stripe
+  - DOMAIN-SUFFIX,paddle.com,Paddle
+  - DOMAIN-SUFFIX,ahrefs.com,Ahrefs
+  - DOMAIN-SUFFIX,crisp.chat,Crisp
+  - DOMAIN-SUFFIX,buffer.com,Buffer
+  - DOMAIN-SUFFIX,notion.com,Notion
+  - DOMAIN-SUFFIX,trello.com,Trello
+  - DOMAIN-SUFFIX,monday.com,Monday
+  - DOMAIN-SUFFIX,linear.app,Linear
+  - DOMAIN-SUFFIX,pcloud.com,pCloud
+  - DOMAIN-SUFFIX,nflxso.net,Netflix
+  - DOMAIN-SUFFIX,dssott.com,Disney+
+  - DOMAIN-SUFFIX,hbomax.com,HBO Max
+  - DOMAIN-SUFFIX,deezer.com,Deezer
+  - DOMAIN-SUFFIX,sndcdn.com,SoundCloud
+  - DOMAIN-SUFFIX,battle.net,Battle.net
+  - DOMAIN-SUFFIX,roblox.com,Roblox
+  - DOMAIN-SUFFIX,medium.com,Medium
+  - DOMAIN-SUFFIX,mistral.ai,Mistral AI
+  - DOMAIN-SUFFIX,cohere.com,Cohere
+  - DOMAIN-SUFFIX,granola.ai,Granola
+  - DOMAIN-SUFFIX,replit.com,Replit
+  - DOMAIN-SUFFIX,base44.com,Base44
+  - DOMAIN-SUFFIX,heygen.com,HeyGen
+  - DOMAIN-SUFFIX,threema.ch,Threema
+  - DOMAIN-SUFFIX,element.io,Element
+  - DOMAIN-SUFFIX,tinder.com,Tinder
+  - DOMAIN-SUFFIX,bumble.com,Bumble
+  - DOMAIN-SUFFIX,weverse.io,Weverse
+  - DOMAIN-SUFFIX,stytch.com,Stytch
+  - DOMAIN-SUFFIX,workos.com,WorkOS
+  - DOMAIN-SUFFIX,alosim.com,aloSIM
+  - DOMAIN-SUFFIX,firsty.app,Firsty
+  - DOMAIN-SUFFIX,vonage.com,Vonage
+  - DOMAIN-SUFFIX,codepen.io,CodePen
+  - DOMAIN-SUFFIX,heroku.com,Heroku
+  - DOMAIN-SUFFIX,elastic.co,Elastic Cloud
+  - DOMAIN-SUFFIX,wasabi.com,Wasabi
+  - DOMAIN-SUFFIX,fastly.com,Fastly
+  - DOMAIN-SUFFIX,akamai.com,Akamai
+  - DOMAIN-SUFFIX,beacons.ai,Beacons
+  - DOMAIN-SUFFIX,target.com,Target
+  - DOMAIN-SUFFIX,costco.com,Costco
+  - DOMAIN-SUFFIX,newegg.com,Newegg
+  - DOMAIN-SUFFIX,vinted.com,Vinted
+  - DOMAIN-SUFFIX,klarna.com,Klarna
+  - DOMAIN-SUFFIX,schwab.com,Charles Schwab
+  - DOMAIN-SUFFIX,webull.com,Webull
+  - DOMAIN-SUFFIX,kraken.com,Kraken
+  - DOMAIN-SUFFIX,remote.com,Remote
+  - DOMAIN-SUFFIX,clerky.com,Clerky
+  - DOMAIN-SUFFIX,aramex.com,Aramex
+  - DOMAIN-SUFFIX,hotjar.com,Hotjar
+  - DOMAIN-SUFFIX,adjust.com,Adjust
+  - DOMAIN-SUFFIX,tubitv.com,Tubi
+  - DOMAIN-SUFFIX,tvnz.co.nz,TVNZ+
+  - DOMAIN-SUFFIX,capcom.com,Capcom
+  - DOMAIN-SUFFIX,apnews.com,Associated Press
+  - DOMAIN-SUFFIX,ipwhois.io,IPWhois
+  - DOMAIN-SUFFIX,ipleak.net,ipleak.net
+  - DOMAIN-SUFFIX,airbnb.com,Airbnb
+  - DOMAIN-SUFFIX,hotels.com,Hotels.com
+  - DOMAIN-SUFFIX,upwork.com,Upwork
+  - DOMAIN-SUFFIX,fiverr.com,Fiverr
+  - DOMAIN-SUFFIX,toptal.com,Toptal
+  - DOMAIN-SUFFIX,indeed.com,Indeed
+  - DOMAIN-SUFFIX,ggpht.com,Google
+  - DOMAIN-SUFFIX,gmail.com,Google
+  - DOMAIN-SUFFIX,google.ai,Google
+  - DOMAIN-SUFFIX,ytimg.com,Google
+  - DOMAIN-SUFFIX,apple.com,Apple
+  - DOMAIN-SUFFIX,nuget.org,Microsoft
+  - DOMAIN-SUFFIX,fbcdn.net,Meta
+  - DOMAIN-SUFFIX,fbsbx.com,Meta
+  - DOMAIN-SUFFIX,igcdn.com,Meta
+  - DOMAIN-SUFFIX,twimg.com,X
+  - DOMAIN-SUFFIX,twvid.com,X
+  - DOMAIN-SUFFIX,quora.com,Quora
+  - DOMAIN-SUFFIX,licdn.com,LinkedIn
+  - DOMAIN-SUFFIX,kakao.com,KakaoTalk
+  - DOMAIN-SUFFIX,viber.com,Viber
+  - DOMAIN-SUFFIX,signal.me,Signal
+  - DOMAIN-SUFFIX,proton.ch,Proton
+  - DOMAIN-SUFFIX,proton.me,Proton
+  - DOMAIN-SUFFIX,yandex.ru,Yandex
+  - DOMAIN-SUFFIX,yahoo.com,Yahoo
+  - DOMAIN-SUFFIX,posteo.de,Posteo
+  - DOMAIN-SUFFIX,naver.com,Naver
+  - DOMAIN-SUFFIX,brevo.com,Brevo
+  - DOMAIN-SUFFIX,auth0.com,Auth0
+  - DOMAIN-SUFFIX,clerk.com,Clerk
+  - DOMAIN-SUFFIX,tello.com,Tello
+  - DOMAIN-SUFFIX,hkcsl.com,CSL
+  - DOMAIN-SUFFIX,saily.com,Saily
+  - DOMAIN-SUFFIX,ubigi.com,Ubigi
+  - DOMAIN-SUFFIX,9esim.com,9eSIM
+  - DOMAIN-SUFFIX,claude.ai,Anthropic
+  - DOMAIN-SUFFIX,cursor.sh,Cursor
+  - DOMAIN-SUFFIX,npmjs.com,npm
+  - DOMAIN-SUFFIX,npmjs.org,npm
+  - DOMAIN-SUFFIX,deno.land,Deno
+  - DOMAIN-SUFFIX,maven.org,Maven
+  - DOMAIN-SUFFIX,crates.io,Rust
+  - DOMAIN-SUFFIX,docker.io,Docker
+  - DOMAIN-SUFFIX,vultr.com,Vultr
+  - DOMAIN-SUFFIX,neon.tech,Neon
+  - DOMAIN-SUFFIX,icann.org,ICANN
+  - DOMAIN-SUFFIX,shein.com,SHEIN
+  - DOMAIN-SUFFIX,dsers.com,DSers
+  - DOMAIN-SUFFIX,adyen.com,Adyen
+  - DOMAIN-SUFFIX,doola.com,Doola
+  - DOMAIN-SUFFIX,bizee.com,Bizee
+  - DOMAIN-SUFFIX,adobe.com,Adobe
+  - DOMAIN-SUFFIX,fedex.com,FedEx
+  - DOMAIN-SUFFIX,notion.so,Notion
+  - DOMAIN-SUFFIX,slack.com,Slack
+  - DOMAIN-SUFFIX,figma.com,Figma
+  - DOMAIN-SUFFIX,canva.com,Canva
+  - DOMAIN-SUFFIX,asana.com,Asana
+  - DOMAIN-SUFFIX,tidal.com,Tidal
+  - DOMAIN-SUFFIX,vimeo.com,Vimeo
+  - DOMAIN-SUFFIX,ttvnw.net,Twitch
+  - DOMAIN-SUFFIX,twitch.tv,Twitch
+  - DOMAIN-SUFFIX,bbc.co.uk,BBC
+  - DOMAIN-SUFFIX,udemy.com,Udemy
+  - DOMAIN-SUFFIX,arxiv.org,arXiv
+  - DOMAIN-SUFFIX,ipify.org,ipify
+  - DOMAIN-SUFFIX,modal.com,Modal
+  - DOMAIN-SUFFIX,gamma.app,Gamma
+  - DOMAIN-SUFFIX,deepl.com,DeepL
+  - DOMAIN-SUFFIX,pixiv.net,Pixiv
+  - DOMAIN-SUFFIX,enpass.io,Enpass
+  - DOMAIN-SUFFIX,sinch.com,Sinch
+  - DOMAIN-SUFFIX,sentry.io,Sentry
+  - DOMAIN-SUFFIX,runpod.io,RunPod
+  - DOMAIN-SUFFIX,lambda.ai,Lambda Cloud
+  - DOMAIN-SUFFIX,gandi.net,Gandi
+  - DOMAIN-SUFFIX,hover.com,Hover
+  - DOMAIN-SUFFIX,linktr.ee,Linktree
+  - DOMAIN-SUFFIX,iherb.com,iHerb
+  - DOMAIN-SUFFIX,depop.com,Depop
+  - DOMAIN-SUFFIX,faire.com,Faire
+  - DOMAIN-SUFFIX,ko-fi.com,Ko-fi
+  - DOMAIN-SUFFIX,venmo.com,Venmo
+  - DOMAIN-SUFFIX,monzo.com,Monzo
+  - DOMAIN-SUFFIX,chime.com,Chime
+  - DOMAIN-SUFFIX,gusto.com,Gusto
+  - DOMAIN-SUFFIX,branch.io,Branch
+  - DOMAIN-SUFFIX,front.com,Front
+  - DOMAIN-SUFFIX,later.com,Later
+  - DOMAIN-SUFFIX,tving.com,TVING
+  - DOMAIN-SUFFIX,qobuz.com,Qobuz
+  - DOMAIN-SUFFIX,jstor.org,JSTOR
+  - DOMAIN-SUFFIX,ipinfo.io,IPinfo
+  - DOMAIN-SUFFIX,agoda.com,Agoda
+  - DOMAIN-SUFFIX,kayak.com,KAYAK
+  - DOMAIN-SUFFIX,klook.com,Klook
+  - DOMAIN-SUFFIX,youtu.be,Google
+  - DOMAIN-SUFFIX,bing.com,Microsoft
+  - DOMAIN-SUFFIX,live.com,Microsoft
+  - DOMAIN-SUFFIX,xbox.com,Microsoft
+  - DOMAIN-SUFFIX,igtv.com,Meta
+  - DOMAIN-SUFFIX,meta.com,Meta
+  - DOMAIN-SUFFIX,snap.com,Snapchat
+  - DOMAIN-SUFFIX,bsky.app,Bluesky
+  - DOMAIN-SUFFIX,zoom.com,Zoom
+  - DOMAIN-SUFFIX,zoho.com,Zoho
+  - DOMAIN-SUFFIX,tuta.com,Tuta
+  - DOMAIN-SUFFIX,yimg.com,Yahoo
+  - DOMAIN-SUFFIX,mail.com,Mail.com
+  - DOMAIN-SUFFIX,daum.net,Daum
+  - DOMAIN-SUFFIX,duck.com,DuckDuckGo Email
+  - DOMAIN-SUFFIX,okta.com,Okta
+  - DOMAIN-SUFFIX,2fas.com,2FAS
+  - DOMAIN-SUFFIX,chat.com,OpenAI
+  - DOMAIN-SUFFIX,sora.com,OpenAI
+  - DOMAIN-SUFFIX,grok.com,xAI
+  - DOMAIN-SUFFIX,groq.com,Groq
+  - DOMAIN-SUFFIX,suno.com,Suno
+  - DOMAIN-SUFFIX,make.com,Make
+  - DOMAIN-SUFFIX,deno.com,Deno
+  - DOMAIN-SUFFIX,pypi.org,PyPI
+  - DOMAIN-SUFFIX,shop.app,Shopify
+  - DOMAIN-SUFFIX,ebay.com,eBay
+  - DOMAIN-SUFFIX,etsy.com,Etsy
+  - DOMAIN-SUFFIX,temu.com,Temu
+  - DOMAIN-SUFFIX,wise.com,Wise
+  - DOMAIN-SUFFIX,brex.com,Brex
+  - DOMAIN-SUFFIX,xero.com,Xero
+  - DOMAIN-SUFFIX,usps.com,USPS
+  - DOMAIN-SUFFIX,miro.com,Miro
+  - DOMAIN-SUFFIX,hulu.com,Hulu
+  - DOMAIN-SUFFIX,kick.com,Kick
+  - DOMAIN-SUFFIX,manus.im,Manus
+  - DOMAIN-SUFFIX,otter.ai,Otter.ai
+  - DOMAIN-SUFFIX,bolt.new,Bolt.new
+  - DOMAIN-SUFFIX,pika.art,Pika
+  - DOMAIN-SUFFIX,kwai.com,Kwai
+  - DOMAIN-SUFFIX,hinge.co,Hinge
+  - DOMAIN-SUFFIX,ee.co.uk,EE
+  - DOMAIN-SUFFIX,o2.co.uk,O2 UK
+  - DOMAIN-SUFFIX,redis.io,Redis Cloud
+  - DOMAIN-SUFFIX,carrd.co,Carrd
+  - DOMAIN-SUFFIX,polar.sh,Polar
+  - DOMAIN-SUFFIX,cash.app,Cash App
+  - DOMAIN-SUFFIX,deel.com,Deel
+  - DOMAIN-SUFFIX,evri.com,Evri
+  - DOMAIN-SUFFIX,sync.com,Sync.com
+  - DOMAIN-SUFFIX,dazn.com,DAZN
+  - DOMAIN-SUFFIX,pluto.tv,Pluto TV
+  - DOMAIN-SUFFIX,abema.tv,Abema
+  - DOMAIN-SUFFIX,unext.jp,U-NEXT
+  - DOMAIN-SUFFIX,viki.com,Viki
+  - DOMAIN-SUFFIX,wetv.vip,WeTV
+  - DOMAIN-SUFFIX,trip.com,Trip.com 国际版
+  - DOMAIN-SUFFIX,uber.com,Uber
+  - DOMAIN-SUFFIX,lyft.com,Lyft
+  - DOMAIN-SUFFIX,grab.com,Grab
+  - DOMAIN-SUFFIX,1drv.ms,Microsoft
+  - DOMAIN-SUFFIX,msn.com,Microsoft
+  - DOMAIN-SUFFIX,redd.it,Reddit
+  - DOMAIN-SUFFIX,lnkd.in,LinkedIn
+  - DOMAIN-SUFFIX,line.me,LINE
+  - DOMAIN-SUFFIX,zoom.us,Zoom
+  - DOMAIN-SUFFIX,zoho.eu,Zoho
+  - DOMAIN-SUFFIX,zoho.in,Zoho
+  - DOMAIN-SUFFIX,tuta.io,Tuta
+  - DOMAIN-SUFFIX,aol.com,AOL
+  - DOMAIN-SUFFIX,gmx.com,GMX
+  - DOMAIN-SUFFIX,gmx.net,GMX
+  - DOMAIN-SUFFIX,hey.com,HEY
+  - DOMAIN-SUFFIX,mail.ru,Mail.ru
+  - DOMAIN-SUFFIX,addy.io,Addy.io
+  - DOMAIN-SUFFIX,att.com,AT&T
+  - DOMAIN-SUFFIX,poe.com,Poe
+  - DOMAIN-SUFFIX,dify.ai,Dify
+  - DOMAIN-SUFFIX,ghcr.io,GitHub
+  - DOMAIN-SUFFIX,pnpm.io,pnpm
+  - DOMAIN-SUFFIX,brew.sh,Homebrew
+  - DOMAIN-SUFFIX,zed.dev,Zed
+  - DOMAIN-SUFFIX,ovh.com,OVH
+  - DOMAIN-SUFFIX,wix.com,Wix
+  - DOMAIN-SUFFIX,irs.gov,IRS
+  - DOMAIN-SUFFIX,dhl.com,DHL
+  - DOMAIN-SUFFIX,ups.com,UPS
+  - DOMAIN-SUFFIX,box.com,Box
+  - DOMAIN-SUFFIX,mega.nz,MEGA
+  - DOMAIN-SUFFIX,max.com,HBO Max
+  - DOMAIN-SUFFIX,scdn.co,Spotify
+  - DOMAIN-SUFFIX,plex.tv,Plex
+  - DOMAIN-SUFFIX,gog.com,GOG
+  - DOMAIN-SUFFIX,bbc.com,BBC
+  - DOMAIN-SUFFIX,edx.org,edX
+  - DOMAIN-SUFFIX,bigo.tv,BIGO LIVE
+  - DOMAIN-SUFFIX,zalo.me,Zalo
+  - DOMAIN-SUFFIX,bere.al,BeReal
+  - DOMAIN-SUFFIX,kit.com,Kit
+  - DOMAIN-SUFFIX,duo.com,Duo Security
+  - DOMAIN-SUFFIX,n26.com,N26
+  - DOMAIN-SUFFIX,dpd.com,DPD
+  - DOMAIN-SUFFIX,coda.io,Coda
+  - DOMAIN-SUFFIX,fubo.tv,Fubo
+  - DOMAIN-SUFFIX,viu.com,Viu
+  - DOMAIN-SUFFIX,itch.io,itch.io
+  - DOMAIN-SUFFIX,cnn.com,CNN
+  - DOMAIN-SUFFIX,wsj.com,The Wall Street Journal
+  - DOMAIN-SUFFIX,bolt.eu,Bolt 出行
+  - DOMAIN-SUFFIX,goo.gl,Google
+  - DOMAIN-SUFFIX,me.com,Apple
+  - DOMAIN-SUFFIX,fb.com,Meta
+  - DOMAIN-SUFFIX,tg.dev,Telegram
+  - DOMAIN-SUFFIX,dis.gd,Discord
+  - DOMAIN-SUFFIX,one.nz,One NZ
+  - DOMAIN-SUFFIX,n8n.io,n8n
+  - DOMAIN-SUFFIX,git.io,GitHub
+  - DOMAIN-SUFFIX,bun.sh,Bun
+  - DOMAIN-SUFFIX,go.dev,Go Modules
+  - DOMAIN-SUFFIX,ea.com,EA
+  - DOMAIN-SUFFIX,ft.com,Financial Times
+  - DOMAIN-SUFFIX,fal.ai,fal
+  - DOMAIN-SUFFIX,imo.im,imo
+  - DOMAIN-SUFFIX,dev.to,DEV Community
+  - DOMAIN-SUFFIX,fly.io,Fly.io
+  - DOMAIN-SUFFIX,iq.com,iQIYI 国际版
+  - DOMAIN-SUFFIX,2k.com,2K
+  - DOMAIN-SUFFIX,fb.me,Meta
+  - DOMAIN-SUFFIX,ig.me,Meta
+  - DOMAIN-SUFFIX,wa.me,Meta
+  - DOMAIN-SUFFIX,x.com,X
+  - DOMAIN-SUFFIX,tx.me,Telegram
+  - DOMAIN-SUFFIX,pm.me,Proton
+  - DOMAIN-SUFFIX,ya.ru,Yandex
+  - DOMAIN-SUFFIX,hf.co,Hugging Face
+  - DOMAIN-SUFFIX,g.co,Google
+  - DOMAIN-SUFFIX,t.co,X
+  - DOMAIN-SUFFIX,t.me,Telegram
+  - DOMAIN-SUFFIX,x.ai,xAI
+  - RULE-SET,nr-global,🌍 其他海外服务
+  - RULE-SET,nr-direct,DIRECT
+  - RULE-SET,nr-cn-ipv4,DIRECT,no-resolve
+  - RULE-SET,nr-cn-ipv6,DIRECT,no-resolve
+  - MATCH,🐟 漏网之鱼
+proxy-groups: #!replace
+  - name: NR-Main
+    type: select
+    include-all: true
+  - name: 🌍 其他海外服务
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: 🐟 漏网之鱼
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: 🤖 人工智能
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: 📧 邮件服务
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: 📢 广告营销
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: ☁️ 云计算
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: 🎬 流媒体
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: 📋 办公协作
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: 📡 海外通信
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: 💬 即时通信
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: 💻 软件开发
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: 🌍 域名建站
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: 📚 新闻知识
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: 📥 下载加速
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: 🔐 身份安全
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: 📱 社交平台
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: ✈️ 旅行出行
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: 💳 金融支付
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: 🎮 游戏娱乐
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: 🛒 跨境电商
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: 🚚 物流供应链
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: 🏢 企业服务
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: 🧪 网络诊断
+    type: select
+    proxies:
+      - NR-Main
+    include-all: true
+  - name: Google
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 📧 邮件服务
+      - 📢 广告营销
+      - ☁️ 云计算
+      - 🎬 流媒体
+      - 📋 办公协作
+      - 📡 海外通信
+      - 💬 即时通信
+      - 💻 软件开发
+      - 🌍 域名建站
+      - 📚 新闻知识
+      - 📥 下载加速
+      - 🔐 身份安全
+      - 📱 社交平台
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Apple
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 📧 邮件服务
+      - 🎬 流媒体
+      - 💬 即时通信
+      - 🤖 人工智能
+      - 💻 软件开发
+      - 📥 下载加速
+      - 🔐 身份安全
+      - 💳 金融支付
+    include-all: true
+  - name: Microsoft
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 📧 邮件服务
+      - ☁️ 云计算
+      - 🤖 人工智能
+      - 💻 软件开发
+      - 💬 即时通信
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+      - 🔐 身份安全
+      - 🌍 域名建站
+      - 📚 新闻知识
+    include-all: true
+  - name: Meta
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+      - 💬 即时通信
+      - 📢 广告营销
+      - 🛒 跨境电商
+    include-all: true
+  - name: TikTok
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+      - 📢 广告营销
+      - 🛒 跨境电商
+      - 🎬 流媒体
+    include-all: true
+  - name: Amazon
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+      - 📢 广告营销
+      - 🎬 流媒体
+      - 📚 新闻知识
+      - 🚚 物流供应链
+      - 💳 金融支付
+    include-all: true
+  - name: X
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+      - 📢 广告营销
+    include-all: true
+  - name: Snapchat
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+      - 📢 广告营销
+      - 💬 即时通信
+    include-all: true
+  - name: Lemon8
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+    include-all: true
+  - name: Bluesky
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+    include-all: true
+  - name: Tumblr
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+    include-all: true
+  - name: Mastodon
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+    include-all: true
+  - name: CapCut
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+      - 📱 社交平台
+      - 📥 下载加速
+    include-all: true
+  - name: Reddit
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+      - 📚 新闻知识
+      - 📢 广告营销
+    include-all: true
+  - name: Quora
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+      - 📚 新闻知识
+    include-all: true
+  - name: Pinterest
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+      - 📢 广告营销
+    include-all: true
+  - name: LinkedIn
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+      - 📢 广告营销
+      - 🏢 企业服务
+    include-all: true
+  - name: Telegram
+    type: select
+    proxies:
+      - NR-Main
+      - 💬 即时通信
+      - 📱 社交平台
+    include-all: true
+  - name: Discord
+    type: select
+    proxies:
+      - NR-Main
+      - 💬 即时通信
+      - 📱 社交平台
+    include-all: true
+  - name: LINE
+    type: select
+    proxies:
+      - NR-Main
+      - 💬 即时通信
+      - 📱 社交平台
+    include-all: true
+  - name: KakaoTalk
+    type: select
+    proxies:
+      - NR-Main
+      - 💬 即时通信
+      - 📱 社交平台
+    include-all: true
+  - name: Viber
+    type: select
+    proxies:
+      - NR-Main
+      - 💬 即时通信
+    include-all: true
+  - name: Signal
+    type: select
+    proxies:
+      - NR-Main
+      - 💬 即时通信
+    include-all: true
+  - name: Zoom
+    type: select
+    proxies:
+      - NR-Main
+      - 💬 即时通信
+      - 📋 办公协作
+      - 🤖 人工智能
+    include-all: true
+  - name: Proton
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 📋 办公协作
+      - 🔐 身份安全
+    include-all: true
+  - name: Zoho
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 📋 办公协作
+      - 🏢 企业服务
+    include-all: true
+  - name: Yandex
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 📋 办公协作
+    include-all: true
+  - name: Tuta
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 🔐 身份安全
+    include-all: true
+  - name: Yahoo
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+    include-all: true
+  - name: AOL
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+    include-all: true
+  - name: Fastmail
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+    include-all: true
+  - name: GMX
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+    include-all: true
+  - name: Mail.com
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+    include-all: true
+  - name: Mailbox.org
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+    include-all: true
+  - name: Posteo
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+    include-all: true
+  - name: StartMail
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+    include-all: true
+  - name: Runbox
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+    include-all: true
+  - name: Disroot
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+    include-all: true
+  - name: Mailfence
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+    include-all: true
+  - name: Hushmail
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+    include-all: true
+  - name: HEY
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+    include-all: true
+  - name: Naver
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+    include-all: true
+  - name: Daum
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+    include-all: true
+  - name: Mail.ru
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+    include-all: true
+  - name: Rambler
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+    include-all: true
+  - name: Titan
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 🏢 企业服务
+    include-all: true
+  - name: Migadu
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 🏢 企业服务
+    include-all: true
+  - name: Purelymail
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 🏢 企业服务
+    include-all: true
+  - name: MXroute
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 🏢 企业服务
+    include-all: true
+  - name: SimpleLogin
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 🔐 身份安全
+    include-all: true
+  - name: Addy.io
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 🔐 身份安全
+    include-all: true
+  - name: Firefox Relay
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 🔐 身份安全
+    include-all: true
+  - name: DuckDuckGo Email
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 🔐 身份安全
+    include-all: true
+  - name: ImprovMX
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 💻 软件开发
+    include-all: true
+  - name: Forward Email
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 💻 软件开发
+    include-all: true
+  - name: Resend
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 💻 软件开发
+    include-all: true
+  - name: Postmark
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 💻 软件开发
+    include-all: true
+  - name: Mailgun
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 💻 软件开发
+    include-all: true
+  - name: Brevo
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 📢 广告营销
+      - 🛒 跨境电商
+    include-all: true
+  - name: Mailchimp
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 📢 广告营销
+      - 🛒 跨境电商
+    include-all: true
+  - name: Klaviyo
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 📢 广告营销
+      - 🛒 跨境电商
+    include-all: true
+  - name: Auth0
+    type: select
+    proxies:
+      - NR-Main
+      - 🔐 身份安全
+      - 💻 软件开发
+    include-all: true
+  - name: Okta
+    type: select
+    proxies:
+      - NR-Main
+      - 🔐 身份安全
+      - 💻 软件开发
+    include-all: true
+  - name: Clerk
+    type: select
+    proxies:
+      - NR-Main
+      - 🔐 身份安全
+      - 💻 软件开发
+    include-all: true
+  - name: hCaptcha
+    type: select
+    proxies:
+      - NR-Main
+      - 🔐 身份安全
+      - 💻 软件开发
+    include-all: true
+  - name: Bitwarden
+    type: select
+    proxies:
+      - NR-Main
+      - 🔐 身份安全
+    include-all: true
+  - name: 1Password
+    type: select
+    proxies:
+      - NR-Main
+      - 🔐 身份安全
+    include-all: true
+  - name: 2FAS
+    type: select
+    proxies:
+      - NR-Main
+      - 🔐 身份安全
+    include-all: true
+  - name: Yubico
+    type: select
+    proxies:
+      - NR-Main
+      - 🔐 身份安全
+    include-all: true
+  - name: Token2
+    type: select
+    proxies:
+      - NR-Main
+      - 🔐 身份安全
+    include-all: true
+  - name: CanoKey
+    type: select
+    proxies:
+      - NR-Main
+      - 🔐 身份安全
+    include-all: true
+  - name: One NZ
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: Tello
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: Skinny
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: Spark
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: CSL
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: 3HK
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: T-Mobile
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: AT&T
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: Verizon
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: Ultra Mobile
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: US Mobile
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: Saily
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: Airalo
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Ubigi
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: Nomad
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: 9eSIM
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: Telnyx
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+      - 💻 软件开发
+    include-all: true
+  - name: Twilio
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+      - 💻 软件开发
+      - 📧 邮件服务
+    include-all: true
+  - name: OpenAI
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Anthropic
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: xAI
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Perplexity
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 📚 新闻知识
+    include-all: true
+  - name: Poe
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 📱 社交平台
+    include-all: true
+  - name: OpenRouter
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Groq
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Together AI
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Replicate
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Cursor
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Windsurf
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Stability AI
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Dify
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Hugging Face
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Midjourney
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 🎬 流媒体
+    include-all: true
+  - name: Runway
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 🎬 流媒体
+    include-all: true
+  - name: ElevenLabs
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 🎬 流媒体
+    include-all: true
+  - name: Suno
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 🎬 流媒体
+    include-all: true
+  - name: Ollama
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: LM Studio
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: n8n
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 💻 软件开发
+      - 🤖 人工智能
+    include-all: true
+  - name: Zapier
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 💻 软件开发
+      - 🤖 人工智能
+    include-all: true
+  - name: Make
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 💻 软件开发
+      - 🤖 人工智能
+    include-all: true
+  - name: GitHub
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+      - 🤖 人工智能
+    include-all: true
+  - name: GitLab
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Bitbucket
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: npm
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: pnpm
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Yarn
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Node.js
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Bun
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Deno
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: PyPI
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Conda
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Go Modules
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Maven
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Gradle
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Homebrew
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Kubernetes
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: JetBrains
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Zed
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Rust
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Docker
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - ☁️ 云计算
+      - 📥 下载加速
+    include-all: true
+  - name: AWS
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+      - 🌍 域名建站
+      - 📧 邮件服务
+      - 🤖 人工智能
+    include-all: true
+  - name: Cloudflare
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+      - 🌍 域名建站
+      - 🔐 身份安全
+      - 📧 邮件服务
+      - 🤖 人工智能
+    include-all: true
+  - name: Oracle Cloud
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: DigitalOcean
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Vultr
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Hetzner
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Linode
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: OVH
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Railway
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Render
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Neon
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: MongoDB Atlas
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Vercel
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+      - 🌍 域名建站
+      - 🤖 人工智能
+    include-all: true
+  - name: Netlify
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+      - 🌍 域名建站
+    include-all: true
+  - name: Supabase
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+      - 🔐 身份安全
+    include-all: true
+  - name: Namecheap
+    type: select
+    proxies:
+      - NR-Main
+      - 🌍 域名建站
+      - 📧 邮件服务
+    include-all: true
+  - name: GoDaddy
+    type: select
+    proxies:
+      - NR-Main
+      - 🌍 域名建站
+    include-all: true
+  - name: Dynadot
+    type: select
+    proxies:
+      - NR-Main
+      - 🌍 域名建站
+    include-all: true
+  - name: Porkbun
+    type: select
+    proxies:
+      - NR-Main
+      - 🌍 域名建站
+    include-all: true
+  - name: NameSilo
+    type: select
+    proxies:
+      - NR-Main
+      - 🌍 域名建站
+    include-all: true
+  - name: Spaceship
+    type: select
+    proxies:
+      - NR-Main
+      - 🌍 域名建站
+    include-all: true
+  - name: ICANN
+    type: select
+    proxies:
+      - NR-Main
+      - 🌍 域名建站
+    include-all: true
+  - name: Let's Encrypt
+    type: select
+    proxies:
+      - NR-Main
+      - 🌍 域名建站
+      - 🔐 身份安全
+      - 💻 软件开发
+    include-all: true
+  - name: ZeroSSL
+    type: select
+    proxies:
+      - NR-Main
+      - 🌍 域名建站
+      - 🔐 身份安全
+      - 💻 软件开发
+    include-all: true
+  - name: WordPress
+    type: select
+    proxies:
+      - NR-Main
+      - 🌍 域名建站
+      - 📋 办公协作
+    include-all: true
+  - name: Webflow
+    type: select
+    proxies:
+      - NR-Main
+      - 🌍 域名建站
+      - 📋 办公协作
+    include-all: true
+  - name: Framer
+    type: select
+    proxies:
+      - NR-Main
+      - 🌍 域名建站
+      - 📋 办公协作
+    include-all: true
+  - name: Wix
+    type: select
+    proxies:
+      - NR-Main
+      - 🌍 域名建站
+      - 📋 办公协作
+    include-all: true
+  - name: Shopify
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+      - 🌍 域名建站
+      - 💳 金融支付
+    include-all: true
+  - name: WooCommerce
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+      - 🌍 域名建站
+    include-all: true
+  - name: BigCommerce
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+      - 🌍 域名建站
+    include-all: true
+  - name: Shopline
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+      - 🌍 域名建站
+    include-all: true
+  - name: Shoplazza
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+      - 🌍 域名建站
+    include-all: true
+  - name: eBay
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: Etsy
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: Walmart
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: Temu
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: SHEIN
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: AliExpress
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: Shopee
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: Lazada
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: Alibaba
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: CJdropshipping
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+      - 🚚 物流供应链
+    include-all: true
+  - name: DSers
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+      - 🚚 物流供应链
+    include-all: true
+  - name: Spocket
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+      - 🚚 物流供应链
+    include-all: true
+  - name: Printful
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+      - 🚚 物流供应链
+    include-all: true
+  - name: Printify
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+      - 🚚 物流供应链
+    include-all: true
+  - name: Gumroad
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+      - 📱 社交平台
+    include-all: true
+  - name: Patreon
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+      - 📱 社交平台
+    include-all: true
+  - name: PayPal
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+      - 🛒 跨境电商
+    include-all: true
+  - name: Stripe
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+      - 🛒 跨境电商
+      - 🏢 企业服务
+      - 💻 软件开发
+    include-all: true
+  - name: Payoneer
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+      - 🛒 跨境电商
+      - 🏢 企业服务
+      - 💻 软件开发
+    include-all: true
+  - name: Airwallex
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+      - 🛒 跨境电商
+      - 🏢 企业服务
+      - 💻 软件开发
+    include-all: true
+  - name: Paddle
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+      - 🛒 跨境电商
+      - 🏢 企业服务
+      - 💻 软件开发
+    include-all: true
+  - name: Adyen
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+      - 🛒 跨境电商
+      - 🏢 企业服务
+      - 💻 软件开发
+    include-all: true
+  - name: Checkout.com
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+      - 🛒 跨境电商
+      - 🏢 企业服务
+      - 💻 软件开发
+    include-all: true
+  - name: WorldFirst
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+      - 🛒 跨境电商
+      - 🏢 企业服务
+      - 💻 软件开发
+    include-all: true
+  - name: PingPong
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+      - 🛒 跨境电商
+      - 🏢 企业服务
+      - 💻 软件开发
+    include-all: true
+  - name: Wise
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+    include-all: true
+  - name: Revolut
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+    include-all: true
+  - name: IBKR
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+    include-all: true
+  - name: TradingView
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+    include-all: true
+  - name: Mercury
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+      - 🏢 企业服务
+    include-all: true
+  - name: Relay
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+      - 🏢 企业服务
+    include-all: true
+  - name: Brex
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+      - 🏢 企业服务
+    include-all: true
+  - name: Northwest Registered Agent
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+    include-all: true
+  - name: Firstbase
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+    include-all: true
+  - name: Doola
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+    include-all: true
+  - name: LegalZoom
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+    include-all: true
+  - name: Bizee
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+    include-all: true
+  - name: IRS
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+    include-all: true
+  - name: QuickBooks
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+      - 💳 金融支付
+      - 📋 办公协作
+    include-all: true
+  - name: Xero
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+      - 💳 金融支付
+      - 📋 办公协作
+    include-all: true
+  - name: DocuSign
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Adobe
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+      - 📋 办公协作
+      - 🤖 人工智能
+      - 📥 下载加速
+    include-all: true
+  - name: DHL
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+    include-all: true
+  - name: FedEx
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+    include-all: true
+  - name: UPS
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+    include-all: true
+  - name: USPS
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+    include-all: true
+  - name: Royal Mail
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+    include-all: true
+  - name: Canada Post
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+    include-all: true
+  - name: Australia Post
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+    include-all: true
+  - name: 17TRACK
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+    include-all: true
+  - name: AfterShip
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+      - 🛒 跨境电商
+    include-all: true
+  - name: ShipStation
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+      - 🛒 跨境电商
+    include-all: true
+  - name: Shippo
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+      - 🛒 跨境电商
+    include-all: true
+  - name: Easyship
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+      - 🛒 跨境电商
+    include-all: true
+  - name: ShipBob
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+      - 🛒 跨境电商
+    include-all: true
+  - name: Flexport
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+      - 🛒 跨境电商
+    include-all: true
+  - name: Mixpanel
+    type: select
+    proxies:
+      - NR-Main
+      - 📢 广告营销
+      - 💻 软件开发
+    include-all: true
+  - name: Amplitude
+    type: select
+    proxies:
+      - NR-Main
+      - 📢 广告营销
+      - 💻 软件开发
+    include-all: true
+  - name: Ahrefs
+    type: select
+    proxies:
+      - NR-Main
+      - 📢 广告营销
+      - 🌍 域名建站
+    include-all: true
+  - name: Semrush
+    type: select
+    proxies:
+      - NR-Main
+      - 📢 广告营销
+      - 🌍 域名建站
+    include-all: true
+  - name: Similarweb
+    type: select
+    proxies:
+      - NR-Main
+      - 📢 广告营销
+      - 🌍 域名建站
+    include-all: true
+  - name: HubSpot
+    type: select
+    proxies:
+      - NR-Main
+      - 📢 广告营销
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Zendesk
+    type: select
+    proxies:
+      - NR-Main
+      - 📢 广告营销
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Intercom
+    type: select
+    proxies:
+      - NR-Main
+      - 📢 广告营销
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Crisp
+    type: select
+    proxies:
+      - NR-Main
+      - 📢 广告营销
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Buffer
+    type: select
+    proxies:
+      - NR-Main
+      - 📢 广告营销
+      - 📱 社交平台
+    include-all: true
+  - name: Hootsuite
+    type: select
+    proxies:
+      - NR-Main
+      - 📢 广告营销
+      - 📱 社交平台
+    include-all: true
+  - name: Notion
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 🤖 人工智能
+      - 📧 邮件服务
+    include-all: true
+  - name: Slack
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 💬 即时通信
+    include-all: true
+  - name: Figma
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 💬 即时通信
+      - 🤖 人工智能
+    include-all: true
+  - name: Canva
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 💬 即时通信
+      - 🤖 人工智能
+    include-all: true
+  - name: Miro
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 💬 即时通信
+    include-all: true
+  - name: Trello
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 💬 即时通信
+    include-all: true
+  - name: Asana
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 💬 即时通信
+    include-all: true
+  - name: Monday
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 💬 即时通信
+    include-all: true
+  - name: ClickUp
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 💬 即时通信
+    include-all: true
+  - name: Airtable
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 💬 即时通信
+    include-all: true
+  - name: Obsidian
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 💬 即时通信
+    include-all: true
+  - name: Evernote
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 💬 即时通信
+    include-all: true
+  - name: Linear
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 💻 软件开发
+    include-all: true
+  - name: Jira
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 💻 软件开发
+    include-all: true
+  - name: Confluence
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 💻 软件开发
+    include-all: true
+  - name: Dropbox
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 📥 下载加速
+    include-all: true
+  - name: Box
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 📥 下载加速
+    include-all: true
+  - name: MEGA
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 📥 下载加速
+    include-all: true
+  - name: pCloud
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 📥 下载加速
+    include-all: true
+  - name: Netflix
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+      - 🎮 游戏娱乐
+    include-all: true
+  - name: Disney+
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: Hulu
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: HBO Max
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: Paramount+
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: Peacock
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: Crunchyroll
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: Spotify
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: Tidal
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: Deezer
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: SoundCloud
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: Vimeo
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: Plex
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: Twitch
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+      - 🎮 游戏娱乐
+      - 📱 社交平台
+    include-all: true
+  - name: Kick
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+      - 🎮 游戏娱乐
+      - 📱 社交平台
+    include-all: true
+  - name: Steam
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Epic Games
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+      - 💻 软件开发
+    include-all: true
+  - name: GOG
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Battle.net
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: EA
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Ubisoft
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: PlayStation
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Nintendo
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Riot Games
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Roblox
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Wikipedia
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: BBC
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+      - 🎬 流媒体
+    include-all: true
+  - name: Reuters
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: Bloomberg
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: Financial Times
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: The New York Times
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: Coursera
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: Udemy
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: edX
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: arXiv
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: Medium
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+      - 📱 社交平台
+    include-all: true
+  - name: Substack
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+      - 📱 社交平台
+    include-all: true
+  - name: Internet Archive
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+      - 📥 下载加速
+    include-all: true
+  - name: ipify
+    type: select
+    proxies:
+      - NR-Main
+      - 🧪 网络诊断
+    include-all: true
+  - name: BrowserLeaks
+    type: select
+    proxies:
+      - NR-Main
+      - 🧪 网络诊断
+    include-all: true
+  - name: DNSLeakTest
+    type: select
+    proxies:
+      - NR-Main
+      - 🧪 网络诊断
+    include-all: true
+  - name: test-ipv6
+    type: select
+    proxies:
+      - NR-Main
+      - 🧪 网络诊断
+    include-all: true
+  - name: Mistral AI
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Cohere
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: DeepInfra
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Fireworks AI
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Cerebras
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: fal
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Modal
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: OpenCode
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Manus
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 📋 办公协作
+    include-all: true
+  - name: Genspark
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 📋 办公协作
+    include-all: true
+  - name: Gamma
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 📋 办公协作
+    include-all: true
+  - name: Granola
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 📋 办公协作
+    include-all: true
+  - name: Otter.ai
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 📋 办公协作
+    include-all: true
+  - name: Grammarly
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 📋 办公协作
+    include-all: true
+  - name: DeepL
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 📋 办公协作
+    include-all: true
+  - name: Lovable
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+      - 🌍 域名建站
+    include-all: true
+  - name: Replit
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+      - 🌍 域名建站
+    include-all: true
+  - name: Base44
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+      - 🌍 域名建站
+    include-all: true
+  - name: Bolt.new
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 💻 软件开发
+      - 🌍 域名建站
+    include-all: true
+  - name: HeyGen
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 🎬 流媒体
+    include-all: true
+  - name: Higgsfield
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 🎬 流媒体
+    include-all: true
+  - name: Luma AI
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 🎬 流媒体
+    include-all: true
+  - name: Pika
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 🎬 流媒体
+    include-all: true
+  - name: Descript
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 🎬 流媒体
+    include-all: true
+  - name: Synthesia
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 🎬 流媒体
+    include-all: true
+  - name: Photoroom
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 📋 办公协作
+      - 📢 广告营销
+    include-all: true
+  - name: Freepik
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 📋 办公协作
+      - 📢 广告营销
+    include-all: true
+  - name: Leonardo.Ai
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 📋 办公协作
+      - 📢 广告营销
+    include-all: true
+  - name: Ideogram
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 📋 办公协作
+      - 📢 广告营销
+    include-all: true
+  - name: Character.AI
+    type: select
+    proxies:
+      - NR-Main
+      - 🤖 人工智能
+      - 📱 社交平台
+    include-all: true
+  - name: Kwai
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+      - 🎬 流媒体
+    include-all: true
+  - name: BIGO LIVE
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+      - 🎬 流媒体
+    include-all: true
+  - name: Zalo
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+      - 💬 即时通信
+    include-all: true
+  - name: imo
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+      - 💬 即时通信
+    include-all: true
+  - name: Threema
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+      - 💬 即时通信
+    include-all: true
+  - name: Element
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+      - 💬 即时通信
+    include-all: true
+  - name: BeReal
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+    include-all: true
+  - name: Nextdoor
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+    include-all: true
+  - name: Tinder
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+    include-all: true
+  - name: Bumble
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+    include-all: true
+  - name: Hinge
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+    include-all: true
+  - name: Pixiv
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+    include-all: true
+  - name: Weverse
+    type: select
+    proxies:
+      - NR-Main
+      - 📱 社交平台
+    include-all: true
+  - name: Mailjet
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 💻 软件开发
+    include-all: true
+  - name: Mailtrap
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 💻 软件开发
+    include-all: true
+  - name: MailerSend
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 💻 软件开发
+    include-all: true
+  - name: Kit
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 📢 广告营销
+    include-all: true
+  - name: MailerLite
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 📢 广告营销
+    include-all: true
+  - name: beehiiv
+    type: select
+    proxies:
+      - NR-Main
+      - 📧 邮件服务
+      - 📢 广告营销
+    include-all: true
+  - name: Dashlane
+    type: select
+    proxies:
+      - NR-Main
+      - 🔐 身份安全
+    include-all: true
+  - name: Keeper
+    type: select
+    proxies:
+      - NR-Main
+      - 🔐 身份安全
+    include-all: true
+  - name: NordPass
+    type: select
+    proxies:
+      - NR-Main
+      - 🔐 身份安全
+    include-all: true
+  - name: Enpass
+    type: select
+    proxies:
+      - NR-Main
+      - 🔐 身份安全
+    include-all: true
+  - name: Duo Security
+    type: select
+    proxies:
+      - NR-Main
+      - 🔐 身份安全
+    include-all: true
+  - name: Stytch
+    type: select
+    proxies:
+      - NR-Main
+      - 🔐 身份安全
+      - 💻 软件开发
+    include-all: true
+  - name: WorkOS
+    type: select
+    proxies:
+      - NR-Main
+      - 🔐 身份安全
+      - 💻 软件开发
+    include-all: true
+  - name: Mint Mobile
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: Visible
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: Cricket Wireless
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: Vodafone UK
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: EE
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: O2 UK
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: giffgaff
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: Lyca Mobile UK
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: 2degrees
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: Holafly
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: aloSIM
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: Roamless
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: Firsty
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+    include-all: true
+  - name: Vonage
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+      - 💻 软件开发
+    include-all: true
+  - name: Sinch
+    type: select
+    proxies:
+      - NR-Main
+      - 📡 海外通信
+      - 💻 软件开发
+    include-all: true
+  - name: Stack Overflow
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📚 新闻知识
+    include-all: true
+  - name: DEV Community
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📚 新闻知识
+    include-all: true
+  - name: Hashnode
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📚 新闻知识
+    include-all: true
+  - name: Postman
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+    include-all: true
+  - name: Insomnia
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+    include-all: true
+  - name: CodePen
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+    include-all: true
+  - name: CodeSandbox
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+    include-all: true
+  - name: Sourcegraph
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+    include-all: true
+  - name: Sentry
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+    include-all: true
+  - name: CircleCI
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+    include-all: true
+  - name: SonarQube Cloud
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+    include-all: true
+  - name: RubyGems
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Packagist
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Flathub
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Chocolatey
+    type: select
+    proxies:
+      - NR-Main
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Fly.io
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Heroku
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Scaleway
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Upstash
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: PlanetScale
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Redis Cloud
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Datadog
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Grafana Cloud
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Elastic Cloud
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Backblaze
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Wasabi
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Fastly
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Akamai
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: RunPod
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Lambda Cloud
+    type: select
+    proxies:
+      - NR-Main
+      - ☁️ 云计算
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Cloudways
+    type: select
+    proxies:
+      - NR-Main
+      - 🌍 域名建站
+    include-all: true
+  - name: Hostinger
+    type: select
+    proxies:
+      - NR-Main
+      - 🌍 域名建站
+    include-all: true
+  - name: Bluehost
+    type: select
+    proxies:
+      - NR-Main
+      - 🌍 域名建站
+    include-all: true
+  - name: Squarespace
+    type: select
+    proxies:
+      - NR-Main
+      - 🌍 域名建站
+    include-all: true
+  - name: Gandi
+    type: select
+    proxies:
+      - NR-Main
+      - 🌍 域名建站
+    include-all: true
+  - name: Hover
+    type: select
+    proxies:
+      - NR-Main
+      - 🌍 域名建站
+    include-all: true
+  - name: Carrd
+    type: select
+    proxies:
+      - NR-Main
+      - 🌍 域名建站
+      - 📢 广告营销
+    include-all: true
+  - name: Linktree
+    type: select
+    proxies:
+      - NR-Main
+      - 🌍 域名建站
+      - 📢 广告营销
+    include-all: true
+  - name: Beacons
+    type: select
+    proxies:
+      - NR-Main
+      - 🌍 域名建站
+      - 📢 广告营销
+    include-all: true
+  - name: Mercado Libre
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: Rakuten
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: Coupang
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: Tokopedia
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: Target
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: Best Buy
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: Costco
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: Newegg
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: iHerb
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: Wayfair
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: Zalando
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: Vinted
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: Depop
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: Whatnot
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+    include-all: true
+  - name: Faire
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+      - 🚚 物流供应链
+    include-all: true
+  - name: ShipMonk
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+      - 🚚 物流供应链
+    include-all: true
+  - name: Ko-fi
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+      - 📱 社交平台
+    include-all: true
+  - name: Buy Me a Coffee
+    type: select
+    proxies:
+      - NR-Main
+      - 🛒 跨境电商
+      - 📱 社交平台
+    include-all: true
+  - name: Square
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+      - 🛒 跨境电商
+    include-all: true
+  - name: Klarna
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+      - 🛒 跨境电商
+    include-all: true
+  - name: Afterpay
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+      - 🛒 跨境电商
+    include-all: true
+  - name: Lemon Squeezy
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+      - 🛒 跨境电商
+    include-all: true
+  - name: Polar
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+      - 🛒 跨境电商
+    include-all: true
+  - name: Cash App
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+    include-all: true
+  - name: Venmo
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+    include-all: true
+  - name: Zelle
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+    include-all: true
+  - name: Monzo
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+    include-all: true
+  - name: N26
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+    include-all: true
+  - name: Chime
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+    include-all: true
+  - name: Charles Schwab
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+    include-all: true
+  - name: Fidelity
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+    include-all: true
+  - name: Robinhood
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+    include-all: true
+  - name: Webull
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+    include-all: true
+  - name: Coinbase
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+    include-all: true
+  - name: Kraken
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+    include-all: true
+  - name: Binance
+    type: select
+    proxies:
+      - NR-Main
+      - 💳 金融支付
+    include-all: true
+  - name: Salesforce
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Workday
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Rippling
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Deel
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Remote
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Gusto
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: BambooHR
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: FreshBooks
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Clerky
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+    include-all: true
+  - name: Harbor Compliance
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+    include-all: true
+  - name: YunExpress
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+    include-all: true
+  - name: DPD
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+    include-all: true
+  - name: Evri
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+    include-all: true
+  - name: GLS
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+    include-all: true
+  - name: Aramex
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+    include-all: true
+  - name: Japan Post
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+    include-all: true
+  - name: NZ Post
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+    include-all: true
+  - name: ShipHero
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+      - 🛒 跨境电商
+    include-all: true
+  - name: Shiprocket
+    type: select
+    proxies:
+      - NR-Main
+      - 🚚 物流供应链
+      - 🛒 跨境电商
+    include-all: true
+  - name: Hotjar
+    type: select
+    proxies:
+      - NR-Main
+      - 📢 广告营销
+    include-all: true
+  - name: Matomo Cloud
+    type: select
+    proxies:
+      - NR-Main
+      - 📢 广告营销
+    include-all: true
+  - name: FullStory
+    type: select
+    proxies:
+      - NR-Main
+      - 📢 广告营销
+    include-all: true
+  - name: Adjust
+    type: select
+    proxies:
+      - NR-Main
+      - 📢 广告营销
+    include-all: true
+  - name: AppsFlyer
+    type: select
+    proxies:
+      - NR-Main
+      - 📢 广告营销
+    include-all: true
+  - name: Branch
+    type: select
+    proxies:
+      - NR-Main
+      - 📢 广告营销
+    include-all: true
+  - name: Freshdesk
+    type: select
+    proxies:
+      - NR-Main
+      - 📢 广告营销
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Gorgias
+    type: select
+    proxies:
+      - NR-Main
+      - 📢 广告营销
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Front
+    type: select
+    proxies:
+      - NR-Main
+      - 📢 广告营销
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Sprout Social
+    type: select
+    proxies:
+      - NR-Main
+      - 📢 广告营销
+      - 📱 社交平台
+    include-all: true
+  - name: Later
+    type: select
+    proxies:
+      - NR-Main
+      - 📢 广告营销
+      - 📱 社交平台
+    include-all: true
+  - name: Calendly
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+    include-all: true
+  - name: Todoist
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+    include-all: true
+  - name: TickTick 国际版
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+    include-all: true
+  - name: Coda
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+    include-all: true
+  - name: Basecamp
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+    include-all: true
+  - name: Smartsheet
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+    include-all: true
+  - name: Lucidchart
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+    include-all: true
+  - name: Whimsical
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+    include-all: true
+  - name: Excalidraw
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+    include-all: true
+  - name: Typeform
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+    include-all: true
+  - name: SurveyMonkey
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+    include-all: true
+  - name: WeTransfer
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 📥 下载加速
+    include-all: true
+  - name: Sync.com
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 📥 下载加速
+    include-all: true
+  - name: MediaFire
+    type: select
+    proxies:
+      - NR-Main
+      - 📋 办公协作
+      - 📥 下载加速
+    include-all: true
+  - name: DAZN
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: ESPN+
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: Fubo
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: Tubi
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: Pluto TV
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: Discovery+
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: TVNZ+
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: Stan
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: Abema
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: U-NEXT
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: TVING
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: Viki
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: iQIYI 国际版
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: WeTV
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: Viu
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: Bilibili 国际版
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: Pandora
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: Qobuz
+    type: select
+    proxies:
+      - NR-Main
+      - 🎬 流媒体
+    include-all: true
+  - name: NVIDIA GeForce NOW
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: HoYoverse 国际服
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Supercell
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Wargaming
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Rockstar Games
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: 2K
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Square Enix
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Bandai Namco
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Capcom
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: itch.io
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Modrinth
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: CurseForge
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Nexus Mods
+    type: select
+    proxies:
+      - NR-Main
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: CNN
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: The Guardian
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: The Wall Street Journal
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: The Economist
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: Associated Press
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: Al Jazeera
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: Nikkei Asia
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: The Washington Post
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: Duolingo
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: Khan Academy
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: Skillshare
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: Quizlet
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: ResearchGate
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: JSTOR
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: PubMed
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: ScienceDirect
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: Springer Nature
+    type: select
+    proxies:
+      - NR-Main
+      - 📚 新闻知识
+    include-all: true
+  - name: Speedtest by Ookla
+    type: select
+    proxies:
+      - NR-Main
+      - 🧪 网络诊断
+    include-all: true
+  - name: IPinfo
+    type: select
+    proxies:
+      - NR-Main
+      - 🧪 网络诊断
+    include-all: true
+  - name: IPWhois
+    type: select
+    proxies:
+      - NR-Main
+      - 🧪 网络诊断
+    include-all: true
+  - name: WhatIsMyIP
+    type: select
+    proxies:
+      - NR-Main
+      - 🧪 网络诊断
+    include-all: true
+  - name: ipleak.net
+    type: select
+    proxies:
+      - NR-Main
+      - 🧪 网络诊断
+    include-all: true
+  - name: Booking.com
+    type: select
+    proxies:
+      - NR-Main
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Airbnb
+    type: select
+    proxies:
+      - NR-Main
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Agoda
+    type: select
+    proxies:
+      - NR-Main
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Expedia
+    type: select
+    proxies:
+      - NR-Main
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Hotels.com
+    type: select
+    proxies:
+      - NR-Main
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Trip.com 国际版
+    type: select
+    proxies:
+      - NR-Main
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Skyscanner
+    type: select
+    proxies:
+      - NR-Main
+      - ✈️ 旅行出行
+    include-all: true
+  - name: KAYAK
+    type: select
+    proxies:
+      - NR-Main
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Tripadvisor
+    type: select
+    proxies:
+      - NR-Main
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Klook
+    type: select
+    proxies:
+      - NR-Main
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Uber
+    type: select
+    proxies:
+      - NR-Main
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Lyft
+    type: select
+    proxies:
+      - NR-Main
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Grab
+    type: select
+    proxies:
+      - NR-Main
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Bolt 出行
+    type: select
+    proxies:
+      - NR-Main
+      - ✈️ 旅行出行
+    include-all: true
+  - name: DoorDash
+    type: select
+    proxies:
+      - NR-Main
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Deliveroo
+    type: select
+    proxies:
+      - NR-Main
+      - ✈️ 旅行出行
+    include-all: true
+  - name: foodpanda
+    type: select
+    proxies:
+      - NR-Main
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Instacart
+    type: select
+    proxies:
+      - NR-Main
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Upwork
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Fiverr
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Freelancer.com
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Toptal
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Indeed
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Glassdoor
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Wellfound
+    type: select
+    proxies:
+      - NR-Main
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+hosts: {} #!replace
