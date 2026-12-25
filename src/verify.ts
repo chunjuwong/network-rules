@@ -20,10 +20,9 @@ async function check() {
     )
       throw Error("unsafe path");
     if (disk) return readFileSync(dest + "/" + path);
-    const r = await fetch(root + path, {
-      redirect: "error",
-      signal: AbortSignal.timeout(15000),
-    });
+    // GitHub Raw occasionally throttles a single file. Retry that file before
+    // restarting the manifest check. Never skip the digest or byte comparison.
+    const r = await fetchResource(root + path);
     if (
       !r.ok ||
       (r.headers.get("content-type")?.includes("text/html") &&
@@ -46,15 +45,27 @@ async function check() {
   ])
     if (!m.files[k]) throw Error("missing " + k);
   const paths = Object.keys(m.files);
-  for (let i = 0; i < paths.length; i += 5)
+  for (let i = 0; i < paths.length; i += 2)
     await Promise.all(
-      paths.slice(i, i + 5).map(async (path) => {
+      paths.slice(i, i + 2).map(async (path) => {
         const buf = await get(path);
         if (createHash("sha256").update(buf).digest("hex") !== m.files[path])
           throw Error("digest mismatch " + path);
       }),
     );
   console.log(ref, paths.length, "verified");
+}
+async function fetchResource(url: string): Promise<Response> {
+  for (let attempt = 0; ; attempt++) {
+    const response = await fetch(url, {
+      redirect: "error",
+      signal: AbortSignal.timeout(15000),
+    });
+    if (attempt >= 4 || ![429, 502, 503, 504].includes(response.status))
+      return response;
+    await response.body?.cancel();
+    await wait(1000 * 2 ** attempt + Math.floor(Math.random() * 500));
+  }
 }
 for (let attempt = 0; ; attempt++) {
   try {

@@ -44,7 +44,7 @@ let b=document.createElement('button');b.textContent=t+' · '+rows.filter(r=>r[4
 const norm=s=>s.toLowerCase().replace(/[\s.\-]/g,'')
 function render(){
 let k=$('policy').value,c=$('area').value,s=norm($('q').value)
-let list=rows.filter((r,i)=>$("scope").value==="add"?i>=293:$("scope").value==="merge"?Object.hasOwn(merges,r[0]):true).filter(([n,f,d,a,p,b])=>(!c||c===d)&&p.includes(k)&&norm([n,f,d,a,b,...a.split('、').map(t=>n+t)].join('/')).includes(s))
+let list=rows.filter((r,i)=>$("scope").value==="add"?i>=293:$("scope").value==="merge"?Object.hasOwn(merges,r[0]):true).filter(([n,f,d,a,p,b])=>(!c||c===d)&&p.includes(k)&&norm([n,f,d,a,b,...a.split('、').map(t=>n+t)].join('/')).includes(s)).sort((a,b)=>products.indexOf(a[0])-products.indexOf(b[0]))
 $('count').textContent=list.length+' / '+rows.length
 document.querySelectorAll('#links button').forEach(b=>b.classList.toggle('on',b.dataset.id===k))
 $('body').innerHTML=list.map(([n,f,d,a,p,b])=>'<tr><td><strong>'+n+'</strong>生态 · '+f+'<em>'+d+'</em></td><td>'+(Object.hasOwn(merges,n)?a.replace(merges[n],'<b>新增 · '+merges[n]+'</b>'):(a||n+' 自有服务'))+'</td><td>'+[...p].map(j=>'<button class="tag" data-id="'+j+'">'+pol[j]+'</button>').join('')+'</td><td><b>默认主代理</b><em>可选地区 / 具体节点</em>'+b+'</td></tr>').join('')||'<tr><td colspan="4">没有符合条件的平台，请重置筛选。</td></tr>'}
@@ -64,7 +64,9 @@ $('traces').innerHTML=cases.map(([s,t],i)=>'<div><span>'+s+'</span><b>'+trace(i=
 }
 function edit(){let n=$('prod').value;$('choice').length=0;groups[n].forEach(v=>opt('choice',v));$('choice').value=chosen[n];show()}
 function reset(){chosen=Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,v[0]]));$('mode').selectedIndex=0;$('prod').value=other;edit()}
-Object.keys(groups).forEach(n=>opt('prod',n))
+const products=rows.map(r=>r[0]).sort(new Intl.Collator('en',{numeric:true,sensitivity:'base',ignorePunctuation:true}).compare)
+const entries=[main,...Object.values(pol),...products,other,last]
+entries.concat(Object.keys(groups).filter(n=>!entries.includes(n))).forEach(n=>opt('prod',n))
 $('prod').onchange=edit;$('choice').onchange=()=>{chosen[$('prod').value]=$('choice').value;show()}
 $('defaults').onclick=reset;$('mode').onchange=show
 $('preset').onclick=()=>{reset();Object.assign(chosen,{Google:'美国 01',OpenAI:pol.智,Anthropic:pol.智,[pol.智]:'🇺🇸 美国',[other]:'🇸🇬 新加坡',[last]:'🇯🇵 日本',GitHub:'日本 02'});edit()}
