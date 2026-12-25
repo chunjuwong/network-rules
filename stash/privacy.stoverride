@@ -1,4 +1,5 @@
 name: Network Rules privacy
+icon: https://raw.githubusercontent.com/chunjuwong/network-rules/main/docs/stash/network.png
 rules:
   - DOMAIN-SUFFIX,ad.doubleclick.net,REJECT
   - DOMAIN-SUFFIX,adservice.google.de,REJECT

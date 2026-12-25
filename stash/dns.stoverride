@@ -42,6 +42,7 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 name: "Network Rules DNS"
+icon: https://raw.githubusercontent.com/chunjuwong/network-rules/main/docs/stash/network.png
 arguments-version: 1
 arguments: {"exit":{"type":"input","title":"主出口策略组","default":"PROXY"}}
 dns:

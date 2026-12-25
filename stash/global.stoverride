@@ -42,6 +42,7 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 name: Network Rules global
+icon: https://raw.githubusercontent.com/chunjuwong/network-rules/main/docs/stash/network.png
 arguments-version: 1
 arguments:
   exit:

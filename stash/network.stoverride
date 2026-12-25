@@ -1,4 +1,5 @@
 name: "Network Rules"
+icon: https://raw.githubusercontent.com/chunjuwong/network-rules/main/docs/stash/network.png
 arguments-version: 1
 arguments: {"exit":{"type":"input","title":"主出口策略组","default":"PROXY"}}
 rule-providers: {"nr-global":{"type":"http","behavior":"domain","url":"https://raw.githubusercontent.com/chunjuwong/network-rules/beta/rules/global.yaml","interval":86400},"nr-direct":{"type":"http","behavior":"domain","url":"https://raw.githubusercontent.com/chunjuwong/network-rules/beta/rules/direct.yaml","interval":86400},"nr-cn-ipv4":{"type":"http","behavior":"ipcidr","url":"https://raw.githubusercontent.com/chunjuwong/network-rules/beta/rules/ipv4.yaml","interval":86400},"nr-cn-ipv6":{"type":"http","behavior":"ipcidr","url":"https://raw.githubusercontent.com/chunjuwong/network-rules/beta/rules/ipv6.yaml","interval":86400}}

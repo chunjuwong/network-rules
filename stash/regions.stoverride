@@ -1,9 +1,9 @@
-name: Network Rules · 地区分组
-desc: 放在托管业务版或过滤版下方。请先选择地区内节点，再选择主代理。REJECT 表示尚未选择。
+name: Network Rules · 地区分组（旧版）
+icon: https://raw.githubusercontent.com/chunjuwong/network-rules/main/docs/stash/network.png
+desc: 请停用本项，改为只启用带地区分组的业务版或过滤版。
 proxy-groups: #!replace
   - name: 🌐 主代理
     type: select
-    include-all: true
     proxies:
       - REJECT
       - 🇭🇰 香港
@@ -56,6 +56,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
+    include-all-proxies: true
+    include-all-providers: true
   - name: 🤖 人工智能
     type: select
     proxies:
@@ -110,7 +112,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 📧 邮件服务
     type: select
     proxies:
@@ -165,7 +168,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 📢 广告营销
     type: select
     proxies:
@@ -220,7 +224,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: ☁️ 云计算
     type: select
     proxies:
@@ -275,7 +280,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 🎬 流媒体
     type: select
     proxies:
@@ -330,7 +336,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 📋 办公协作
     type: select
     proxies:
@@ -385,7 +392,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 📡 海外通信
     type: select
     proxies:
@@ -440,7 +448,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 💬 即时通信
     type: select
     proxies:
@@ -495,7 +504,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 💻 软件开发
     type: select
     proxies:
@@ -550,7 +560,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 🌍 域名建站
     type: select
     proxies:
@@ -605,7 +616,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 📚 新闻知识
     type: select
     proxies:
@@ -660,7 +672,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 📥 下载加速
     type: select
     proxies:
@@ -715,7 +728,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 🔐 身份安全
     type: select
     proxies:
@@ -770,7 +784,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 📱 社交平台
     type: select
     proxies:
@@ -825,7 +840,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: ✈️ 旅行出行
     type: select
     proxies:
@@ -880,7 +896,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 💳 金融支付
     type: select
     proxies:
@@ -935,7 +952,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 🎮 游戏娱乐
     type: select
     proxies:
@@ -990,7 +1008,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 🛒 跨境电商
     type: select
     proxies:
@@ -1045,7 +1064,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 🚚 物流供应链
     type: select
     proxies:
@@ -1100,7 +1120,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 🏢 企业服务
     type: select
     proxies:
@@ -1155,7 +1176,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 🧪 网络诊断
     type: select
     proxies:
@@ -1210,7 +1232,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 🌍 其他海外服务
     type: select
     proxies:
@@ -1265,7 +1288,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 🐟 漏网之鱼
     type: select
     proxies:
@@ -1320,7 +1344,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 1Password
     type: select
     proxies:
@@ -1376,7 +1401,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 2degrees
     type: select
     proxies:
@@ -1432,7 +1458,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 2FAS
     type: select
     proxies:
@@ -1488,7 +1515,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 2K
     type: select
     proxies:
@@ -1545,7 +1573,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 3HK
     type: select
     proxies:
@@ -1601,7 +1630,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 9eSIM
     type: select
     proxies:
@@ -1657,7 +1687,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 17TRACK
     type: select
     proxies:
@@ -1713,7 +1744,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Abema
     type: select
     proxies:
@@ -1769,7 +1801,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Addy.io
     type: select
     proxies:
@@ -1826,7 +1859,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Adjust
     type: select
     proxies:
@@ -1882,7 +1916,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Adobe
     type: select
     proxies:
@@ -1941,7 +1976,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Adyen
     type: select
     proxies:
@@ -2000,7 +2036,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Afterpay
     type: select
     proxies:
@@ -2057,7 +2094,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: AfterShip
     type: select
     proxies:
@@ -2114,7 +2152,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Agoda
     type: select
     proxies:
@@ -2170,7 +2209,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Ahrefs
     type: select
     proxies:
@@ -2227,7 +2267,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Airalo
     type: select
     proxies:
@@ -2284,7 +2325,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Airbnb
     type: select
     proxies:
@@ -2340,7 +2382,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Airtable
     type: select
     proxies:
@@ -2397,7 +2440,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Airwallex
     type: select
     proxies:
@@ -2456,7 +2500,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Akamai
     type: select
     proxies:
@@ -2513,7 +2558,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Alibaba
     type: select
     proxies:
@@ -2569,7 +2615,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: AliExpress
     type: select
     proxies:
@@ -2625,7 +2672,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Al Jazeera
     type: select
     proxies:
@@ -2681,7 +2729,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: aloSIM
     type: select
     proxies:
@@ -2737,7 +2786,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Amazon
     type: select
     proxies:
@@ -2798,7 +2848,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Amplitude
     type: select
     proxies:
@@ -2855,7 +2906,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Anthropic
     type: select
     proxies:
@@ -2912,7 +2964,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: AOL
     type: select
     proxies:
@@ -2968,7 +3021,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Apple
     type: select
     proxies:
@@ -3032,7 +3086,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: AppsFlyer
     type: select
     proxies:
@@ -3088,7 +3143,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Aramex
     type: select
     proxies:
@@ -3144,7 +3200,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: arXiv
     type: select
     proxies:
@@ -3200,7 +3257,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Asana
     type: select
     proxies:
@@ -3257,7 +3315,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Associated Press
     type: select
     proxies:
@@ -3313,7 +3372,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: AT&T
     type: select
     proxies:
@@ -3369,7 +3429,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Australia Post
     type: select
     proxies:
@@ -3425,7 +3486,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Auth0
     type: select
     proxies:
@@ -3482,7 +3544,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: AWS
     type: select
     proxies:
@@ -3542,7 +3605,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Backblaze
     type: select
     proxies:
@@ -3599,7 +3663,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: BambooHR
     type: select
     proxies:
@@ -3656,7 +3721,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Bandai Namco
     type: select
     proxies:
@@ -3713,7 +3779,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Base44
     type: select
     proxies:
@@ -3771,7 +3838,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Basecamp
     type: select
     proxies:
@@ -3827,7 +3895,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Battle.net
     type: select
     proxies:
@@ -3884,7 +3953,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: BBC
     type: select
     proxies:
@@ -3941,7 +4011,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Beacons
     type: select
     proxies:
@@ -3998,7 +4069,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: beehiiv
     type: select
     proxies:
@@ -4055,7 +4127,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: BeReal
     type: select
     proxies:
@@ -4111,7 +4184,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Best Buy
     type: select
     proxies:
@@ -4167,7 +4241,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: BigCommerce
     type: select
     proxies:
@@ -4224,7 +4299,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: BIGO LIVE
     type: select
     proxies:
@@ -4281,7 +4357,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Bilibili 国际版
     type: select
     proxies:
@@ -4337,7 +4414,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Binance
     type: select
     proxies:
@@ -4393,7 +4471,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Bitbucket
     type: select
     proxies:
@@ -4450,7 +4529,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Bitwarden
     type: select
     proxies:
@@ -4506,7 +4586,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Bizee
     type: select
     proxies:
@@ -4562,7 +4643,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Bloomberg
     type: select
     proxies:
@@ -4618,7 +4700,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Bluehost
     type: select
     proxies:
@@ -4674,7 +4757,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Bluesky
     type: select
     proxies:
@@ -4730,7 +4814,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Bolt.new
     type: select
     proxies:
@@ -4788,7 +4873,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Bolt 出行
     type: select
     proxies:
@@ -4844,7 +4930,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Booking.com
     type: select
     proxies:
@@ -4900,7 +4987,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Box
     type: select
     proxies:
@@ -4957,7 +5045,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Branch
     type: select
     proxies:
@@ -5013,7 +5102,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Brevo
     type: select
     proxies:
@@ -5071,7 +5161,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Brex
     type: select
     proxies:
@@ -5128,7 +5219,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: BrowserLeaks
     type: select
     proxies:
@@ -5184,7 +5276,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Buffer
     type: select
     proxies:
@@ -5241,7 +5334,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Bumble
     type: select
     proxies:
@@ -5297,7 +5391,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Bun
     type: select
     proxies:
@@ -5354,7 +5449,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Buy Me a Coffee
     type: select
     proxies:
@@ -5411,7 +5507,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Calendly
     type: select
     proxies:
@@ -5467,7 +5564,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Canada Post
     type: select
     proxies:
@@ -5523,7 +5621,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: CanoKey
     type: select
     proxies:
@@ -5579,7 +5678,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Canva
     type: select
     proxies:
@@ -5637,7 +5737,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Capcom
     type: select
     proxies:
@@ -5694,7 +5795,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: CapCut
     type: select
     proxies:
@@ -5752,7 +5854,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Carrd
     type: select
     proxies:
@@ -5809,7 +5912,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Cash App
     type: select
     proxies:
@@ -5865,7 +5969,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Cerebras
     type: select
     proxies:
@@ -5922,7 +6027,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Character.AI
     type: select
     proxies:
@@ -5979,7 +6085,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Charles Schwab
     type: select
     proxies:
@@ -6035,7 +6142,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Checkout.com
     type: select
     proxies:
@@ -6094,7 +6202,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Chime
     type: select
     proxies:
@@ -6150,7 +6259,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Chocolatey
     type: select
     proxies:
@@ -6207,7 +6317,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: CircleCI
     type: select
     proxies:
@@ -6263,7 +6374,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: CJdropshipping
     type: select
     proxies:
@@ -6320,7 +6432,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Clerk
     type: select
     proxies:
@@ -6377,7 +6490,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Clerky
     type: select
     proxies:
@@ -6433,7 +6547,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: ClickUp
     type: select
     proxies:
@@ -6490,7 +6605,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Cloudflare
     type: select
     proxies:
@@ -6551,7 +6667,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Cloudways
     type: select
     proxies:
@@ -6607,7 +6724,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: CNN
     type: select
     proxies:
@@ -6663,7 +6781,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Coda
     type: select
     proxies:
@@ -6719,7 +6838,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: CodePen
     type: select
     proxies:
@@ -6775,7 +6895,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: CodeSandbox
     type: select
     proxies:
@@ -6831,7 +6952,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Cohere
     type: select
     proxies:
@@ -6888,7 +7010,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Coinbase
     type: select
     proxies:
@@ -6944,7 +7067,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Conda
     type: select
     proxies:
@@ -7001,7 +7125,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Confluence
     type: select
     proxies:
@@ -7058,7 +7183,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Costco
     type: select
     proxies:
@@ -7114,7 +7240,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Coupang
     type: select
     proxies:
@@ -7170,7 +7297,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Coursera
     type: select
     proxies:
@@ -7226,7 +7354,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Cricket Wireless
     type: select
     proxies:
@@ -7282,7 +7411,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Crisp
     type: select
     proxies:
@@ -7340,7 +7470,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Crunchyroll
     type: select
     proxies:
@@ -7396,7 +7527,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: CSL
     type: select
     proxies:
@@ -7452,7 +7584,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: CurseForge
     type: select
     proxies:
@@ -7509,7 +7642,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Cursor
     type: select
     proxies:
@@ -7566,7 +7700,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Dashlane
     type: select
     proxies:
@@ -7622,7 +7757,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Datadog
     type: select
     proxies:
@@ -7679,7 +7815,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Daum
     type: select
     proxies:
@@ -7735,7 +7872,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: DAZN
     type: select
     proxies:
@@ -7791,7 +7929,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Deel
     type: select
     proxies:
@@ -7848,7 +7987,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: DeepInfra
     type: select
     proxies:
@@ -7905,7 +8045,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: DeepL
     type: select
     proxies:
@@ -7962,7 +8103,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Deezer
     type: select
     proxies:
@@ -8018,7 +8160,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Deliveroo
     type: select
     proxies:
@@ -8074,7 +8217,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Deno
     type: select
     proxies:
@@ -8131,7 +8275,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Depop
     type: select
     proxies:
@@ -8187,7 +8332,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Descript
     type: select
     proxies:
@@ -8244,7 +8390,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: DEV Community
     type: select
     proxies:
@@ -8301,7 +8448,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: DHL
     type: select
     proxies:
@@ -8357,7 +8505,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Dify
     type: select
     proxies:
@@ -8414,7 +8563,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: DigitalOcean
     type: select
     proxies:
@@ -8471,7 +8621,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Discord
     type: select
     proxies:
@@ -8528,7 +8679,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Discovery+
     type: select
     proxies:
@@ -8584,7 +8736,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Disney+
     type: select
     proxies:
@@ -8640,7 +8793,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Disroot
     type: select
     proxies:
@@ -8696,7 +8850,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: DNSLeakTest
     type: select
     proxies:
@@ -8752,7 +8907,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Docker
     type: select
     proxies:
@@ -8810,7 +8966,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: DocuSign
     type: select
     proxies:
@@ -8867,7 +9024,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Doola
     type: select
     proxies:
@@ -8923,7 +9081,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: DoorDash
     type: select
     proxies:
@@ -8979,7 +9138,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: DPD
     type: select
     proxies:
@@ -9035,7 +9195,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Dropbox
     type: select
     proxies:
@@ -9092,7 +9253,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: DSers
     type: select
     proxies:
@@ -9149,7 +9311,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: DuckDuckGo Email
     type: select
     proxies:
@@ -9206,7 +9369,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Duolingo
     type: select
     proxies:
@@ -9262,7 +9426,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Duo Security
     type: select
     proxies:
@@ -9318,7 +9483,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Dynadot
     type: select
     proxies:
@@ -9374,7 +9540,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: EA
     type: select
     proxies:
@@ -9431,7 +9598,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Easyship
     type: select
     proxies:
@@ -9488,7 +9656,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: eBay
     type: select
     proxies:
@@ -9544,7 +9713,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: edX
     type: select
     proxies:
@@ -9600,7 +9770,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: EE
     type: select
     proxies:
@@ -9656,7 +9827,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Elastic Cloud
     type: select
     proxies:
@@ -9713,7 +9885,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Element
     type: select
     proxies:
@@ -9770,7 +9943,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: ElevenLabs
     type: select
     proxies:
@@ -9827,7 +10001,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Enpass
     type: select
     proxies:
@@ -9883,7 +10058,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Epic Games
     type: select
     proxies:
@@ -9941,7 +10117,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: ESPN+
     type: select
     proxies:
@@ -9997,7 +10174,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Etsy
     type: select
     proxies:
@@ -10053,7 +10231,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Evernote
     type: select
     proxies:
@@ -10110,7 +10289,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Evri
     type: select
     proxies:
@@ -10166,7 +10346,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Excalidraw
     type: select
     proxies:
@@ -10222,7 +10403,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Expedia
     type: select
     proxies:
@@ -10278,7 +10460,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Faire
     type: select
     proxies:
@@ -10335,7 +10518,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: fal
     type: select
     proxies:
@@ -10392,7 +10576,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Fastly
     type: select
     proxies:
@@ -10449,7 +10634,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Fastmail
     type: select
     proxies:
@@ -10505,7 +10691,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: FedEx
     type: select
     proxies:
@@ -10561,7 +10748,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Fidelity
     type: select
     proxies:
@@ -10617,7 +10805,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Figma
     type: select
     proxies:
@@ -10675,7 +10864,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Financial Times
     type: select
     proxies:
@@ -10731,7 +10921,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Firefox Relay
     type: select
     proxies:
@@ -10788,7 +10979,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Fireworks AI
     type: select
     proxies:
@@ -10845,7 +11037,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Firstbase
     type: select
     proxies:
@@ -10901,7 +11094,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Firsty
     type: select
     proxies:
@@ -10957,7 +11151,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Fiverr
     type: select
     proxies:
@@ -11014,7 +11209,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Flathub
     type: select
     proxies:
@@ -11071,7 +11267,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Flexport
     type: select
     proxies:
@@ -11128,7 +11325,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Fly.io
     type: select
     proxies:
@@ -11185,7 +11383,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: foodpanda
     type: select
     proxies:
@@ -11241,7 +11440,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Forward Email
     type: select
     proxies:
@@ -11298,7 +11498,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Framer
     type: select
     proxies:
@@ -11355,7 +11556,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Freelancer.com
     type: select
     proxies:
@@ -11412,7 +11614,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Freepik
     type: select
     proxies:
@@ -11470,7 +11673,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: FreshBooks
     type: select
     proxies:
@@ -11527,7 +11731,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Freshdesk
     type: select
     proxies:
@@ -11585,7 +11790,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Front
     type: select
     proxies:
@@ -11643,7 +11849,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Fubo
     type: select
     proxies:
@@ -11699,7 +11906,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: FullStory
     type: select
     proxies:
@@ -11755,7 +11963,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Gamma
     type: select
     proxies:
@@ -11812,7 +12021,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Gandi
     type: select
     proxies:
@@ -11868,7 +12078,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Genspark
     type: select
     proxies:
@@ -11925,7 +12136,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: giffgaff
     type: select
     proxies:
@@ -11981,7 +12193,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: GitHub
     type: select
     proxies:
@@ -12039,7 +12252,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: GitLab
     type: select
     proxies:
@@ -12096,7 +12310,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Glassdoor
     type: select
     proxies:
@@ -12153,7 +12368,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: GLS
     type: select
     proxies:
@@ -12209,7 +12425,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: GMX
     type: select
     proxies:
@@ -12265,7 +12482,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: GoDaddy
     type: select
     proxies:
@@ -12321,7 +12539,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: GOG
     type: select
     proxies:
@@ -12378,7 +12597,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Go Modules
     type: select
     proxies:
@@ -12435,7 +12655,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Google
     type: select
     proxies:
@@ -12505,7 +12726,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Gorgias
     type: select
     proxies:
@@ -12563,7 +12785,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Grab
     type: select
     proxies:
@@ -12619,7 +12842,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Gradle
     type: select
     proxies:
@@ -12676,7 +12900,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Grafana Cloud
     type: select
     proxies:
@@ -12733,7 +12958,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Grammarly
     type: select
     proxies:
@@ -12790,7 +13016,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Granola
     type: select
     proxies:
@@ -12847,7 +13074,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Groq
     type: select
     proxies:
@@ -12904,7 +13132,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Gumroad
     type: select
     proxies:
@@ -12961,7 +13190,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Gusto
     type: select
     proxies:
@@ -13018,7 +13248,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Harbor Compliance
     type: select
     proxies:
@@ -13074,7 +13305,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Hashnode
     type: select
     proxies:
@@ -13131,7 +13363,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: HBO Max
     type: select
     proxies:
@@ -13187,7 +13420,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: hCaptcha
     type: select
     proxies:
@@ -13244,7 +13478,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Heroku
     type: select
     proxies:
@@ -13301,7 +13536,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Hetzner
     type: select
     proxies:
@@ -13358,7 +13594,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: HEY
     type: select
     proxies:
@@ -13414,7 +13651,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: HeyGen
     type: select
     proxies:
@@ -13471,7 +13709,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Higgsfield
     type: select
     proxies:
@@ -13528,7 +13767,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Hinge
     type: select
     proxies:
@@ -13584,7 +13824,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Holafly
     type: select
     proxies:
@@ -13640,7 +13881,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Homebrew
     type: select
     proxies:
@@ -13697,7 +13939,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Hootsuite
     type: select
     proxies:
@@ -13754,7 +13997,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Hostinger
     type: select
     proxies:
@@ -13810,7 +14054,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Hotels.com
     type: select
     proxies:
@@ -13866,7 +14111,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Hotjar
     type: select
     proxies:
@@ -13922,7 +14168,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Hover
     type: select
     proxies:
@@ -13978,7 +14225,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: HoYoverse 国际服
     type: select
     proxies:
@@ -14035,7 +14283,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: HubSpot
     type: select
     proxies:
@@ -14093,7 +14342,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Hugging Face
     type: select
     proxies:
@@ -14151,7 +14401,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Hulu
     type: select
     proxies:
@@ -14207,7 +14458,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Hushmail
     type: select
     proxies:
@@ -14263,7 +14515,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: IBKR
     type: select
     proxies:
@@ -14319,7 +14572,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: ICANN
     type: select
     proxies:
@@ -14375,7 +14629,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Ideogram
     type: select
     proxies:
@@ -14433,7 +14688,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: iHerb
     type: select
     proxies:
@@ -14489,7 +14745,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: imo
     type: select
     proxies:
@@ -14546,7 +14803,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: ImprovMX
     type: select
     proxies:
@@ -14603,7 +14861,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Indeed
     type: select
     proxies:
@@ -14660,7 +14919,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Insomnia
     type: select
     proxies:
@@ -14716,7 +14976,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Instacart
     type: select
     proxies:
@@ -14772,7 +15033,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Intercom
     type: select
     proxies:
@@ -14830,7 +15092,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Internet Archive
     type: select
     proxies:
@@ -14887,7 +15150,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: ipify
     type: select
     proxies:
@@ -14943,7 +15207,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: IPinfo
     type: select
     proxies:
@@ -14999,7 +15264,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: ipleak.net
     type: select
     proxies:
@@ -15055,7 +15321,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: IPWhois
     type: select
     proxies:
@@ -15111,7 +15378,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: iQIYI 国际版
     type: select
     proxies:
@@ -15167,7 +15435,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: IRS
     type: select
     proxies:
@@ -15223,7 +15492,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: itch.io
     type: select
     proxies:
@@ -15280,7 +15550,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Japan Post
     type: select
     proxies:
@@ -15336,7 +15607,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: JetBrains
     type: select
     proxies:
@@ -15393,7 +15665,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Jira
     type: select
     proxies:
@@ -15450,7 +15723,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: JSTOR
     type: select
     proxies:
@@ -15506,7 +15780,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: KakaoTalk
     type: select
     proxies:
@@ -15563,7 +15838,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: KAYAK
     type: select
     proxies:
@@ -15619,7 +15895,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Keeper
     type: select
     proxies:
@@ -15675,7 +15952,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Khan Academy
     type: select
     proxies:
@@ -15731,7 +16009,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Kick
     type: select
     proxies:
@@ -15789,7 +16068,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Kit
     type: select
     proxies:
@@ -15846,7 +16126,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Klarna
     type: select
     proxies:
@@ -15903,7 +16184,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Klaviyo
     type: select
     proxies:
@@ -15961,7 +16243,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Klook
     type: select
     proxies:
@@ -16017,7 +16300,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Ko-fi
     type: select
     proxies:
@@ -16074,7 +16358,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Kraken
     type: select
     proxies:
@@ -16130,7 +16415,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Kubernetes
     type: select
     proxies:
@@ -16187,7 +16473,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Kwai
     type: select
     proxies:
@@ -16244,7 +16531,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Lambda Cloud
     type: select
     proxies:
@@ -16302,7 +16590,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Later
     type: select
     proxies:
@@ -16359,7 +16648,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Lazada
     type: select
     proxies:
@@ -16415,7 +16705,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: LegalZoom
     type: select
     proxies:
@@ -16471,7 +16762,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Lemon8
     type: select
     proxies:
@@ -16527,7 +16819,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Lemon Squeezy
     type: select
     proxies:
@@ -16584,7 +16877,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Leonardo.Ai
     type: select
     proxies:
@@ -16642,7 +16936,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Let's Encrypt
     type: select
     proxies:
@@ -16700,7 +16995,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: LINE
     type: select
     proxies:
@@ -16757,7 +17053,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Linear
     type: select
     proxies:
@@ -16814,7 +17111,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: LinkedIn
     type: select
     proxies:
@@ -16872,7 +17170,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Linktree
     type: select
     proxies:
@@ -16929,7 +17228,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Linode
     type: select
     proxies:
@@ -16986,7 +17286,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: LM Studio
     type: select
     proxies:
@@ -17044,7 +17345,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Lovable
     type: select
     proxies:
@@ -17102,7 +17404,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Lucidchart
     type: select
     proxies:
@@ -17158,7 +17461,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Luma AI
     type: select
     proxies:
@@ -17215,7 +17519,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Lyca Mobile UK
     type: select
     proxies:
@@ -17271,7 +17576,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Lyft
     type: select
     proxies:
@@ -17327,7 +17633,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Mailbox.org
     type: select
     proxies:
@@ -17383,7 +17690,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Mailchimp
     type: select
     proxies:
@@ -17441,7 +17749,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Mail.com
     type: select
     proxies:
@@ -17497,7 +17806,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: MailerLite
     type: select
     proxies:
@@ -17554,7 +17864,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: MailerSend
     type: select
     proxies:
@@ -17611,7 +17922,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Mailfence
     type: select
     proxies:
@@ -17667,7 +17979,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Mailgun
     type: select
     proxies:
@@ -17724,7 +18037,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Mailjet
     type: select
     proxies:
@@ -17781,7 +18095,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Mail.ru
     type: select
     proxies:
@@ -17837,7 +18152,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Mailtrap
     type: select
     proxies:
@@ -17894,7 +18210,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Make
     type: select
     proxies:
@@ -17952,7 +18269,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Manus
     type: select
     proxies:
@@ -18009,7 +18327,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Mastodon
     type: select
     proxies:
@@ -18065,7 +18384,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Matomo Cloud
     type: select
     proxies:
@@ -18121,7 +18441,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Maven
     type: select
     proxies:
@@ -18178,7 +18499,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: MediaFire
     type: select
     proxies:
@@ -18235,7 +18557,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Medium
     type: select
     proxies:
@@ -18292,7 +18615,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: MEGA
     type: select
     proxies:
@@ -18349,7 +18673,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Mercado Libre
     type: select
     proxies:
@@ -18405,7 +18730,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Mercury
     type: select
     proxies:
@@ -18462,7 +18788,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Meta
     type: select
     proxies:
@@ -18521,7 +18848,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Microsoft
     type: select
     proxies:
@@ -18587,7 +18915,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Midjourney
     type: select
     proxies:
@@ -18644,7 +18973,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Migadu
     type: select
     proxies:
@@ -18701,7 +19031,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Mint Mobile
     type: select
     proxies:
@@ -18757,7 +19088,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Miro
     type: select
     proxies:
@@ -18814,7 +19146,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Mistral AI
     type: select
     proxies:
@@ -18871,7 +19204,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Mixpanel
     type: select
     proxies:
@@ -18928,7 +19262,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Modal
     type: select
     proxies:
@@ -18985,7 +19320,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Modrinth
     type: select
     proxies:
@@ -19042,7 +19378,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Monday
     type: select
     proxies:
@@ -19099,7 +19436,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: MongoDB Atlas
     type: select
     proxies:
@@ -19156,7 +19494,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Monzo
     type: select
     proxies:
@@ -19212,7 +19551,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: MXroute
     type: select
     proxies:
@@ -19269,7 +19609,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: n8n
     type: select
     proxies:
@@ -19327,7 +19668,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: N26
     type: select
     proxies:
@@ -19383,7 +19725,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Namecheap
     type: select
     proxies:
@@ -19440,7 +19783,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: NameSilo
     type: select
     proxies:
@@ -19496,7 +19840,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Naver
     type: select
     proxies:
@@ -19552,7 +19897,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Neon
     type: select
     proxies:
@@ -19609,7 +19955,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Netflix
     type: select
     proxies:
@@ -19666,7 +20013,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Netlify
     type: select
     proxies:
@@ -19724,7 +20072,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Newegg
     type: select
     proxies:
@@ -19780,7 +20129,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Nextdoor
     type: select
     proxies:
@@ -19836,7 +20186,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Nexus Mods
     type: select
     proxies:
@@ -19893,7 +20244,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Nikkei Asia
     type: select
     proxies:
@@ -19949,7 +20301,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Nintendo
     type: select
     proxies:
@@ -20006,7 +20359,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Node.js
     type: select
     proxies:
@@ -20063,7 +20417,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Nomad
     type: select
     proxies:
@@ -20119,7 +20474,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: NordPass
     type: select
     proxies:
@@ -20175,7 +20531,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Northwest Registered Agent
     type: select
     proxies:
@@ -20231,7 +20588,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Notion
     type: select
     proxies:
@@ -20289,7 +20647,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: npm
     type: select
     proxies:
@@ -20346,7 +20705,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: NVIDIA GeForce NOW
     type: select
     proxies:
@@ -20403,7 +20763,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: NZ Post
     type: select
     proxies:
@@ -20459,7 +20820,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: O2 UK
     type: select
     proxies:
@@ -20515,7 +20877,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Obsidian
     type: select
     proxies:
@@ -20572,7 +20935,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Okta
     type: select
     proxies:
@@ -20629,7 +20993,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Ollama
     type: select
     proxies:
@@ -20687,7 +21052,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: One NZ
     type: select
     proxies:
@@ -20743,7 +21109,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: OpenAI
     type: select
     proxies:
@@ -20800,7 +21167,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: OpenCode
     type: select
     proxies:
@@ -20857,7 +21225,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: OpenRouter
     type: select
     proxies:
@@ -20914,7 +21283,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Oracle Cloud
     type: select
     proxies:
@@ -20971,7 +21341,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Otter.ai
     type: select
     proxies:
@@ -21028,7 +21399,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: OVH
     type: select
     proxies:
@@ -21085,7 +21457,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Packagist
     type: select
     proxies:
@@ -21142,7 +21515,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Paddle
     type: select
     proxies:
@@ -21201,7 +21575,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Pandora
     type: select
     proxies:
@@ -21257,7 +21632,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Paramount+
     type: select
     proxies:
@@ -21313,7 +21689,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Patreon
     type: select
     proxies:
@@ -21370,7 +21747,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Payoneer
     type: select
     proxies:
@@ -21429,7 +21807,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: PayPal
     type: select
     proxies:
@@ -21486,7 +21865,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: pCloud
     type: select
     proxies:
@@ -21543,7 +21923,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Peacock
     type: select
     proxies:
@@ -21599,7 +21980,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Perplexity
     type: select
     proxies:
@@ -21656,7 +22038,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Photoroom
     type: select
     proxies:
@@ -21714,7 +22097,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Pika
     type: select
     proxies:
@@ -21771,7 +22155,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: PingPong
     type: select
     proxies:
@@ -21830,7 +22215,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Pinterest
     type: select
     proxies:
@@ -21887,7 +22273,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Pixiv
     type: select
     proxies:
@@ -21943,7 +22330,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: PlanetScale
     type: select
     proxies:
@@ -22000,7 +22388,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: PlayStation
     type: select
     proxies:
@@ -22057,7 +22446,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Plex
     type: select
     proxies:
@@ -22113,7 +22503,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Pluto TV
     type: select
     proxies:
@@ -22169,7 +22560,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: pnpm
     type: select
     proxies:
@@ -22226,7 +22618,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Poe
     type: select
     proxies:
@@ -22283,7 +22676,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Polar
     type: select
     proxies:
@@ -22340,7 +22734,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Porkbun
     type: select
     proxies:
@@ -22396,7 +22791,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Posteo
     type: select
     proxies:
@@ -22452,7 +22848,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Postman
     type: select
     proxies:
@@ -22508,7 +22905,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Postmark
     type: select
     proxies:
@@ -22565,7 +22963,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Printful
     type: select
     proxies:
@@ -22622,7 +23021,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Printify
     type: select
     proxies:
@@ -22679,7 +23079,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Proton
     type: select
     proxies:
@@ -22737,7 +23138,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: PubMed
     type: select
     proxies:
@@ -22793,7 +23195,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Purelymail
     type: select
     proxies:
@@ -22850,7 +23253,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: PyPI
     type: select
     proxies:
@@ -22907,7 +23311,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Qobuz
     type: select
     proxies:
@@ -22963,7 +23368,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: QuickBooks
     type: select
     proxies:
@@ -23021,7 +23427,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Quizlet
     type: select
     proxies:
@@ -23077,7 +23484,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Quora
     type: select
     proxies:
@@ -23134,7 +23542,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Railway
     type: select
     proxies:
@@ -23191,7 +23600,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Rakuten
     type: select
     proxies:
@@ -23247,7 +23657,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Rambler
     type: select
     proxies:
@@ -23303,7 +23714,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Reddit
     type: select
     proxies:
@@ -23361,7 +23773,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Redis Cloud
     type: select
     proxies:
@@ -23418,7 +23831,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Relay
     type: select
     proxies:
@@ -23475,7 +23889,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Remote
     type: select
     proxies:
@@ -23532,7 +23947,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Render
     type: select
     proxies:
@@ -23589,7 +24005,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Replicate
     type: select
     proxies:
@@ -23646,7 +24063,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Replit
     type: select
     proxies:
@@ -23704,7 +24122,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: ResearchGate
     type: select
     proxies:
@@ -23760,7 +24179,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Resend
     type: select
     proxies:
@@ -23817,7 +24237,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Reuters
     type: select
     proxies:
@@ -23873,7 +24294,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Revolut
     type: select
     proxies:
@@ -23929,7 +24351,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Riot Games
     type: select
     proxies:
@@ -23986,7 +24409,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Rippling
     type: select
     proxies:
@@ -24043,7 +24467,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Roamless
     type: select
     proxies:
@@ -24099,7 +24524,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Robinhood
     type: select
     proxies:
@@ -24155,7 +24581,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Roblox
     type: select
     proxies:
@@ -24212,7 +24639,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Rockstar Games
     type: select
     proxies:
@@ -24269,7 +24697,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Royal Mail
     type: select
     proxies:
@@ -24325,7 +24754,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: RubyGems
     type: select
     proxies:
@@ -24382,7 +24812,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Runbox
     type: select
     proxies:
@@ -24438,7 +24869,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: RunPod
     type: select
     proxies:
@@ -24496,7 +24928,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Runway
     type: select
     proxies:
@@ -24553,7 +24986,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Rust
     type: select
     proxies:
@@ -24610,7 +25044,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Saily
     type: select
     proxies:
@@ -24666,7 +25101,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Salesforce
     type: select
     proxies:
@@ -24723,7 +25159,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Scaleway
     type: select
     proxies:
@@ -24780,7 +25217,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: ScienceDirect
     type: select
     proxies:
@@ -24836,7 +25274,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Semrush
     type: select
     proxies:
@@ -24893,7 +25332,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Sentry
     type: select
     proxies:
@@ -24949,7 +25389,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: SHEIN
     type: select
     proxies:
@@ -25005,7 +25446,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: ShipBob
     type: select
     proxies:
@@ -25062,7 +25504,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: ShipHero
     type: select
     proxies:
@@ -25119,7 +25562,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: ShipMonk
     type: select
     proxies:
@@ -25176,7 +25620,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Shippo
     type: select
     proxies:
@@ -25233,7 +25678,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Shiprocket
     type: select
     proxies:
@@ -25290,7 +25736,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: ShipStation
     type: select
     proxies:
@@ -25347,7 +25794,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Shopee
     type: select
     proxies:
@@ -25403,7 +25851,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Shopify
     type: select
     proxies:
@@ -25461,7 +25910,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Shoplazza
     type: select
     proxies:
@@ -25518,7 +25968,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Shopline
     type: select
     proxies:
@@ -25575,7 +26026,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Signal
     type: select
     proxies:
@@ -25631,7 +26083,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Similarweb
     type: select
     proxies:
@@ -25688,7 +26141,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: SimpleLogin
     type: select
     proxies:
@@ -25745,7 +26199,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Sinch
     type: select
     proxies:
@@ -25802,7 +26257,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Skillshare
     type: select
     proxies:
@@ -25858,7 +26314,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Skinny
     type: select
     proxies:
@@ -25914,7 +26371,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Skyscanner
     type: select
     proxies:
@@ -25970,7 +26428,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Slack
     type: select
     proxies:
@@ -26027,7 +26486,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Smartsheet
     type: select
     proxies:
@@ -26083,7 +26543,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Snapchat
     type: select
     proxies:
@@ -26141,7 +26602,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: SonarQube Cloud
     type: select
     proxies:
@@ -26197,7 +26659,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: SoundCloud
     type: select
     proxies:
@@ -26253,7 +26716,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Sourcegraph
     type: select
     proxies:
@@ -26309,7 +26773,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Spaceship
     type: select
     proxies:
@@ -26365,7 +26830,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Spark
     type: select
     proxies:
@@ -26421,7 +26887,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Speedtest by Ookla
     type: select
     proxies:
@@ -26477,7 +26944,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Spocket
     type: select
     proxies:
@@ -26534,7 +27002,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Spotify
     type: select
     proxies:
@@ -26590,7 +27059,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Springer Nature
     type: select
     proxies:
@@ -26646,7 +27116,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Sprout Social
     type: select
     proxies:
@@ -26703,7 +27174,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Square
     type: select
     proxies:
@@ -26760,7 +27232,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Square Enix
     type: select
     proxies:
@@ -26817,7 +27290,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Squarespace
     type: select
     proxies:
@@ -26873,7 +27347,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Stability AI
     type: select
     proxies:
@@ -26930,7 +27405,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Stack Overflow
     type: select
     proxies:
@@ -26987,7 +27463,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Stan
     type: select
     proxies:
@@ -27043,7 +27520,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: StartMail
     type: select
     proxies:
@@ -27099,7 +27577,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Steam
     type: select
     proxies:
@@ -27156,7 +27635,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Stripe
     type: select
     proxies:
@@ -27215,7 +27695,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Stytch
     type: select
     proxies:
@@ -27272,7 +27753,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Substack
     type: select
     proxies:
@@ -27329,7 +27811,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Suno
     type: select
     proxies:
@@ -27386,7 +27869,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Supabase
     type: select
     proxies:
@@ -27444,7 +27928,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Supercell
     type: select
     proxies:
@@ -27501,7 +27986,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: SurveyMonkey
     type: select
     proxies:
@@ -27557,7 +28043,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Sync.com
     type: select
     proxies:
@@ -27614,7 +28101,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Synthesia
     type: select
     proxies:
@@ -27671,7 +28159,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Target
     type: select
     proxies:
@@ -27727,7 +28216,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Telegram
     type: select
     proxies:
@@ -27784,7 +28274,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Tello
     type: select
     proxies:
@@ -27840,7 +28331,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Telnyx
     type: select
     proxies:
@@ -27897,7 +28389,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Temu
     type: select
     proxies:
@@ -27953,7 +28446,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: test-ipv6
     type: select
     proxies:
@@ -28009,7 +28503,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: The Economist
     type: select
     proxies:
@@ -28065,7 +28560,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: The Guardian
     type: select
     proxies:
@@ -28121,7 +28617,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: The New York Times
     type: select
     proxies:
@@ -28177,7 +28674,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: The Wall Street Journal
     type: select
     proxies:
@@ -28233,7 +28731,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: The Washington Post
     type: select
     proxies:
@@ -28289,7 +28788,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Threema
     type: select
     proxies:
@@ -28346,7 +28846,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: TickTick 国际版
     type: select
     proxies:
@@ -28402,7 +28903,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Tidal
     type: select
     proxies:
@@ -28458,7 +28960,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: TikTok
     type: select
     proxies:
@@ -28517,7 +29020,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Tinder
     type: select
     proxies:
@@ -28573,7 +29077,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Titan
     type: select
     proxies:
@@ -28630,7 +29135,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: T-Mobile
     type: select
     proxies:
@@ -28686,7 +29192,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Todoist
     type: select
     proxies:
@@ -28742,7 +29249,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Together AI
     type: select
     proxies:
@@ -28799,7 +29307,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Token2
     type: select
     proxies:
@@ -28855,7 +29364,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Tokopedia
     type: select
     proxies:
@@ -28911,7 +29421,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Toptal
     type: select
     proxies:
@@ -28968,7 +29479,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: TradingView
     type: select
     proxies:
@@ -29024,7 +29536,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Trello
     type: select
     proxies:
@@ -29081,7 +29594,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Tripadvisor
     type: select
     proxies:
@@ -29137,7 +29651,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Trip.com 国际版
     type: select
     proxies:
@@ -29193,7 +29708,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Tubi
     type: select
     proxies:
@@ -29249,7 +29765,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Tumblr
     type: select
     proxies:
@@ -29305,7 +29822,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Tuta
     type: select
     proxies:
@@ -29362,7 +29880,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: TVING
     type: select
     proxies:
@@ -29418,7 +29937,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: TVNZ+
     type: select
     proxies:
@@ -29474,7 +29994,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Twilio
     type: select
     proxies:
@@ -29532,7 +30053,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Twitch
     type: select
     proxies:
@@ -29590,7 +30112,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Typeform
     type: select
     proxies:
@@ -29646,7 +30169,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Uber
     type: select
     proxies:
@@ -29702,7 +30226,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Ubigi
     type: select
     proxies:
@@ -29758,7 +30283,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Ubisoft
     type: select
     proxies:
@@ -29815,7 +30341,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Udemy
     type: select
     proxies:
@@ -29871,7 +30398,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Ultra Mobile
     type: select
     proxies:
@@ -29927,7 +30455,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: U-NEXT
     type: select
     proxies:
@@ -29983,7 +30512,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: UPS
     type: select
     proxies:
@@ -30039,7 +30569,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Upstash
     type: select
     proxies:
@@ -30096,7 +30627,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Upwork
     type: select
     proxies:
@@ -30153,7 +30685,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: US Mobile
     type: select
     proxies:
@@ -30209,7 +30742,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: USPS
     type: select
     proxies:
@@ -30265,7 +30799,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Venmo
     type: select
     proxies:
@@ -30321,7 +30856,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Vercel
     type: select
     proxies:
@@ -30380,7 +30916,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Verizon
     type: select
     proxies:
@@ -30436,7 +30973,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Viber
     type: select
     proxies:
@@ -30492,7 +31030,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Viki
     type: select
     proxies:
@@ -30548,7 +31087,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Vimeo
     type: select
     proxies:
@@ -30604,7 +31144,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Vinted
     type: select
     proxies:
@@ -30660,7 +31201,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Visible
     type: select
     proxies:
@@ -30716,7 +31258,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Viu
     type: select
     proxies:
@@ -30772,7 +31315,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Vodafone UK
     type: select
     proxies:
@@ -30828,7 +31372,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Vonage
     type: select
     proxies:
@@ -30885,7 +31430,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Vultr
     type: select
     proxies:
@@ -30942,7 +31488,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Walmart
     type: select
     proxies:
@@ -30998,7 +31545,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Wargaming
     type: select
     proxies:
@@ -31055,7 +31603,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Wasabi
     type: select
     proxies:
@@ -31112,7 +31661,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Wayfair
     type: select
     proxies:
@@ -31168,7 +31718,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Webflow
     type: select
     proxies:
@@ -31225,7 +31776,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Webull
     type: select
     proxies:
@@ -31281,7 +31833,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Wellfound
     type: select
     proxies:
@@ -31338,7 +31891,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: WeTransfer
     type: select
     proxies:
@@ -31395,7 +31949,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: WeTV
     type: select
     proxies:
@@ -31451,7 +32006,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Weverse
     type: select
     proxies:
@@ -31507,7 +32063,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: WhatIsMyIP
     type: select
     proxies:
@@ -31563,7 +32120,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Whatnot
     type: select
     proxies:
@@ -31619,7 +32177,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Whimsical
     type: select
     proxies:
@@ -31675,7 +32234,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Wikipedia
     type: select
     proxies:
@@ -31731,7 +32291,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Windsurf
     type: select
     proxies:
@@ -31788,7 +32349,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Wise
     type: select
     proxies:
@@ -31844,7 +32406,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Wix
     type: select
     proxies:
@@ -31901,7 +32464,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: WooCommerce
     type: select
     proxies:
@@ -31958,7 +32522,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: WordPress
     type: select
     proxies:
@@ -32015,7 +32580,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Workday
     type: select
     proxies:
@@ -32072,7 +32638,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: WorkOS
     type: select
     proxies:
@@ -32129,7 +32696,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: WorldFirst
     type: select
     proxies:
@@ -32188,7 +32756,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: X
     type: select
     proxies:
@@ -32245,7 +32814,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: xAI
     type: select
     proxies:
@@ -32302,7 +32872,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Xero
     type: select
     proxies:
@@ -32360,7 +32931,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Yahoo
     type: select
     proxies:
@@ -32416,7 +32988,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Yandex
     type: select
     proxies:
@@ -32473,7 +33046,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Yarn
     type: select
     proxies:
@@ -32530,7 +33104,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Yubico
     type: select
     proxies:
@@ -32586,7 +33161,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: YunExpress
     type: select
     proxies:
@@ -32642,7 +33218,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Zalando
     type: select
     proxies:
@@ -32698,7 +33275,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Zalo
     type: select
     proxies:
@@ -32755,7 +33333,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Zapier
     type: select
     proxies:
@@ -32813,7 +33392,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Zed
     type: select
     proxies:
@@ -32870,7 +33450,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Zelle
     type: select
     proxies:
@@ -32926,7 +33507,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Zendesk
     type: select
     proxies:
@@ -32984,7 +33566,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: ZeroSSL
     type: select
     proxies:
@@ -33042,7 +33625,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Zoho
     type: select
     proxies:
@@ -33100,7 +33684,8 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: Zoom
     type: select
     proxies:
@@ -33158,305 +33743,356 @@ proxy-groups: #!replace
       - 🇨🇱 智利
       - 🇿🇦 南非
       - 🇪🇬 埃及
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
   - name: 🇭🇰 香港
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇭🇰|香港|(?:^|[^A-Za-z])(?:Hong[ -]?Kong|HKG|HK)(?:$|[^A-Za-z]))
   - name: 🇲🇴 澳门
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇲🇴|澳门|澳門|(?:^|[^A-Za-z])(?:Macau|Macao|MFM|MO)(?:$|[^A-Za-z]))
   - name: 🇹🇼 台湾
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇹🇼|台湾|台灣|臺灣|台北|臺北|(?:^|[^A-Za-z])(?:Taiwan|Taipei|TPE|TW)(?:$|[^A-Za-z]))
   - name: 🇯🇵 日本
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇯🇵|日本|东京|東京|大阪|(?:^|[^A-Za-z])(?:Japan|Tokyo|Osaka|JPN|NRT|KIX|JP)(?:$|[^A-Za-z]))
   - name: 🇸🇬 新加坡
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇸🇬|新加坡|狮城|獅城|(?:^|[^A-Za-z])(?:Singapore|SGP|SIN|SG)(?:$|[^A-Za-z]))
   - name: 🇰🇷 韩国
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇰🇷|韩国|韓國|首尔|首爾|(?:^|[^A-Za-z])(?:South[ -]?Korea|Seoul|KOR|ICN|KR)(?:$|[^A-Za-z]))
   - name: 🇺🇸 美国
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇺🇸|美国|美國|洛杉矶|洛杉磯|纽约|紐約|西雅图|硅谷|(?:^|[^A-Za-z])(?:United[ -]?States|USA|Los[ -]?Angeles|Seattle|LAX|SFO|NYC|US)(?:$|[^A-Za-z]))
   - name: 🇨🇦 加拿大
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇨🇦|加拿大|温哥华|多伦多|(?:^|[^A-Za-z])(?:Canada|Vancouver|Toronto|YVR|CA)(?:$|[^A-Za-z]))
   - name: 🇬🇧 英国
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇬🇧|英国|英國|伦敦|倫敦|(?:^|[^A-Za-z])(?:United[ -]?Kingdom|London|UK|GBR|LHR|GB)(?:$|[^A-Za-z]))
   - name: 🇩🇪 德国
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇩🇪|德国|德國|法兰克福|(?:^|[^A-Za-z])(?:Germany|Frankfurt|DEU|DE)(?:$|[^A-Za-z]))
   - name: 🇫🇷 法国
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇫🇷|法国|法國|巴黎|(?:^|[^A-Za-z])(?:France|Paris|FR)(?:$|[^A-Za-z]))
   - name: 🇳🇱 荷兰
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇳🇱|荷兰|荷蘭|阿姆斯特丹|(?:^|[^A-Za-z])(?:Netherlands|Amsterdam|AMS|NL)(?:$|[^A-Za-z]))
   - name: 🇦🇺 澳大利亚
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇦🇺|澳大利亚|澳大利亞|澳洲|悉尼|雪梨|(?:^|[^A-Za-z])(?:Australia|Sydney|SYD|AU)(?:$|[^A-Za-z]))
   - name: 🇳🇿 新西兰
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇳🇿|新西兰|紐西蘭|新西蘭|奥克兰|(?:^|[^A-Za-z])(?:New[ -]?Zealand|Auckland|AKL|NZ)(?:$|[^A-Za-z]))
   - name: 🇮🇳 印度
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇮🇳|印度|(?:^|[^A-Za-z])(?:India|Mumbai)(?:$|[^A-Za-z]))
     exclude-filter: 印度尼西[亚亞]
   - name: 🇹🇭 泰国
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇹🇭|泰国|泰國|曼谷|(?:^|[^A-Za-z])(?:Thailand|Bangkok|BKK|TH)(?:$|[^A-Za-z]))
   - name: 🇲🇾 马来西亚
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇲🇾|马来西亚|馬來西亞|吉隆坡|(?:^|[^A-Za-z])(?:Malaysia|KUL|MY)(?:$|[^A-Za-z]))
   - name: 🇻🇳 越南
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇻🇳|越南|(?:^|[^A-Za-z])(?:Vietnam|Hanoi|VN)(?:$|[^A-Za-z]))
   - name: 🇵🇭 菲律宾
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇵🇭|菲律宾|菲律賓|(?:^|[^A-Za-z])(?:Philippines|Manila|PH)(?:$|[^A-Za-z]))
   - name: 🇮🇩 印度尼西亚
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇮🇩|印度尼西亚|印度尼西亞|印尼|(?:^|[^A-Za-z])(?:Indonesia|Jakarta)(?:$|[^A-Za-z]))
   - name: 🇰🇭 柬埔寨
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇰🇭|柬埔寨|(?:^|[^A-Za-z])(?:Cambodia|KH)(?:$|[^A-Za-z]))
   - name: 🇱🇦 老挝
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇱🇦|老挝|老撾|寮國|(?:^|[^A-Za-z])(?:Laos)(?:$|[^A-Za-z]))
   - name: 🇲🇲 缅甸
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇲🇲|缅甸|緬甸|(?:^|[^A-Za-z])(?:Myanmar|MM)(?:$|[^A-Za-z]))
   - name: 🇧🇩 孟加拉国
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇧🇩|孟加拉|(?:^|[^A-Za-z])(?:Bangladesh|BD)(?:$|[^A-Za-z]))
   - name: 🇵🇰 巴基斯坦
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇵🇰|巴基斯坦|(?:^|[^A-Za-z])(?:Pakistan|PK)(?:$|[^A-Za-z]))
   - name: 🇦🇪 阿联酋
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇦🇪|阿联酋|阿聯酋|迪拜|(?:^|[^A-Za-z])(?:Dubai|UAE|AE)(?:$|[^A-Za-z]))
   - name: 🇹🇷 土耳其
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇹🇷|土耳其|(?:^|[^A-Za-z])(?:Turkey|Türkiye|Istanbul|TR)(?:$|[^A-Za-z]))
   - name: 🇮🇱 以色列
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇮🇱|以色列|(?:^|[^A-Za-z])(?:Israel|IL)(?:$|[^A-Za-z]))
   - name: 🇸🇦 沙特阿拉伯
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇸🇦|沙特|(?:^|[^A-Za-z])(?:Saudi[ -]?Arabia|SA)(?:$|[^A-Za-z]))
   - name: 🇮🇹 意大利
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇮🇹|意大利|義大利|(?:^|[^A-Za-z])(?:Italy|Milan)(?:$|[^A-Za-z]))
   - name: 🇪🇸 西班牙
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇪🇸|西班牙|(?:^|[^A-Za-z])(?:Spain|Madrid|ES)(?:$|[^A-Za-z]))
   - name: 🇵🇹 葡萄牙
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇵🇹|葡萄牙|(?:^|[^A-Za-z])(?:Portugal|Lisbon|PT)(?:$|[^A-Za-z]))
   - name: 🇨🇭 瑞士
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇨🇭|瑞士|(?:^|[^A-Za-z])(?:Switzerland|Zurich|CH)(?:$|[^A-Za-z]))
   - name: 🇦🇹 奥地利
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇦🇹|奥地利|奧地利|(?:^|[^A-Za-z])(?:Austria|Vienna)(?:$|[^A-Za-z]))
   - name: 🇧🇪 比利时
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇧🇪|比利时|比利時|(?:^|[^A-Za-z])(?:Belgium)(?:$|[^A-Za-z]))
   - name: 🇮🇪 爱尔兰
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇮🇪|爱尔兰|愛爾蘭|(?:^|[^A-Za-z])(?:Ireland|Dublin|IE)(?:$|[^A-Za-z]))
   - name: 🇫🇮 芬兰
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇫🇮|芬兰|芬蘭|(?:^|[^A-Za-z])(?:Finland|Helsinki|FI)(?:$|[^A-Za-z]))
   - name: 🇸🇪 瑞典
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇸🇪|瑞典|(?:^|[^A-Za-z])(?:Sweden|Stockholm|SE)(?:$|[^A-Za-z]))
   - name: 🇳🇴 挪威
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇳🇴|挪威|(?:^|[^A-Za-z])(?:Norway|Oslo)(?:$|[^A-Za-z]))
   - name: 🇩🇰 丹麦
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇩🇰|丹麦|丹麥|(?:^|[^A-Za-z])(?:Denmark|Copenhagen|DK)(?:$|[^A-Za-z]))
   - name: 🇵🇱 波兰
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇵🇱|波兰|波蘭|(?:^|[^A-Za-z])(?:Poland|Warsaw|PL)(?:$|[^A-Za-z]))
   - name: 🇨🇿 捷克
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇨🇿|捷克|(?:^|[^A-Za-z])(?:Czechia|Prague|CZ)(?:$|[^A-Za-z]))
   - name: 🇷🇺 俄罗斯
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇷🇺|俄罗斯|俄羅斯|俄国|(?:^|[^A-Za-z])(?:Russia|Moscow|RU)(?:$|[^A-Za-z]))
   - name: 🇺🇦 乌克兰
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇺🇦|乌克兰|烏克蘭|(?:^|[^A-Za-z])(?:Ukraine|UA)(?:$|[^A-Za-z]))
   - name: 🇧🇷 巴西
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇧🇷|巴西|(?:^|[^A-Za-z])(?:Brazil|Brasil|BR)(?:$|[^A-Za-z]))
   - name: 🇦🇷 阿根廷
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇦🇷|阿根廷|(?:^|[^A-Za-z])(?:Argentina|AR)(?:$|[^A-Za-z]))
   - name: 🇲🇽 墨西哥
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇲🇽|墨西哥|(?:^|[^A-Za-z])(?:Mexico|MX)(?:$|[^A-Za-z]))
   - name: 🇨🇱 智利
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇨🇱|智利|(?:^|[^A-Za-z])(?:Chile|CL)(?:$|[^A-Za-z]))
   - name: 🇿🇦 南非
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇿🇦|南非|(?:^|[^A-Za-z])(?:South[ -]?Africa|ZA)(?:$|[^A-Za-z]))
   - name: 🇪🇬 埃及
     type: select
     proxies:
       - REJECT
-    include-all: true
+    include-all-proxies: true
+    include-all-providers: true
     filter: (?i)(🇪🇬|埃及|(?:^|[^A-Za-z])(?:Egypt|EG)(?:$|[^A-Za-z]))
