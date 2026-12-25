@@ -23,10 +23,28 @@ for (const version of ["managed", "filtered"]) {
     expect(selectors.map((g: any) => g.name)).toEqual([
       "🌐 主代理",
       ...strategies,
-      ...Object.keys(platforms),
+      ...Object.keys(platforms).sort((a, b) =>
+        a.localeCompare(b, "en", {
+          numeric: true,
+          sensitivity: "base",
+          ignorePunctuation: true,
+        }),
+      ),
       "🌍 其他海外服务",
       "🐟 漏网之鱼",
     ]);
+    const names = selectors.slice(22, -2).map((g: any) => g.name);
+    expect(names.slice(0, 7)).toEqual([
+      "1Password",
+      "2degrees",
+      "2FAS",
+      "2K",
+      "3HK",
+      "9eSIM",
+      "17TRACK",
+    ]);
+    expect(names.indexOf("GitHub")).toBeLessThan(names.indexOf("Google"));
+    expect(names.indexOf("OpenAI")).toBeLessThan(names.indexOf("xAI"));
     for (const group of selectors.filter((g: any) =>
       Object.hasOwn(platforms, g.name),
     )) {
