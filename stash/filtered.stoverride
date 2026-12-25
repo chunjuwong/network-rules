@@ -59,827 +59,827 @@ rules: #!replace
   - IP-CIDR,1.1.1.1/32,🌐 主代理,no-resolve
   - IP-CIDR,1.0.0.1/32,🌐 主代理,no-resolve
   - RULE-SET,nr-filter,REJECT
-  - DOMAIN-SUFFIX,tiktokcdn-us.com.edgesuite.net,TikTok
-  - DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net,OpenAI
-  - DOMAIN-SUFFIX,northwestregisteredagent.com,Northwest Registered Agent
-  - DOMAIN-SUFFIX,tiktokcdn.com.akamaized.net,TikTok
-  - DOMAIN-SUFFIX,tiktokcdn.com.edgesuite.net,TikTok
-  - DOMAIN-SUFFIX,canadapost-postescanada.ca,Canada Post
-  - DOMAIN-SUFFIX,tiktokv.com.edgesuite.net,TikTok
-  - DOMAIN-SUFFIX,confluence.atlassian.com,Confluence
-  - DOMAIN-SUFFIX,tiktokv.com.edgekey.net,TikTok
-  - DOMAIN-SUFFIX,pubmed.ncbi.nlm.nih.gov,PubMed
-  - DOMAIN-SUFFIX,interactivebrokers.com,IBKR
-  - DOMAIN-SUFFIX,dropboxusercontent.com,Dropbox
-  - DOMAIN-SUFFIX,googleusercontent.com,Google
-  - DOMAIN-SUFFIX,tiktokglobalshopv.com,TikTok
-  - DOMAIN-SUFFIX,discordactivities.com,Discord
-  - DOMAIN-SUFFIX,protonusercontent.com,Proton
-  - DOMAIN-SUFFIX,chatgpt.livekit.cloud,OpenAI
-  - DOMAIN-SUFFIX,claudeusercontent.com,Anthropic
-  - DOMAIN-SUFFIX,githubusercontent.com,GitHub
-  - DOMAIN-SUFFIX,quickbooks.intuit.com,QuickBooks
-  - DOMAIN-SUFFIX,google-analytics.com,Google
-  - DOMAIN-SUFFIX,googleadservices.com,Google
-  - DOMAIN-SUFFIX,googletagmanager.com,Google
-  - DOMAIN-SUFFIX,youtube-nocookie.com,Google
-  - DOMAIN-SUFFIX,twittercommunity.com,X
-  - DOMAIN-SUFFIX,claudemcpcontent.com,Anthropic
-  - DOMAIN-SUFFIX,harborcompliance.com,Harbor Compliance
-  - DOMAIN-SUFFIX,microsoftonline.com,Microsoft
-  - DOMAIN-SUFFIX,claudemcpclient.com,Anthropic
-  - DOMAIN-SUFFIX,cricketwireless.com,Cricket Wireless
-  - DOMAIN-SUFFIX,play.geforcenow.com,NVIDIA GeForce NOW
-  - DOMAIN-SUFFIX,googleweblight.com,Google
-  - DOMAIN-SUFFIX,apple-cloudkit.com,Apple
-  - DOMAIN-SUFFIX,microsoftazure.com,Microsoft
-  - DOMAIN-SUFFIX,whispersystems.org,Signal
-  - DOMAIN-SUFFIX,oaiusercontent.com,OpenAI
-  - DOMAIN-SUFFIX,cjdropshipping.com,CJdropshipping
-  - DOMAIN-SUFFIX,jira.atlassian.com,Jira
-  - DOMAIN-SUFFIX,steamcommunity.com,Steam
-  - DOMAIN-SUFFIX,keepersecurity.com,Keeper
-  - DOMAIN-SUFFIX,bandainamcoent.com,Bandai Namco
-  - DOMAIN-SUFFIX,washingtonpost.com,The Washington Post
-  - DOMAIN-SUFFIX,springernature.com,Springer Nature
-  - DOMAIN-SUFFIX,windowsupdate.com,Microsoft
-  - DOMAIN-SUFFIX,tiktokrow-cdn.com,TikTok
-  - DOMAIN-SUFFIX,tiktokstaticb.com,TikTok
-  - DOMAIN-SUFFIX,discordstatus.com,Discord
-  - DOMAIN-SUFFIX,zohowebstatic.com,Zoho
-  - DOMAIN-SUFFIX,relay.firefox.com,Firefox Relay
-  - DOMAIN-SUFFIX,githubcopilot.com,GitHub
-  - DOMAIN-SUFFIX,githubpreview.dev,GitHub
-  - DOMAIN-SUFFIX,githubsupport.com,GitHub
-  - DOMAIN-SUFFIX,shopifystatus.com,Shopify
-  - DOMAIN-SUFFIX,paypalobjects.com,PayPal
-  - DOMAIN-SUFFIX,paramountplus.com,Paramount+
-  - DOMAIN-SUFFIX,stackoverflow.com,Stack Overflow
-  - DOMAIN-SUFFIX,post.japanpost.jp,Japan Post
-  - DOMAIN-SUFFIX,discoveryplus.com,Discovery+
-  - DOMAIN-SUFFIX,rockstargames.com,Rockstar Games
-  - DOMAIN-SUFFIX,sciencedirect.com,ScienceDirect
-  - DOMAIN-SUFFIX,microsoft365.com,Microsoft
-  - DOMAIN-SUFFIX,visualstudio.com,Microsoft
-  - DOMAIN-SUFFIX,portal.azure.com,Microsoft
-  - DOMAIN-SUFFIX,cdninstagram.com,Meta
-  - DOMAIN-SUFFIX,tiktok-minis.com,TikTok
-  - DOMAIN-SUFFIX,tiktokcdn-eu.com,TikTok
-  - DOMAIN-SUFFIX,tiktokcdn-us.com,TikTok
-  - DOMAIN-SUFFIX,tiktokeu-cdn.com,TikTok
-  - DOMAIN-SUFFIX,media-amazon.com,Amazon
-  - DOMAIN-SUFFIX,twitteroauth.com,X
-  - DOMAIN-SUFFIX,redditstatic.com,Reddit
-  - DOMAIN-SUFFIX,cdn-telegram.org,Telegram
-  - DOMAIN-SUFFIX,telegram-cdn.org,Telegram
-  - DOMAIN-SUFFIX,protonstatus.com,Proton
-  - DOMAIN-SUFFIX,forwardemail.net,Forward Email
-  - DOMAIN-SUFFIX,github.community,GitHub
-  - DOMAIN-SUFFIX,githubassets.com,GitHub
-  - DOMAIN-SUFFIX,githubstatus.com,GitHub
-  - DOMAIN-SUFFIX,pythonhosted.org,PyPI
-  - DOMAIN-SUFFIX,cloud.oracle.com,Oracle Cloud
-  - DOMAIN-SUFFIX,digitalocean.com,DigitalOcean
-  - DOMAIN-SUFFIX,privateemail.com,Namecheap
-  - DOMAIN-SUFFIX,shopifycloud.com,Shopify
-  - DOMAIN-SUFFIX,stripeassets.com,Stripe
-  - DOMAIN-SUFFIX,steamcontent.com,Steam
-  - DOMAIN-SUFFIX,steampowered.com,Steam
-  - DOMAIN-SUFFIX,unrealengine.com,Epic Games
-  - DOMAIN-SUFFIX,browserleaks.com,BrowserLeaks
-  - DOMAIN-SUFFIX,lycamobile.co.uk,Lyca Mobile UK
-  - DOMAIN-SUFFIX,mercadolibre.com,Mercado Libre
-  - DOMAIN-SUFFIX,buymeacoffee.com,Buy Me a Coffee
-  - DOMAIN-SUFFIX,lemonsqueezy.com,Lemon Squeezy
-  - DOMAIN-SUFFIX,sproutsocial.com,Sprout Social
-  - DOMAIN-SUFFIX,surveymonkey.com,SurveyMonkey
-  - DOMAIN-SUFFIX,researchgate.net,ResearchGate
-  - DOMAIN-SUFFIX,googlevideo.com,Google
-  - DOMAIN-SUFFIX,ttoverseaus.net,TikTok
-  - DOMAIN-SUFFIX,mastodon.social,Mastodon
-  - DOMAIN-SUFFIX,postmarkapp.com,Postmark
-  - DOMAIN-SUFFIX,ultramobile.com,Ultra Mobile
-  - DOMAIN-SUFFIX,claudepages.dev,Anthropic
-  - DOMAIN-SUFFIX,letsencrypt.org,Let's Encrypt
-  - DOMAIN-SUFFIX,woocommerce.com,WooCommerce
-  - DOMAIN-SUFFIX,bigcommerce.com,BigCommerce
-  - DOMAIN-SUFFIX,tradingview.com,TradingView
-  - DOMAIN-SUFFIX,shipstation.com,ShipStation
-  - DOMAIN-SUFFIX,crunchyroll.com,Crunchyroll
-  - DOMAIN-SUFFIX,playstation.com,PlayStation
-  - DOMAIN-SUFFIX,dnsleaktest.com,DNSLeakTest
-  - DOMAIN-SUFFIX,sourcegraph.com,Sourcegraph
-  - DOMAIN-SUFFIX,planetscale.com,PlanetScale
-  - DOMAIN-SUFFIX,squarespace.com,Squarespace
-  - DOMAIN-SUFFIX,square-enix.com,Square Enix
-  - DOMAIN-SUFFIX,theguardian.com,The Guardian
-  - DOMAIN-SUFFIX,asia.nikkei.com,Nikkei Asia
-  - DOMAIN-SUFFIX,khanacademy.org,Khan Academy
-  - DOMAIN-SUFFIX,tripadvisor.com,Tripadvisor
-  - DOMAIN-SUFFIX,deliveroo.co.uk,Deliveroo
-  - DOMAIN-SUFFIX,googleapis.com,Google
-  - DOMAIN-SUFFIX,googleblog.com,Google
-  - DOMAIN-SUFFIX,googlemail.com,Google
-  - DOMAIN-SUFFIX,googleplay.com,Google
-  - DOMAIN-SUFFIX,tik-tokapi.com,TikTok
-  - DOMAIN-SUFFIX,tiktok-row.net,TikTok
-  - DOMAIN-SUFFIX,tiktokminis.us,TikTok
-  - DOMAIN-SUFFIX,tiktokshop.com,TikTok
-  - DOMAIN-SUFFIX,tiktokvapp.com,TikTok
-  - DOMAIN-SUFFIX,primevideo.com,Amazon
-  - DOMAIN-SUFFIX,lemon8-app.com,Lemon8
-  - DOMAIN-SUFFIX,discordapp.com,Discord
-  - DOMAIN-SUFFIX,discordapp.net,Discord
-  - DOMAIN-SUFFIX,protonmail.com,Proton
-  - DOMAIN-SUFFIX,protonmail.net,Proton
-  - DOMAIN-SUFFIX,zohopublic.com,Zoho
-  - DOMAIN-SUFFIX,zohostatic.com,Zoho
-  - DOMAIN-SUFFIX,purelymail.com,Purelymail
-  - DOMAIN-SUFFIX,simplelogin.co,SimpleLogin
-  - DOMAIN-SUFFIX,simplelogin.io,SimpleLogin
-  - DOMAIN-SUFFIX,oaistatsig.com,OpenAI
-  - DOMAIN-SUFFIX,huggingface.co,Hugging Face
-  - DOMAIN-SUFFIX,midjourney.com,Midjourney
-  - DOMAIN-SUFFIX,dependabot.com,GitHub
-  - DOMAIN-SUFFIX,githubnext.com,GitHub
-  - DOMAIN-SUFFIX,aws.amazon.com,AWS
-  - DOMAIN-SUFFIX,cloudflare.com,Cloudflare
-  - DOMAIN-SUFFIX,shopifycdn.com,Shopify
-  - DOMAIN-SUFFIX,shopifysvc.com,Shopify
-  - DOMAIN-SUFFIX,aliexpress.com,AliExpress
-  - DOMAIN-SUFFIX,stripe.network,Stripe
-  - DOMAIN-SUFFIX,worldfirst.com,WorldFirst
-  - DOMAIN-SUFFIX,auspost.com.au,Australia Post
-  - DOMAIN-SUFFIX,similarweb.com,Similarweb
-  - DOMAIN-SUFFIX,slack-edge.com,Slack
-  - DOMAIN-SUFFIX,nflxsearch.net,Netflix
-  - DOMAIN-SUFFIX,disneyplus.com,Disney+
-  - DOMAIN-SUFFIX,soundcloud.com,SoundCloud
-  - DOMAIN-SUFFIX,mailersend.com,MailerSend
-  - DOMAIN-SUFFIX,mailerlite.com,MailerLite
-  - DOMAIN-SUFFIX,mintmobile.com,Mint Mobile
-  - DOMAIN-SUFFIX,vodafone.co.uk,Vodafone UK
-  - DOMAIN-SUFFIX,codesandbox.io,CodeSandbox
-  - DOMAIN-SUFFIX,chocolatey.org,Chocolatey
-  - DOMAIN-SUFFIX,salesforce.com,Salesforce
-  - DOMAIN-SUFFIX,freshbooks.com,FreshBooks
-  - DOMAIN-SUFFIX,yunexpress.com,YunExpress
-  - DOMAIN-SUFFIX,smartsheet.com,Smartsheet
-  - DOMAIN-SUFFIX,lucidchart.com,Lucidchart
-  - DOMAIN-SUFFIX,excalidraw.com,Excalidraw
-  - DOMAIN-SUFFIX,wetransfer.com,WeTransfer
-  - DOMAIN-SUFFIX,curseforge.com,CurseForge
-  - DOMAIN-SUFFIX,skillshare.com,Skillshare
-  - DOMAIN-SUFFIX,whatismyip.com,WhatIsMyIP
-  - DOMAIN-SUFFIX,skyscanner.net,Skyscanner
-  - DOMAIN-SUFFIX,freelancer.com,Freelancer.com
-  - DOMAIN-SUFFIX,google.com.hk,Google
-  - DOMAIN-SUFFIX,google.com.tw,Google
-  - DOMAIN-SUFFIX,recaptcha.net,Google
-  - DOMAIN-SUFFIX,microsoft.com,Microsoft
-  - DOMAIN-SUFFIX,minecraft.net,Microsoft
-  - DOMAIN-SUFFIX,office365.com,Microsoft
-  - DOMAIN-SUFFIX,instagram.com,Meta
-  - DOMAIN-SUFFIX,messenger.com,Meta
-  - DOMAIN-SUFFIX,tiktokcdn.com,TikTok
-  - DOMAIN-SUFFIX,ttlivecdn.com,TikTok
-  - DOMAIN-SUFFIX,ttwstatic.com,TikTok
-  - DOMAIN-SUFFIX,tweetdeck.com,X
-  - DOMAIN-SUFFIX,pinterest.com,Pinterest
-  - DOMAIN-SUFFIX,discord.media,Discord
-  - DOMAIN-SUFFIX,line-apps.com,LINE
-  - DOMAIN-SUFFIX,protonmail.ch,Proton
-  - DOMAIN-SUFFIX,protonvpn.com,Proton
-  - DOMAIN-SUFFIX,protonvpn.net,Proton
-  - DOMAIN-SUFFIX,startmail.com,StartMail
-  - DOMAIN-SUFFIX,mailfence.com,Mailfence
-  - DOMAIN-SUFFIX,mailchimp.com,Mailchimp
-  - DOMAIN-SUFFIX,bitwarden.com,Bitwarden
-  - DOMAIN-SUFFIX,1password.com,1Password
-  - DOMAIN-SUFFIX,oaistatic.com,OpenAI
-  - DOMAIN-SUFFIX,searchgpt.com,OpenAI
-  - DOMAIN-SUFFIX,anthropic.com,Anthropic
-  - DOMAIN-SUFFIX,perplexity.ai,Perplexity
-  - DOMAIN-SUFFIX,openrouter.ai,OpenRouter
-  - DOMAIN-SUFFIX,replicate.com,Replicate
-  - DOMAIN-SUFFIX,elevenlabs.io,ElevenLabs
-  - DOMAIN-SUFFIX,githubapp.com,GitHub
-  - DOMAIN-SUFFIX,bitbucket.org,Bitbucket
-  - DOMAIN-SUFFIX,kubernetes.io,Kubernetes
-  - DOMAIN-SUFFIX,jetbrains.com,JetBrains
-  - DOMAIN-SUFFIX,rust-lang.org,Rust
-  - DOMAIN-SUFFIX,amazonses.com,AWS
-  - DOMAIN-SUFFIX,namecheap.com,Namecheap
-  - DOMAIN-SUFFIX,spaceship.com,Spaceship
-  - DOMAIN-SUFFIX,wordpress.com,WordPress
-  - DOMAIN-SUFFIX,wordpress.org,WordPress
-  - DOMAIN-SUFFIX,shoplazza.com,Shoplazza
-  - DOMAIN-SUFFIX,stripe.events,Stripe
-  - DOMAIN-SUFFIX,stripe.global,Stripe
-  - DOMAIN-SUFFIX,stripecdn.com,Stripe
-  - DOMAIN-SUFFIX,airwallex.com,Airwallex
-  - DOMAIN-SUFFIX,pingpongx.com,PingPong
-  - DOMAIN-SUFFIX,legalzoom.com,LegalZoom
-  - DOMAIN-SUFFIX,adobesign.com,Adobe
-  - DOMAIN-SUFFIX,royalmail.com,Royal Mail
-  - DOMAIN-SUFFIX,aftership.com,AfterShip
-  - DOMAIN-SUFFIX,amplitude.com,Amplitude
-  - DOMAIN-SUFFIX,hootsuite.com,Hootsuite
-  - DOMAIN-SUFFIX,nflxvideo.net,Netflix
-  - DOMAIN-SUFFIX,peacocktv.com,Peacock
-  - DOMAIN-SUFFIX,epicgames.com,Epic Games
-  - DOMAIN-SUFFIX,riotgames.com,Riot Games
-  - DOMAIN-SUFFIX,wikimedia.org,Wikipedia
-  - DOMAIN-SUFFIX,wikipedia.org,Wikipedia
-  - DOMAIN-SUFFIX,bloomberg.com,Bloomberg
-  - DOMAIN-SUFFIX,test-ipv6.com,test-ipv6
-  - DOMAIN-SUFFIX,deepinfra.com,DeepInfra
-  - DOMAIN-SUFFIX,grammarly.com,Grammarly
-  - DOMAIN-SUFFIX,higgsfield.ai,Higgsfield
-  - DOMAIN-SUFFIX,photoroom.com,Photoroom
-  - DOMAIN-SUFFIX,insomnia.rest,Insomnia
-  - DOMAIN-SUFFIX,sonarcloud.io,SonarQube Cloud
-  - DOMAIN-SUFFIX,packagist.org,Packagist
-  - DOMAIN-SUFFIX,datadoghq.com,Datadog
-  - DOMAIN-SUFFIX,backblaze.com,Backblaze
-  - DOMAIN-SUFFIX,cloudways.com,Cloudways
-  - DOMAIN-SUFFIX,hostinger.com,Hostinger
-  - DOMAIN-SUFFIX,rakuten.co.jp,Rakuten
-  - DOMAIN-SUFFIX,tokopedia.com,Tokopedia
-  - DOMAIN-SUFFIX,robinhood.com,Robinhood
-  - DOMAIN-SUFFIX,gls-group.com,GLS
-  - DOMAIN-SUFFIX,shiprocket.in,Shiprocket
-  - DOMAIN-SUFFIX,fullstory.com,FullStory
-  - DOMAIN-SUFFIX,appsflyer.com,AppsFlyer
-  - DOMAIN-SUFFIX,freshdesk.com,Freshdesk
-  - DOMAIN-SUFFIX,whimsical.com,Whimsical
-  - DOMAIN-SUFFIX,mediafire.com,MediaFire
-  - DOMAIN-SUFFIX,plus.espn.com,ESPN+
-  - DOMAIN-SUFFIX,hoyoverse.com,HoYoverse 国际服
-  - DOMAIN-SUFFIX,supercell.com,Supercell
-  - DOMAIN-SUFFIX,wargaming.net,Wargaming
-  - DOMAIN-SUFFIX,nexusmods.com,Nexus Mods
-  - DOMAIN-SUFFIX,economist.com,The Economist
-  - DOMAIN-SUFFIX,aljazeera.com,Al Jazeera
-  - DOMAIN-SUFFIX,speedtest.net,Speedtest by Ookla
-  - DOMAIN-SUFFIX,foodpanda.com,foodpanda
-  - DOMAIN-SUFFIX,instacart.com,Instacart
-  - DOMAIN-SUFFIX,glassdoor.com,Glassdoor
-  - DOMAIN-SUFFIX,wellfound.com,Wellfound
-  - DOMAIN-SUFFIX,google.co.jp,Google
-  - DOMAIN-SUFFIX,google.co.uk,Google
-  - DOMAIN-SUFFIX,mzstatic.com,Apple
-  - DOMAIN-SUFFIX,onedrive.com,Microsoft
-  - DOMAIN-SUFFIX,facebook.com,Meta
-  - DOMAIN-SUFFIX,whatsapp.com,Meta
-  - DOMAIN-SUFFIX,whatsapp.net,Meta
-  - DOMAIN-SUFFIX,ttcdn-us.com,TikTok
-  - DOMAIN-SUFFIX,amazon.co.jp,Amazon
-  - DOMAIN-SUFFIX,amazon.co.uk,Amazon
-  - DOMAIN-SUFFIX,snapchat.com,Snapchat
-  - DOMAIN-SUFFIX,linkedin.com,LinkedIn
-  - DOMAIN-SUFFIX,tdesktop.com,Telegram
-  - DOMAIN-SUFFIX,telegram.dog,Telegram
-  - DOMAIN-SUFFIX,telegram.org,Telegram
-  - DOMAIN-SUFFIX,signal.group,Signal
-  - DOMAIN-SUFFIX,zohoapis.com,Zoho
-  - DOMAIN-SUFFIX,zohomail.com,Zoho
-  - DOMAIN-SUFFIX,yastatic.net,Yandex
-  - DOMAIN-SUFFIX,tutanota.com,Tuta
-  - DOMAIN-SUFFIX,fastmail.com,Fastmail
-  - DOMAIN-SUFFIX,hushmail.com,Hushmail
-  - DOMAIN-SUFFIX,anonaddy.com,Addy.io
-  - DOMAIN-SUFFIX,improvmx.com,ImprovMX
-  - DOMAIN-SUFFIX,hcaptcha.com,hCaptcha
-  - DOMAIN-SUFFIX,1password.eu,1Password
-  - DOMAIN-SUFFIX,canokeys.org,CanoKey
-  - DOMAIN-SUFFIX,skinny.co.nz,Skinny
-  - DOMAIN-SUFFIX,three.com.hk,3HK
-  - DOMAIN-SUFFIX,t-mobile.com,T-Mobile
-  - DOMAIN-SUFFIX,usmobile.com,US Mobile
-  - DOMAIN-SUFFIX,getnomad.app,Nomad
-  - DOMAIN-SUFFIX,sendgrid.com,Twilio
-  - DOMAIN-SUFFIX,sendgrid.net,Twilio
-  - DOMAIN-SUFFIX,windsurf.com,Windsurf
-  - DOMAIN-SUFFIX,stability.ai,Stability AI
-  - DOMAIN-SUFFIX,runwayml.com,Runway
-  - DOMAIN-SUFFIX,anaconda.com,Conda
-  - DOMAIN-SUFFIX,anaconda.org,Conda
-  - DOMAIN-SUFFIX,supabase.com,Supabase
-  - DOMAIN-SUFFIX,namesilo.com,NameSilo
-  - DOMAIN-SUFFIX,shopline.com,Shopline
-  - DOMAIN-SUFFIX,printful.com,Printful
-  - DOMAIN-SUFFIX,printify.com,Printify
-  - DOMAIN-SUFFIX,payoneer.com,Payoneer
-  - DOMAIN-SUFFIX,checkout.com,Checkout.com
-  - DOMAIN-SUFFIX,firstbase.io,Firstbase
-  - DOMAIN-SUFFIX,docusign.com,DocuSign
-  - DOMAIN-SUFFIX,docusign.net,DocuSign
-  - DOMAIN-SUFFIX,goshippo.com,Shippo
-  - DOMAIN-SUFFIX,easyship.com,Easyship
-  - DOMAIN-SUFFIX,flexport.com,Flexport
-  - DOMAIN-SUFFIX,mixpanel.com,Mixpanel
-  - DOMAIN-SUFFIX,intercom.com,Intercom
-  - DOMAIN-SUFFIX,airtable.com,Airtable
-  - DOMAIN-SUFFIX,evernote.com,Evernote
-  - DOMAIN-SUFFIX,fortnite.com,Epic Games
-  - DOMAIN-SUFFIX,blizzard.com,Battle.net
-  - DOMAIN-SUFFIX,nintendo.com,Nintendo
-  - DOMAIN-SUFFIX,coursera.org,Coursera
-  - DOMAIN-SUFFIX,substack.com,Substack
-  - DOMAIN-SUFFIX,fireworks.ai,Fireworks AI
-  - DOMAIN-SUFFIX,descript.com,Descript
-  - DOMAIN-SUFFIX,synthesia.io,Synthesia
-  - DOMAIN-SUFFIX,character.ai,Character.AI
-  - DOMAIN-SUFFIX,nextdoor.com,Nextdoor
-  - DOMAIN-SUFFIX,dashlane.com,Dashlane
-  - DOMAIN-SUFFIX,nordpass.com,NordPass
-  - DOMAIN-SUFFIX,giffgaff.com,giffgaff
-  - DOMAIN-SUFFIX,roamless.com,Roamless
-  - DOMAIN-SUFFIX,hashnode.com,Hashnode
-  - DOMAIN-SUFFIX,circleci.com,CircleCI
-  - DOMAIN-SUFFIX,rubygems.org,RubyGems
-  - DOMAIN-SUFFIX,scaleway.com,Scaleway
-  - DOMAIN-SUFFIX,bluehost.com,Bluehost
-  - DOMAIN-SUFFIX,shipmonk.com,ShipMonk
-  - DOMAIN-SUFFIX,squareup.com,Square
-  - DOMAIN-SUFFIX,afterpay.com,Afterpay
-  - DOMAIN-SUFFIX,zellepay.com,Zelle
-  - DOMAIN-SUFFIX,fidelity.com,Fidelity
-  - DOMAIN-SUFFIX,coinbase.com,Coinbase
-  - DOMAIN-SUFFIX,rippling.com,Rippling
-  - DOMAIN-SUFFIX,bamboohr.com,BambooHR
-  - DOMAIN-SUFFIX,nzpost.co.nz,NZ Post
-  - DOMAIN-SUFFIX,shiphero.com,ShipHero
-  - DOMAIN-SUFFIX,matomo.cloud,Matomo Cloud
-  - DOMAIN-SUFFIX,calendly.com,Calendly
-  - DOMAIN-SUFFIX,ticktick.com,TickTick 国际版
-  - DOMAIN-SUFFIX,basecamp.com,Basecamp
-  - DOMAIN-SUFFIX,typeform.com,Typeform
-  - DOMAIN-SUFFIX,modrinth.com,Modrinth
-  - DOMAIN-SUFFIX,duolingo.com,Duolingo
-  - DOMAIN-SUFFIX,ubereats.com,Uber
-  - DOMAIN-SUFFIX,doordash.com,DoorDash
-  - DOMAIN-SUFFIX,gstatic.com,Google
-  - DOMAIN-SUFFIX,youtube.com,Google
-  - DOMAIN-SUFFIX,hotmail.com,Microsoft
-  - DOMAIN-SUFFIX,outlook.com,Microsoft
-  - DOMAIN-SUFFIX,threads.com,Meta
-  - DOMAIN-SUFFIX,threads.net,Meta
-  - DOMAIN-SUFFIX,tiktokd.net,TikTok
-  - DOMAIN-SUFFIX,tiktokd.org,TikTok
-  - DOMAIN-SUFFIX,tiktokv.com,TikTok
-  - DOMAIN-SUFFIX,audible.com,Amazon
-  - DOMAIN-SUFFIX,twitter.com,X
-  - DOMAIN-SUFFIX,bitmoji.com,Snapchat
-  - DOMAIN-SUFFIX,bsky.social,Bluesky
-  - DOMAIN-SUFFIX,telegram.me,Telegram
-  - DOMAIN-SUFFIX,discord.com,Discord
-  - DOMAIN-SUFFIX,discord.dev,Discord
-  - DOMAIN-SUFFIX,signal.link,Signal
-  - DOMAIN-SUFFIX,signal.tube,Signal
-  - DOMAIN-SUFFIX,zoho.com.au,Zoho
-  - DOMAIN-SUFFIX,zohocdn.com,Zoho
-  - DOMAIN-SUFFIX,tutanota.de,Tuta
-  - DOMAIN-SUFFIX,mailbox.org,Mailbox.org
-  - DOMAIN-SUFFIX,disroot.org,Disroot
-  - DOMAIN-SUFFIX,titan.email,Titan
-  - DOMAIN-SUFFIX,mxroute.com,MXroute
-  - DOMAIN-SUFFIX,mailgun.com,Mailgun
-  - DOMAIN-SUFFIX,klaviyo.com,Klaviyo
-  - DOMAIN-SUFFIX,spark.co.nz,Spark
-  - DOMAIN-SUFFIX,verizon.com,Verizon
-  - DOMAIN-SUFFIX,chatgpt.com,OpenAI
-  - DOMAIN-SUFFIX,claude.site,Anthropic
-  - DOMAIN-SUFFIX,together.ai,Together AI
-  - DOMAIN-SUFFIX,lmstudio.ai,LM Studio
-  - DOMAIN-SUFFIX,github.blog,GitHub
-  - DOMAIN-SUFFIX,yarnpkg.com,Yarn
-  - DOMAIN-SUFFIX,hetzner.com,Hetzner
-  - DOMAIN-SUFFIX,railway.app,Railway
-  - DOMAIN-SUFFIX,railway.com,Railway
-  - DOMAIN-SUFFIX,mongodb.com,MongoDB Atlas
-  - DOMAIN-SUFFIX,netlify.com,Netlify
-  - DOMAIN-SUFFIX,godaddy.com,GoDaddy
-  - DOMAIN-SUFFIX,dynadot.com,Dynadot
-  - DOMAIN-SUFFIX,porkbun.com,Porkbun
-  - DOMAIN-SUFFIX,zerossl.com,ZeroSSL
-  - DOMAIN-SUFFIX,webflow.com,Webflow
-  - DOMAIN-SUFFIX,shopify.com,Shopify
-  - DOMAIN-SUFFIX,shopify.dev,Shopify
-  - DOMAIN-SUFFIX,walmart.com,Walmart
-  - DOMAIN-SUFFIX,alibaba.com,Alibaba
-  - DOMAIN-SUFFIX,gumroad.com,Gumroad
-  - DOMAIN-SUFFIX,patreon.com,Patreon
-  - DOMAIN-SUFFIX,revolut.com,Revolut
-  - DOMAIN-SUFFIX,mercury.com,Mercury
-  - DOMAIN-SUFFIX,relayfi.com,Relay
-  - DOMAIN-SUFFIX,17track.net,17TRACK
-  - DOMAIN-SUFFIX,shipbob.com,ShipBob
-  - DOMAIN-SUFFIX,semrush.com,Semrush
-  - DOMAIN-SUFFIX,hubspot.com,HubSpot
-  - DOMAIN-SUFFIX,zendesk.com,Zendesk
-  - DOMAIN-SUFFIX,clickup.com,ClickUp
-  - DOMAIN-SUFFIX,obsidian.md,Obsidian
-  - DOMAIN-SUFFIX,dropbox.com,Dropbox
-  - DOMAIN-SUFFIX,netflix.com,Netflix
-  - DOMAIN-SUFFIX,netflix.net,Netflix
-  - DOMAIN-SUFFIX,nflxext.com,Netflix
-  - DOMAIN-SUFFIX,nflximg.com,Netflix
-  - DOMAIN-SUFFIX,nflximg.net,Netflix
-  - DOMAIN-SUFFIX,spotify.com,Spotify
-  - DOMAIN-SUFFIX,ubisoft.com,Ubisoft
-  - DOMAIN-SUFFIX,reuters.com,Reuters
-  - DOMAIN-SUFFIX,nytimes.com,The New York Times
-  - DOMAIN-SUFFIX,archive.org,Internet Archive
-  - DOMAIN-SUFFIX,cerebras.ai,Cerebras
-  - DOMAIN-SUFFIX,opencode.ai,OpenCode
-  - DOMAIN-SUFFIX,genspark.ai,Genspark
-  - DOMAIN-SUFFIX,lovable.dev,Lovable
-  - DOMAIN-SUFFIX,lumalabs.ai,Luma AI
-  - DOMAIN-SUFFIX,freepik.com,Freepik
-  - DOMAIN-SUFFIX,leonardo.ai,Leonardo.Ai
-  - DOMAIN-SUFFIX,ideogram.ai,Ideogram
-  - DOMAIN-SUFFIX,mailjet.com,Mailjet
-  - DOMAIN-SUFFIX,mailtrap.io,Mailtrap
-  - DOMAIN-SUFFIX,beehiiv.com,beehiiv
-  - DOMAIN-SUFFIX,visible.com,Visible
-  - DOMAIN-SUFFIX,2degrees.nz,2degrees
-  - DOMAIN-SUFFIX,holafly.com,Holafly
-  - DOMAIN-SUFFIX,postman.com,Postman
-  - DOMAIN-SUFFIX,flathub.org,Flathub
-  - DOMAIN-SUFFIX,upstash.com,Upstash
-  - DOMAIN-SUFFIX,grafana.com,Grafana Cloud
-  - DOMAIN-SUFFIX,coupang.com,Coupang
-  - DOMAIN-SUFFIX,bestbuy.com,Best Buy
-  - DOMAIN-SUFFIX,wayfair.com,Wayfair
-  - DOMAIN-SUFFIX,zalando.com,Zalando
-  - DOMAIN-SUFFIX,whatnot.com,Whatnot
-  - DOMAIN-SUFFIX,binance.com,Binance
-  - DOMAIN-SUFFIX,workday.com,Workday
-  - DOMAIN-SUFFIX,gorgias.com,Gorgias
-  - DOMAIN-SUFFIX,todoist.com,Todoist
-  - DOMAIN-SUFFIX,stan.com.au,Stan
-  - DOMAIN-SUFFIX,bilibili.tv,Bilibili 国际版
-  - DOMAIN-SUFFIX,pandora.com,Pandora
-  - DOMAIN-SUFFIX,quizlet.com,Quizlet
-  - DOMAIN-SUFFIX,booking.com,Booking.com
-  - DOMAIN-SUFFIX,expedia.com,Expedia
-  - DOMAIN-SUFFIX,google.com,Google
-  - DOMAIN-SUFFIX,google.dev,Google
-  - DOMAIN-SUFFIX,icloud.com,Apple
-  - DOMAIN-SUFFIX,office.com,Microsoft
-  - DOMAIN-SUFFIX,office.net,Microsoft
-  - DOMAIN-SUFFIX,oculus.com,Meta
-  - DOMAIN-SUFFIX,muscdn.com,TikTok
-  - DOMAIN-SUFFIX,musical.ly,TikTok
-  - DOMAIN-SUFFIX,tiktok.com,TikTok
-  - DOMAIN-SUFFIX,tiktokv.eu,TikTok
-  - DOMAIN-SUFFIX,tiktokv.us,TikTok
-  - DOMAIN-SUFFIX,tiktokw.eu,TikTok
-  - DOMAIN-SUFFIX,tiktokw.us,TikTok
-  - DOMAIN-SUFFIX,amazon.com,Amazon
-  - DOMAIN-SUFFIX,kindle.com,Amazon
-  - DOMAIN-SUFFIX,sc-cdn.net,Snapchat
-  - DOMAIN-SUFFIX,tumblr.com,Tumblr
-  - DOMAIN-SUFFIX,capcut.com,CapCut
-  - DOMAIN-SUFFIX,reddit.com,Reddit
-  - DOMAIN-SUFFIX,pinimg.com,Pinterest
-  - DOMAIN-SUFFIX,telegra.ph,Telegram
-  - DOMAIN-SUFFIX,telesco.pe,Telegram
-  - DOMAIN-SUFFIX,discord.gg,Discord
-  - DOMAIN-SUFFIX,signal.art,Signal
-  - DOMAIN-SUFFIX,signal.org,Signal
-  - DOMAIN-SUFFIX,yandex.com,Yandex
-  - DOMAIN-SUFFIX,runbox.com,Runbox
-  - DOMAIN-SUFFIX,rambler.ru,Rambler
-  - DOMAIN-SUFFIX,migadu.com,Migadu
-  - DOMAIN-SUFFIX,resend.com,Resend
-  - DOMAIN-SUFFIX,yubico.com,Yubico
-  - DOMAIN-SUFFIX,token2.com,Token2
-  - DOMAIN-SUFFIX,airalo.com,Airalo
-  - DOMAIN-SUFFIX,telnyx.com,Telnyx
-  - DOMAIN-SUFFIX,twilio.com,Twilio
-  - DOMAIN-SUFFIX,openai.com,OpenAI
-  - DOMAIN-SUFFIX,claude.app,Anthropic
-  - DOMAIN-SUFFIX,claude.com,Anthropic
-  - DOMAIN-SUFFIX,claude.dev,Anthropic
-  - DOMAIN-SUFFIX,claude.new,Anthropic
-  - DOMAIN-SUFFIX,cursor.com,Cursor
-  - DOMAIN-SUFFIX,ollama.com,Ollama
-  - DOMAIN-SUFFIX,zapier.com,Zapier
-  - DOMAIN-SUFFIX,github.com,GitHub
-  - DOMAIN-SUFFIX,github.dev,GitHub
-  - DOMAIN-SUFFIX,gitlab.com,GitLab
-  - DOMAIN-SUFFIX,nodejs.org,Node.js
-  - DOMAIN-SUFFIX,golang.org,Go Modules
-  - DOMAIN-SUFFIX,gradle.org,Gradle
-  - DOMAIN-SUFFIX,docker.com,Docker
-  - DOMAIN-SUFFIX,linode.com,Linode
-  - DOMAIN-SUFFIX,render.com,Render
-  - DOMAIN-SUFFIX,vercel.com,Vercel
-  - DOMAIN-SUFFIX,framer.com,Framer
-  - DOMAIN-SUFFIX,shopee.com,Shopee
-  - DOMAIN-SUFFIX,lazada.com,Lazada
-  - DOMAIN-SUFFIX,spocket.co,Spocket
-  - DOMAIN-SUFFIX,paypal.com,PayPal
-  - DOMAIN-SUFFIX,stripe.com,Stripe
-  - DOMAIN-SUFFIX,paddle.com,Paddle
-  - DOMAIN-SUFFIX,ahrefs.com,Ahrefs
-  - DOMAIN-SUFFIX,crisp.chat,Crisp
-  - DOMAIN-SUFFIX,buffer.com,Buffer
-  - DOMAIN-SUFFIX,notion.com,Notion
-  - DOMAIN-SUFFIX,trello.com,Trello
-  - DOMAIN-SUFFIX,monday.com,Monday
-  - DOMAIN-SUFFIX,linear.app,Linear
-  - DOMAIN-SUFFIX,pcloud.com,pCloud
-  - DOMAIN-SUFFIX,nflxso.net,Netflix
-  - DOMAIN-SUFFIX,dssott.com,Disney+
-  - DOMAIN-SUFFIX,hbomax.com,HBO Max
-  - DOMAIN-SUFFIX,deezer.com,Deezer
-  - DOMAIN-SUFFIX,sndcdn.com,SoundCloud
-  - DOMAIN-SUFFIX,battle.net,Battle.net
-  - DOMAIN-SUFFIX,roblox.com,Roblox
-  - DOMAIN-SUFFIX,medium.com,Medium
-  - DOMAIN-SUFFIX,mistral.ai,Mistral AI
-  - DOMAIN-SUFFIX,cohere.com,Cohere
-  - DOMAIN-SUFFIX,granola.ai,Granola
-  - DOMAIN-SUFFIX,replit.com,Replit
-  - DOMAIN-SUFFIX,base44.com,Base44
-  - DOMAIN-SUFFIX,heygen.com,HeyGen
-  - DOMAIN-SUFFIX,threema.ch,Threema
-  - DOMAIN-SUFFIX,element.io,Element
-  - DOMAIN-SUFFIX,tinder.com,Tinder
-  - DOMAIN-SUFFIX,bumble.com,Bumble
-  - DOMAIN-SUFFIX,weverse.io,Weverse
-  - DOMAIN-SUFFIX,stytch.com,Stytch
-  - DOMAIN-SUFFIX,workos.com,WorkOS
-  - DOMAIN-SUFFIX,alosim.com,aloSIM
-  - DOMAIN-SUFFIX,firsty.app,Firsty
-  - DOMAIN-SUFFIX,vonage.com,Vonage
-  - DOMAIN-SUFFIX,codepen.io,CodePen
-  - DOMAIN-SUFFIX,heroku.com,Heroku
-  - DOMAIN-SUFFIX,elastic.co,Elastic Cloud
-  - DOMAIN-SUFFIX,wasabi.com,Wasabi
-  - DOMAIN-SUFFIX,fastly.com,Fastly
-  - DOMAIN-SUFFIX,akamai.com,Akamai
-  - DOMAIN-SUFFIX,beacons.ai,Beacons
-  - DOMAIN-SUFFIX,target.com,Target
-  - DOMAIN-SUFFIX,costco.com,Costco
-  - DOMAIN-SUFFIX,newegg.com,Newegg
-  - DOMAIN-SUFFIX,vinted.com,Vinted
-  - DOMAIN-SUFFIX,klarna.com,Klarna
-  - DOMAIN-SUFFIX,schwab.com,Charles Schwab
-  - DOMAIN-SUFFIX,webull.com,Webull
-  - DOMAIN-SUFFIX,kraken.com,Kraken
-  - DOMAIN-SUFFIX,remote.com,Remote
-  - DOMAIN-SUFFIX,clerky.com,Clerky
-  - DOMAIN-SUFFIX,aramex.com,Aramex
-  - DOMAIN-SUFFIX,hotjar.com,Hotjar
-  - DOMAIN-SUFFIX,adjust.com,Adjust
-  - DOMAIN-SUFFIX,tubitv.com,Tubi
-  - DOMAIN-SUFFIX,tvnz.co.nz,TVNZ+
-  - DOMAIN-SUFFIX,capcom.com,Capcom
-  - DOMAIN-SUFFIX,apnews.com,Associated Press
-  - DOMAIN-SUFFIX,ipwhois.io,IPWhois
-  - DOMAIN-SUFFIX,ipleak.net,ipleak.net
-  - DOMAIN-SUFFIX,airbnb.com,Airbnb
-  - DOMAIN-SUFFIX,hotels.com,Hotels.com
-  - DOMAIN-SUFFIX,upwork.com,Upwork
-  - DOMAIN-SUFFIX,fiverr.com,Fiverr
-  - DOMAIN-SUFFIX,toptal.com,Toptal
-  - DOMAIN-SUFFIX,indeed.com,Indeed
-  - DOMAIN-SUFFIX,ggpht.com,Google
-  - DOMAIN-SUFFIX,gmail.com,Google
-  - DOMAIN-SUFFIX,google.ai,Google
-  - DOMAIN-SUFFIX,ytimg.com,Google
-  - DOMAIN-SUFFIX,apple.com,Apple
-  - DOMAIN-SUFFIX,nuget.org,Microsoft
-  - DOMAIN-SUFFIX,fbcdn.net,Meta
-  - DOMAIN-SUFFIX,fbsbx.com,Meta
-  - DOMAIN-SUFFIX,igcdn.com,Meta
-  - DOMAIN-SUFFIX,twimg.com,X
-  - DOMAIN-SUFFIX,twvid.com,X
-  - DOMAIN-SUFFIX,quora.com,Quora
-  - DOMAIN-SUFFIX,licdn.com,LinkedIn
-  - DOMAIN-SUFFIX,kakao.com,KakaoTalk
-  - DOMAIN-SUFFIX,viber.com,Viber
-  - DOMAIN-SUFFIX,signal.me,Signal
-  - DOMAIN-SUFFIX,proton.ch,Proton
-  - DOMAIN-SUFFIX,proton.me,Proton
-  - DOMAIN-SUFFIX,yandex.ru,Yandex
-  - DOMAIN-SUFFIX,yahoo.com,Yahoo
-  - DOMAIN-SUFFIX,posteo.de,Posteo
-  - DOMAIN-SUFFIX,naver.com,Naver
-  - DOMAIN-SUFFIX,brevo.com,Brevo
-  - DOMAIN-SUFFIX,auth0.com,Auth0
-  - DOMAIN-SUFFIX,clerk.com,Clerk
-  - DOMAIN-SUFFIX,tello.com,Tello
-  - DOMAIN-SUFFIX,hkcsl.com,CSL
-  - DOMAIN-SUFFIX,saily.com,Saily
-  - DOMAIN-SUFFIX,ubigi.com,Ubigi
-  - DOMAIN-SUFFIX,9esim.com,9eSIM
-  - DOMAIN-SUFFIX,claude.ai,Anthropic
-  - DOMAIN-SUFFIX,cursor.sh,Cursor
-  - DOMAIN-SUFFIX,npmjs.com,npm
-  - DOMAIN-SUFFIX,npmjs.org,npm
-  - DOMAIN-SUFFIX,deno.land,Deno
-  - DOMAIN-SUFFIX,maven.org,Maven
-  - DOMAIN-SUFFIX,crates.io,Rust
-  - DOMAIN-SUFFIX,docker.io,Docker
-  - DOMAIN-SUFFIX,vultr.com,Vultr
-  - DOMAIN-SUFFIX,neon.tech,Neon
-  - DOMAIN-SUFFIX,icann.org,ICANN
-  - DOMAIN-SUFFIX,shein.com,SHEIN
-  - DOMAIN-SUFFIX,dsers.com,DSers
-  - DOMAIN-SUFFIX,adyen.com,Adyen
-  - DOMAIN-SUFFIX,doola.com,Doola
-  - DOMAIN-SUFFIX,bizee.com,Bizee
-  - DOMAIN-SUFFIX,adobe.com,Adobe
-  - DOMAIN-SUFFIX,fedex.com,FedEx
-  - DOMAIN-SUFFIX,notion.so,Notion
-  - DOMAIN-SUFFIX,slack.com,Slack
-  - DOMAIN-SUFFIX,figma.com,Figma
-  - DOMAIN-SUFFIX,canva.com,Canva
-  - DOMAIN-SUFFIX,asana.com,Asana
-  - DOMAIN-SUFFIX,tidal.com,Tidal
-  - DOMAIN-SUFFIX,vimeo.com,Vimeo
-  - DOMAIN-SUFFIX,ttvnw.net,Twitch
-  - DOMAIN-SUFFIX,twitch.tv,Twitch
-  - DOMAIN-SUFFIX,bbc.co.uk,BBC
-  - DOMAIN-SUFFIX,udemy.com,Udemy
-  - DOMAIN-SUFFIX,arxiv.org,arXiv
-  - DOMAIN-SUFFIX,ipify.org,ipify
-  - DOMAIN-SUFFIX,modal.com,Modal
-  - DOMAIN-SUFFIX,gamma.app,Gamma
-  - DOMAIN-SUFFIX,deepl.com,DeepL
-  - DOMAIN-SUFFIX,pixiv.net,Pixiv
-  - DOMAIN-SUFFIX,enpass.io,Enpass
-  - DOMAIN-SUFFIX,sinch.com,Sinch
-  - DOMAIN-SUFFIX,sentry.io,Sentry
-  - DOMAIN-SUFFIX,runpod.io,RunPod
-  - DOMAIN-SUFFIX,lambda.ai,Lambda Cloud
-  - DOMAIN-SUFFIX,gandi.net,Gandi
-  - DOMAIN-SUFFIX,hover.com,Hover
-  - DOMAIN-SUFFIX,linktr.ee,Linktree
-  - DOMAIN-SUFFIX,iherb.com,iHerb
-  - DOMAIN-SUFFIX,depop.com,Depop
-  - DOMAIN-SUFFIX,faire.com,Faire
-  - DOMAIN-SUFFIX,ko-fi.com,Ko-fi
-  - DOMAIN-SUFFIX,venmo.com,Venmo
-  - DOMAIN-SUFFIX,monzo.com,Monzo
-  - DOMAIN-SUFFIX,chime.com,Chime
-  - DOMAIN-SUFFIX,gusto.com,Gusto
-  - DOMAIN-SUFFIX,branch.io,Branch
-  - DOMAIN-SUFFIX,front.com,Front
-  - DOMAIN-SUFFIX,later.com,Later
-  - DOMAIN-SUFFIX,tving.com,TVING
-  - DOMAIN-SUFFIX,qobuz.com,Qobuz
-  - DOMAIN-SUFFIX,jstor.org,JSTOR
-  - DOMAIN-SUFFIX,ipinfo.io,IPinfo
-  - DOMAIN-SUFFIX,agoda.com,Agoda
-  - DOMAIN-SUFFIX,kayak.com,KAYAK
-  - DOMAIN-SUFFIX,klook.com,Klook
-  - DOMAIN-SUFFIX,youtu.be,Google
-  - DOMAIN-SUFFIX,bing.com,Microsoft
-  - DOMAIN-SUFFIX,live.com,Microsoft
-  - DOMAIN-SUFFIX,xbox.com,Microsoft
-  - DOMAIN-SUFFIX,igtv.com,Meta
-  - DOMAIN-SUFFIX,meta.com,Meta
-  - DOMAIN-SUFFIX,snap.com,Snapchat
-  - DOMAIN-SUFFIX,bsky.app,Bluesky
-  - DOMAIN-SUFFIX,zoom.com,Zoom
-  - DOMAIN-SUFFIX,zoho.com,Zoho
-  - DOMAIN-SUFFIX,tuta.com,Tuta
-  - DOMAIN-SUFFIX,yimg.com,Yahoo
-  - DOMAIN-SUFFIX,mail.com,Mail.com
-  - DOMAIN-SUFFIX,daum.net,Daum
-  - DOMAIN-SUFFIX,duck.com,DuckDuckGo Email
-  - DOMAIN-SUFFIX,okta.com,Okta
-  - DOMAIN-SUFFIX,2fas.com,2FAS
-  - DOMAIN-SUFFIX,chat.com,OpenAI
-  - DOMAIN-SUFFIX,sora.com,OpenAI
-  - DOMAIN-SUFFIX,grok.com,xAI
-  - DOMAIN-SUFFIX,groq.com,Groq
-  - DOMAIN-SUFFIX,suno.com,Suno
-  - DOMAIN-SUFFIX,make.com,Make
-  - DOMAIN-SUFFIX,deno.com,Deno
-  - DOMAIN-SUFFIX,pypi.org,PyPI
-  - DOMAIN-SUFFIX,shop.app,Shopify
-  - DOMAIN-SUFFIX,ebay.com,eBay
-  - DOMAIN-SUFFIX,etsy.com,Etsy
-  - DOMAIN-SUFFIX,temu.com,Temu
-  - DOMAIN-SUFFIX,wise.com,Wise
-  - DOMAIN-SUFFIX,brex.com,Brex
-  - DOMAIN-SUFFIX,xero.com,Xero
-  - DOMAIN-SUFFIX,usps.com,USPS
-  - DOMAIN-SUFFIX,miro.com,Miro
-  - DOMAIN-SUFFIX,hulu.com,Hulu
-  - DOMAIN-SUFFIX,kick.com,Kick
-  - DOMAIN-SUFFIX,manus.im,Manus
-  - DOMAIN-SUFFIX,otter.ai,Otter.ai
-  - DOMAIN-SUFFIX,bolt.new,Bolt.new
-  - DOMAIN-SUFFIX,pika.art,Pika
-  - DOMAIN-SUFFIX,kwai.com,Kwai
-  - DOMAIN-SUFFIX,hinge.co,Hinge
-  - DOMAIN-SUFFIX,ee.co.uk,EE
-  - DOMAIN-SUFFIX,o2.co.uk,O2 UK
-  - DOMAIN-SUFFIX,redis.io,Redis Cloud
-  - DOMAIN-SUFFIX,carrd.co,Carrd
-  - DOMAIN-SUFFIX,polar.sh,Polar
-  - DOMAIN-SUFFIX,cash.app,Cash App
-  - DOMAIN-SUFFIX,deel.com,Deel
-  - DOMAIN-SUFFIX,evri.com,Evri
-  - DOMAIN-SUFFIX,sync.com,Sync.com
-  - DOMAIN-SUFFIX,dazn.com,DAZN
-  - DOMAIN-SUFFIX,pluto.tv,Pluto TV
-  - DOMAIN-SUFFIX,abema.tv,Abema
-  - DOMAIN-SUFFIX,unext.jp,U-NEXT
-  - DOMAIN-SUFFIX,viki.com,Viki
-  - DOMAIN-SUFFIX,wetv.vip,WeTV
-  - DOMAIN-SUFFIX,trip.com,Trip.com 国际版
-  - DOMAIN-SUFFIX,uber.com,Uber
-  - DOMAIN-SUFFIX,lyft.com,Lyft
-  - DOMAIN-SUFFIX,grab.com,Grab
-  - DOMAIN-SUFFIX,1drv.ms,Microsoft
-  - DOMAIN-SUFFIX,msn.com,Microsoft
-  - DOMAIN-SUFFIX,redd.it,Reddit
-  - DOMAIN-SUFFIX,lnkd.in,LinkedIn
-  - DOMAIN-SUFFIX,line.me,LINE
-  - DOMAIN-SUFFIX,zoom.us,Zoom
-  - DOMAIN-SUFFIX,zoho.eu,Zoho
-  - DOMAIN-SUFFIX,zoho.in,Zoho
-  - DOMAIN-SUFFIX,tuta.io,Tuta
-  - DOMAIN-SUFFIX,aol.com,AOL
-  - DOMAIN-SUFFIX,gmx.com,GMX
-  - DOMAIN-SUFFIX,gmx.net,GMX
-  - DOMAIN-SUFFIX,hey.com,HEY
-  - DOMAIN-SUFFIX,mail.ru,Mail.ru
-  - DOMAIN-SUFFIX,addy.io,Addy.io
-  - DOMAIN-SUFFIX,att.com,AT&T
-  - DOMAIN-SUFFIX,poe.com,Poe
-  - DOMAIN-SUFFIX,dify.ai,Dify
-  - DOMAIN-SUFFIX,ghcr.io,GitHub
-  - DOMAIN-SUFFIX,pnpm.io,pnpm
-  - DOMAIN-SUFFIX,brew.sh,Homebrew
-  - DOMAIN-SUFFIX,zed.dev,Zed
-  - DOMAIN-SUFFIX,ovh.com,OVH
-  - DOMAIN-SUFFIX,wix.com,Wix
-  - DOMAIN-SUFFIX,irs.gov,IRS
-  - DOMAIN-SUFFIX,dhl.com,DHL
-  - DOMAIN-SUFFIX,ups.com,UPS
-  - DOMAIN-SUFFIX,box.com,Box
-  - DOMAIN-SUFFIX,mega.nz,MEGA
-  - DOMAIN-SUFFIX,max.com,HBO Max
-  - DOMAIN-SUFFIX,scdn.co,Spotify
-  - DOMAIN-SUFFIX,plex.tv,Plex
-  - DOMAIN-SUFFIX,gog.com,GOG
-  - DOMAIN-SUFFIX,bbc.com,BBC
-  - DOMAIN-SUFFIX,edx.org,edX
-  - DOMAIN-SUFFIX,bigo.tv,BIGO LIVE
-  - DOMAIN-SUFFIX,zalo.me,Zalo
-  - DOMAIN-SUFFIX,bere.al,BeReal
-  - DOMAIN-SUFFIX,kit.com,Kit
-  - DOMAIN-SUFFIX,duo.com,Duo Security
-  - DOMAIN-SUFFIX,n26.com,N26
-  - DOMAIN-SUFFIX,dpd.com,DPD
-  - DOMAIN-SUFFIX,coda.io,Coda
-  - DOMAIN-SUFFIX,fubo.tv,Fubo
-  - DOMAIN-SUFFIX,viu.com,Viu
-  - DOMAIN-SUFFIX,itch.io,itch.io
-  - DOMAIN-SUFFIX,cnn.com,CNN
-  - DOMAIN-SUFFIX,wsj.com,The Wall Street Journal
-  - DOMAIN-SUFFIX,bolt.eu,Bolt 出行
-  - DOMAIN-SUFFIX,goo.gl,Google
-  - DOMAIN-SUFFIX,me.com,Apple
-  - DOMAIN-SUFFIX,fb.com,Meta
-  - DOMAIN-SUFFIX,tg.dev,Telegram
-  - DOMAIN-SUFFIX,dis.gd,Discord
-  - DOMAIN-SUFFIX,one.nz,One NZ
-  - DOMAIN-SUFFIX,n8n.io,n8n
-  - DOMAIN-SUFFIX,git.io,GitHub
-  - DOMAIN-SUFFIX,bun.sh,Bun
-  - DOMAIN-SUFFIX,go.dev,Go Modules
-  - DOMAIN-SUFFIX,ea.com,EA
-  - DOMAIN-SUFFIX,ft.com,Financial Times
-  - DOMAIN-SUFFIX,fal.ai,fal
-  - DOMAIN-SUFFIX,imo.im,imo
-  - DOMAIN-SUFFIX,dev.to,DEV Community
-  - DOMAIN-SUFFIX,fly.io,Fly.io
-  - DOMAIN-SUFFIX,iq.com,iQIYI 国际版
-  - DOMAIN-SUFFIX,2k.com,2K
-  - DOMAIN-SUFFIX,fb.me,Meta
-  - DOMAIN-SUFFIX,ig.me,Meta
-  - DOMAIN-SUFFIX,wa.me,Meta
-  - DOMAIN-SUFFIX,x.com,X
-  - DOMAIN-SUFFIX,tx.me,Telegram
-  - DOMAIN-SUFFIX,pm.me,Proton
-  - DOMAIN-SUFFIX,ya.ru,Yandex
-  - DOMAIN-SUFFIX,hf.co,Hugging Face
-  - DOMAIN-SUFFIX,g.co,Google
-  - DOMAIN-SUFFIX,t.co,X
-  - DOMAIN-SUFFIX,t.me,Telegram
-  - DOMAIN-SUFFIX,x.ai,xAI
+  - DOMAIN-SUFFIX,tiktokcdn-us.com.edgesuite.net,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net,🤖 平台 | OpenAI
+  - DOMAIN-SUFFIX,northwestregisteredagent.com,🏢 平台 | Northwest Registered Agent
+  - DOMAIN-SUFFIX,tiktokcdn.com.akamaized.net,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,tiktokcdn.com.edgesuite.net,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,canadapost-postescanada.ca,📦 平台 | Canada Post
+  - DOMAIN-SUFFIX,tiktokv.com.edgesuite.net,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,confluence.atlassian.com,📋 平台 | Confluence
+  - DOMAIN-SUFFIX,tiktokv.com.edgekey.net,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,pubmed.ncbi.nlm.nih.gov,📚 平台 | PubMed
+  - DOMAIN-SUFFIX,interactivebrokers.com,💳 平台 | IBKR
+  - DOMAIN-SUFFIX,dropboxusercontent.com,📋 平台 | Dropbox
+  - DOMAIN-SUFFIX,googleusercontent.com,🔎 平台 | Google
+  - DOMAIN-SUFFIX,tiktokglobalshopv.com,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,discordactivities.com,💬 平台 | Discord
+  - DOMAIN-SUFFIX,protonusercontent.com,📧 平台 | Proton
+  - DOMAIN-SUFFIX,chatgpt.livekit.cloud,🤖 平台 | OpenAI
+  - DOMAIN-SUFFIX,claudeusercontent.com,🤖 平台 | Anthropic
+  - DOMAIN-SUFFIX,githubusercontent.com,🐙 平台 | GitHub
+  - DOMAIN-SUFFIX,quickbooks.intuit.com,🏢 平台 | QuickBooks
+  - DOMAIN-SUFFIX,google-analytics.com,🔎 平台 | Google
+  - DOMAIN-SUFFIX,googleadservices.com,🔎 平台 | Google
+  - DOMAIN-SUFFIX,googletagmanager.com,🔎 平台 | Google
+  - DOMAIN-SUFFIX,youtube-nocookie.com,🔎 平台 | Google
+  - DOMAIN-SUFFIX,twittercommunity.com,💬 平台 | X
+  - DOMAIN-SUFFIX,claudemcpcontent.com,🤖 平台 | Anthropic
+  - DOMAIN-SUFFIX,harborcompliance.com,🏢 平台 | Harbor Compliance
+  - DOMAIN-SUFFIX,microsoftonline.com,🪟 平台 | Microsoft
+  - DOMAIN-SUFFIX,claudemcpclient.com,🤖 平台 | Anthropic
+  - DOMAIN-SUFFIX,cricketwireless.com,📡 平台 | Cricket Wireless
+  - DOMAIN-SUFFIX,play.geforcenow.com,🎮 平台 | NVIDIA GeForce NOW
+  - DOMAIN-SUFFIX,googleweblight.com,🔎 平台 | Google
+  - DOMAIN-SUFFIX,apple-cloudkit.com,🍎 平台 | Apple
+  - DOMAIN-SUFFIX,microsoftazure.com,🪟 平台 | Microsoft
+  - DOMAIN-SUFFIX,whispersystems.org,💬 平台 | Signal
+  - DOMAIN-SUFFIX,oaiusercontent.com,🤖 平台 | OpenAI
+  - DOMAIN-SUFFIX,cjdropshipping.com,🛒 平台 | CJdropshipping
+  - DOMAIN-SUFFIX,jira.atlassian.com,📋 平台 | Jira
+  - DOMAIN-SUFFIX,steamcommunity.com,🎮 平台 | Steam
+  - DOMAIN-SUFFIX,keepersecurity.com,🔐 平台 | Keeper
+  - DOMAIN-SUFFIX,bandainamcoent.com,🎮 平台 | Bandai Namco
+  - DOMAIN-SUFFIX,washingtonpost.com,📚 平台 | The Washington Post
+  - DOMAIN-SUFFIX,springernature.com,📚 平台 | Springer Nature
+  - DOMAIN-SUFFIX,windowsupdate.com,🪟 平台 | Microsoft
+  - DOMAIN-SUFFIX,tiktokrow-cdn.com,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,tiktokstaticb.com,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,discordstatus.com,💬 平台 | Discord
+  - DOMAIN-SUFFIX,zohowebstatic.com,📧 平台 | Zoho
+  - DOMAIN-SUFFIX,relay.firefox.com,📧 平台 | Firefox Relay
+  - DOMAIN-SUFFIX,githubcopilot.com,🐙 平台 | GitHub
+  - DOMAIN-SUFFIX,githubpreview.dev,🐙 平台 | GitHub
+  - DOMAIN-SUFFIX,githubsupport.com,🐙 平台 | GitHub
+  - DOMAIN-SUFFIX,shopifystatus.com,🛒 平台 | Shopify
+  - DOMAIN-SUFFIX,paypalobjects.com,💳 平台 | PayPal
+  - DOMAIN-SUFFIX,paramountplus.com,🎬 平台 | Paramount+
+  - DOMAIN-SUFFIX,stackoverflow.com,💻 平台 | Stack Overflow
+  - DOMAIN-SUFFIX,post.japanpost.jp,📦 平台 | Japan Post
+  - DOMAIN-SUFFIX,discoveryplus.com,🎬 平台 | Discovery+
+  - DOMAIN-SUFFIX,rockstargames.com,🎮 平台 | Rockstar Games
+  - DOMAIN-SUFFIX,sciencedirect.com,📚 平台 | ScienceDirect
+  - DOMAIN-SUFFIX,microsoft365.com,🪟 平台 | Microsoft
+  - DOMAIN-SUFFIX,visualstudio.com,🪟 平台 | Microsoft
+  - DOMAIN-SUFFIX,portal.azure.com,🪟 平台 | Microsoft
+  - DOMAIN-SUFFIX,cdninstagram.com,💬 平台 | Meta
+  - DOMAIN-SUFFIX,tiktok-minis.com,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,tiktokcdn-eu.com,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,tiktokcdn-us.com,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,tiktokeu-cdn.com,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,media-amazon.com,🛒 平台 | Amazon
+  - DOMAIN-SUFFIX,twitteroauth.com,💬 平台 | X
+  - DOMAIN-SUFFIX,redditstatic.com,💬 平台 | Reddit
+  - DOMAIN-SUFFIX,cdn-telegram.org,✈️ 平台 | Telegram
+  - DOMAIN-SUFFIX,telegram-cdn.org,✈️ 平台 | Telegram
+  - DOMAIN-SUFFIX,protonstatus.com,📧 平台 | Proton
+  - DOMAIN-SUFFIX,forwardemail.net,📧 平台 | Forward Email
+  - DOMAIN-SUFFIX,github.community,🐙 平台 | GitHub
+  - DOMAIN-SUFFIX,githubassets.com,🐙 平台 | GitHub
+  - DOMAIN-SUFFIX,githubstatus.com,🐙 平台 | GitHub
+  - DOMAIN-SUFFIX,pythonhosted.org,💻 平台 | PyPI
+  - DOMAIN-SUFFIX,cloud.oracle.com,☁️ 平台 | Oracle Cloud
+  - DOMAIN-SUFFIX,digitalocean.com,☁️ 平台 | DigitalOcean
+  - DOMAIN-SUFFIX,privateemail.com,🌐 平台 | Namecheap
+  - DOMAIN-SUFFIX,shopifycloud.com,🛒 平台 | Shopify
+  - DOMAIN-SUFFIX,stripeassets.com,💳 平台 | Stripe
+  - DOMAIN-SUFFIX,steamcontent.com,🎮 平台 | Steam
+  - DOMAIN-SUFFIX,steampowered.com,🎮 平台 | Steam
+  - DOMAIN-SUFFIX,unrealengine.com,🎮 平台 | Epic Games
+  - DOMAIN-SUFFIX,browserleaks.com,🧪 平台 | BrowserLeaks
+  - DOMAIN-SUFFIX,lycamobile.co.uk,📡 平台 | Lyca Mobile UK
+  - DOMAIN-SUFFIX,mercadolibre.com,🛒 平台 | Mercado Libre
+  - DOMAIN-SUFFIX,buymeacoffee.com,🛒 平台 | Buy Me a Coffee
+  - DOMAIN-SUFFIX,lemonsqueezy.com,💳 平台 | Lemon Squeezy
+  - DOMAIN-SUFFIX,sproutsocial.com,📢 平台 | Sprout Social
+  - DOMAIN-SUFFIX,surveymonkey.com,📋 平台 | SurveyMonkey
+  - DOMAIN-SUFFIX,researchgate.net,📚 平台 | ResearchGate
+  - DOMAIN-SUFFIX,googlevideo.com,🔎 平台 | Google
+  - DOMAIN-SUFFIX,ttoverseaus.net,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,mastodon.social,💬 平台 | Mastodon
+  - DOMAIN-SUFFIX,postmarkapp.com,📧 平台 | Postmark
+  - DOMAIN-SUFFIX,ultramobile.com,📡 平台 | Ultra Mobile
+  - DOMAIN-SUFFIX,claudepages.dev,🤖 平台 | Anthropic
+  - DOMAIN-SUFFIX,letsencrypt.org,🌐 平台 | Let's Encrypt
+  - DOMAIN-SUFFIX,woocommerce.com,🛒 平台 | WooCommerce
+  - DOMAIN-SUFFIX,bigcommerce.com,🛒 平台 | BigCommerce
+  - DOMAIN-SUFFIX,tradingview.com,💳 平台 | TradingView
+  - DOMAIN-SUFFIX,shipstation.com,📦 平台 | ShipStation
+  - DOMAIN-SUFFIX,crunchyroll.com,🎬 平台 | Crunchyroll
+  - DOMAIN-SUFFIX,playstation.com,🎮 平台 | PlayStation
+  - DOMAIN-SUFFIX,dnsleaktest.com,🧪 平台 | DNSLeakTest
+  - DOMAIN-SUFFIX,sourcegraph.com,💻 平台 | Sourcegraph
+  - DOMAIN-SUFFIX,planetscale.com,☁️ 平台 | PlanetScale
+  - DOMAIN-SUFFIX,squarespace.com,🌐 平台 | Squarespace
+  - DOMAIN-SUFFIX,square-enix.com,🎮 平台 | Square Enix
+  - DOMAIN-SUFFIX,theguardian.com,📚 平台 | The Guardian
+  - DOMAIN-SUFFIX,asia.nikkei.com,📚 平台 | Nikkei Asia
+  - DOMAIN-SUFFIX,khanacademy.org,📚 平台 | Khan Academy
+  - DOMAIN-SUFFIX,tripadvisor.com,✈️ 平台 | Tripadvisor
+  - DOMAIN-SUFFIX,deliveroo.co.uk,✈️ 平台 | Deliveroo
+  - DOMAIN-SUFFIX,googleapis.com,🔎 平台 | Google
+  - DOMAIN-SUFFIX,googleblog.com,🔎 平台 | Google
+  - DOMAIN-SUFFIX,googlemail.com,🔎 平台 | Google
+  - DOMAIN-SUFFIX,googleplay.com,🔎 平台 | Google
+  - DOMAIN-SUFFIX,tik-tokapi.com,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,tiktok-row.net,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,tiktokminis.us,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,tiktokshop.com,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,tiktokvapp.com,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,primevideo.com,🛒 平台 | Amazon
+  - DOMAIN-SUFFIX,lemon8-app.com,💬 平台 | Lemon8
+  - DOMAIN-SUFFIX,discordapp.com,💬 平台 | Discord
+  - DOMAIN-SUFFIX,discordapp.net,💬 平台 | Discord
+  - DOMAIN-SUFFIX,protonmail.com,📧 平台 | Proton
+  - DOMAIN-SUFFIX,protonmail.net,📧 平台 | Proton
+  - DOMAIN-SUFFIX,zohopublic.com,📧 平台 | Zoho
+  - DOMAIN-SUFFIX,zohostatic.com,📧 平台 | Zoho
+  - DOMAIN-SUFFIX,purelymail.com,📧 平台 | Purelymail
+  - DOMAIN-SUFFIX,simplelogin.co,📧 平台 | SimpleLogin
+  - DOMAIN-SUFFIX,simplelogin.io,📧 平台 | SimpleLogin
+  - DOMAIN-SUFFIX,oaistatsig.com,🤖 平台 | OpenAI
+  - DOMAIN-SUFFIX,huggingface.co,🤖 平台 | Hugging Face
+  - DOMAIN-SUFFIX,midjourney.com,🤖 平台 | Midjourney
+  - DOMAIN-SUFFIX,dependabot.com,🐙 平台 | GitHub
+  - DOMAIN-SUFFIX,githubnext.com,🐙 平台 | GitHub
+  - DOMAIN-SUFFIX,aws.amazon.com,☁️ 平台 | AWS
+  - DOMAIN-SUFFIX,cloudflare.com,☁️ 平台 | Cloudflare
+  - DOMAIN-SUFFIX,shopifycdn.com,🛒 平台 | Shopify
+  - DOMAIN-SUFFIX,shopifysvc.com,🛒 平台 | Shopify
+  - DOMAIN-SUFFIX,aliexpress.com,🛒 平台 | AliExpress
+  - DOMAIN-SUFFIX,stripe.network,💳 平台 | Stripe
+  - DOMAIN-SUFFIX,worldfirst.com,💳 平台 | WorldFirst
+  - DOMAIN-SUFFIX,auspost.com.au,📦 平台 | Australia Post
+  - DOMAIN-SUFFIX,similarweb.com,📢 平台 | Similarweb
+  - DOMAIN-SUFFIX,slack-edge.com,📋 平台 | Slack
+  - DOMAIN-SUFFIX,nflxsearch.net,🎬 平台 | Netflix
+  - DOMAIN-SUFFIX,disneyplus.com,🎬 平台 | Disney+
+  - DOMAIN-SUFFIX,soundcloud.com,🎧 平台 | SoundCloud
+  - DOMAIN-SUFFIX,mailersend.com,📧 平台 | MailerSend
+  - DOMAIN-SUFFIX,mailerlite.com,📧 平台 | MailerLite
+  - DOMAIN-SUFFIX,mintmobile.com,📡 平台 | Mint Mobile
+  - DOMAIN-SUFFIX,vodafone.co.uk,📡 平台 | Vodafone UK
+  - DOMAIN-SUFFIX,codesandbox.io,💻 平台 | CodeSandbox
+  - DOMAIN-SUFFIX,chocolatey.org,💻 平台 | Chocolatey
+  - DOMAIN-SUFFIX,salesforce.com,🏢 平台 | Salesforce
+  - DOMAIN-SUFFIX,freshbooks.com,🏢 平台 | FreshBooks
+  - DOMAIN-SUFFIX,yunexpress.com,📦 平台 | YunExpress
+  - DOMAIN-SUFFIX,smartsheet.com,📋 平台 | Smartsheet
+  - DOMAIN-SUFFIX,lucidchart.com,📋 平台 | Lucidchart
+  - DOMAIN-SUFFIX,excalidraw.com,📋 平台 | Excalidraw
+  - DOMAIN-SUFFIX,wetransfer.com,📋 平台 | WeTransfer
+  - DOMAIN-SUFFIX,curseforge.com,🎮 平台 | CurseForge
+  - DOMAIN-SUFFIX,skillshare.com,📚 平台 | Skillshare
+  - DOMAIN-SUFFIX,whatismyip.com,🧪 平台 | WhatIsMyIP
+  - DOMAIN-SUFFIX,skyscanner.net,✈️ 平台 | Skyscanner
+  - DOMAIN-SUFFIX,freelancer.com,💼 平台 | Freelancer.com
+  - DOMAIN-SUFFIX,google.com.hk,🔎 平台 | Google
+  - DOMAIN-SUFFIX,google.com.tw,🔎 平台 | Google
+  - DOMAIN-SUFFIX,recaptcha.net,🔎 平台 | Google
+  - DOMAIN-SUFFIX,microsoft.com,🪟 平台 | Microsoft
+  - DOMAIN-SUFFIX,minecraft.net,🪟 平台 | Microsoft
+  - DOMAIN-SUFFIX,office365.com,🪟 平台 | Microsoft
+  - DOMAIN-SUFFIX,instagram.com,💬 平台 | Meta
+  - DOMAIN-SUFFIX,messenger.com,💬 平台 | Meta
+  - DOMAIN-SUFFIX,tiktokcdn.com,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,ttlivecdn.com,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,ttwstatic.com,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,tweetdeck.com,💬 平台 | X
+  - DOMAIN-SUFFIX,pinterest.com,💬 平台 | Pinterest
+  - DOMAIN-SUFFIX,discord.media,💬 平台 | Discord
+  - DOMAIN-SUFFIX,line-apps.com,💬 平台 | LINE
+  - DOMAIN-SUFFIX,protonmail.ch,📧 平台 | Proton
+  - DOMAIN-SUFFIX,protonvpn.com,📧 平台 | Proton
+  - DOMAIN-SUFFIX,protonvpn.net,📧 平台 | Proton
+  - DOMAIN-SUFFIX,startmail.com,📧 平台 | StartMail
+  - DOMAIN-SUFFIX,mailfence.com,📧 平台 | Mailfence
+  - DOMAIN-SUFFIX,mailchimp.com,📧 平台 | Mailchimp
+  - DOMAIN-SUFFIX,bitwarden.com,🔑 平台 | Bitwarden
+  - DOMAIN-SUFFIX,1password.com,🔑 平台 | 1Password
+  - DOMAIN-SUFFIX,oaistatic.com,🤖 平台 | OpenAI
+  - DOMAIN-SUFFIX,searchgpt.com,🤖 平台 | OpenAI
+  - DOMAIN-SUFFIX,anthropic.com,🤖 平台 | Anthropic
+  - DOMAIN-SUFFIX,perplexity.ai,🤖 平台 | Perplexity
+  - DOMAIN-SUFFIX,openrouter.ai,🤖 平台 | OpenRouter
+  - DOMAIN-SUFFIX,replicate.com,🤖 平台 | Replicate
+  - DOMAIN-SUFFIX,elevenlabs.io,🤖 平台 | ElevenLabs
+  - DOMAIN-SUFFIX,githubapp.com,🐙 平台 | GitHub
+  - DOMAIN-SUFFIX,bitbucket.org,💻 平台 | Bitbucket
+  - DOMAIN-SUFFIX,kubernetes.io,💻 平台 | Kubernetes
+  - DOMAIN-SUFFIX,jetbrains.com,💻 平台 | JetBrains
+  - DOMAIN-SUFFIX,rust-lang.org,💻 平台 | Rust
+  - DOMAIN-SUFFIX,amazonses.com,☁️ 平台 | AWS
+  - DOMAIN-SUFFIX,namecheap.com,🌐 平台 | Namecheap
+  - DOMAIN-SUFFIX,spaceship.com,🌐 平台 | Spaceship
+  - DOMAIN-SUFFIX,wordpress.com,🌐 平台 | WordPress
+  - DOMAIN-SUFFIX,wordpress.org,🌐 平台 | WordPress
+  - DOMAIN-SUFFIX,shoplazza.com,🛒 平台 | Shoplazza
+  - DOMAIN-SUFFIX,stripe.events,💳 平台 | Stripe
+  - DOMAIN-SUFFIX,stripe.global,💳 平台 | Stripe
+  - DOMAIN-SUFFIX,stripecdn.com,💳 平台 | Stripe
+  - DOMAIN-SUFFIX,airwallex.com,💳 平台 | Airwallex
+  - DOMAIN-SUFFIX,pingpongx.com,💳 平台 | PingPong
+  - DOMAIN-SUFFIX,legalzoom.com,🏢 平台 | LegalZoom
+  - DOMAIN-SUFFIX,adobesign.com,🏢 平台 | Adobe
+  - DOMAIN-SUFFIX,royalmail.com,📦 平台 | Royal Mail
+  - DOMAIN-SUFFIX,aftership.com,📦 平台 | AfterShip
+  - DOMAIN-SUFFIX,amplitude.com,📢 平台 | Amplitude
+  - DOMAIN-SUFFIX,hootsuite.com,📢 平台 | Hootsuite
+  - DOMAIN-SUFFIX,nflxvideo.net,🎬 平台 | Netflix
+  - DOMAIN-SUFFIX,peacocktv.com,🎬 平台 | Peacock
+  - DOMAIN-SUFFIX,epicgames.com,🎮 平台 | Epic Games
+  - DOMAIN-SUFFIX,riotgames.com,🎮 平台 | Riot Games
+  - DOMAIN-SUFFIX,wikimedia.org,📚 平台 | Wikipedia
+  - DOMAIN-SUFFIX,wikipedia.org,📚 平台 | Wikipedia
+  - DOMAIN-SUFFIX,bloomberg.com,📚 平台 | Bloomberg
+  - DOMAIN-SUFFIX,test-ipv6.com,🧪 平台 | test-ipv6
+  - DOMAIN-SUFFIX,deepinfra.com,🤖 平台 | DeepInfra
+  - DOMAIN-SUFFIX,grammarly.com,🤖 平台 | Grammarly
+  - DOMAIN-SUFFIX,higgsfield.ai,🤖 平台 | Higgsfield
+  - DOMAIN-SUFFIX,photoroom.com,🤖 平台 | Photoroom
+  - DOMAIN-SUFFIX,insomnia.rest,💻 平台 | Insomnia
+  - DOMAIN-SUFFIX,sonarcloud.io,💻 平台 | SonarQube Cloud
+  - DOMAIN-SUFFIX,packagist.org,💻 平台 | Packagist
+  - DOMAIN-SUFFIX,datadoghq.com,☁️ 平台 | Datadog
+  - DOMAIN-SUFFIX,backblaze.com,☁️ 平台 | Backblaze
+  - DOMAIN-SUFFIX,cloudways.com,🌐 平台 | Cloudways
+  - DOMAIN-SUFFIX,hostinger.com,🌐 平台 | Hostinger
+  - DOMAIN-SUFFIX,rakuten.co.jp,🛒 平台 | Rakuten
+  - DOMAIN-SUFFIX,tokopedia.com,🛒 平台 | Tokopedia
+  - DOMAIN-SUFFIX,robinhood.com,💳 平台 | Robinhood
+  - DOMAIN-SUFFIX,gls-group.com,📦 平台 | GLS
+  - DOMAIN-SUFFIX,shiprocket.in,📦 平台 | Shiprocket
+  - DOMAIN-SUFFIX,fullstory.com,📢 平台 | FullStory
+  - DOMAIN-SUFFIX,appsflyer.com,📢 平台 | AppsFlyer
+  - DOMAIN-SUFFIX,freshdesk.com,📢 平台 | Freshdesk
+  - DOMAIN-SUFFIX,whimsical.com,📋 平台 | Whimsical
+  - DOMAIN-SUFFIX,mediafire.com,📋 平台 | MediaFire
+  - DOMAIN-SUFFIX,plus.espn.com,🎬 平台 | ESPN+
+  - DOMAIN-SUFFIX,hoyoverse.com,🎮 平台 | HoYoverse 国际服
+  - DOMAIN-SUFFIX,supercell.com,🎮 平台 | Supercell
+  - DOMAIN-SUFFIX,wargaming.net,🎮 平台 | Wargaming
+  - DOMAIN-SUFFIX,nexusmods.com,🎮 平台 | Nexus Mods
+  - DOMAIN-SUFFIX,economist.com,📚 平台 | The Economist
+  - DOMAIN-SUFFIX,aljazeera.com,📚 平台 | Al Jazeera
+  - DOMAIN-SUFFIX,speedtest.net,🧪 平台 | Speedtest by Ookla
+  - DOMAIN-SUFFIX,foodpanda.com,✈️ 平台 | foodpanda
+  - DOMAIN-SUFFIX,instacart.com,✈️ 平台 | Instacart
+  - DOMAIN-SUFFIX,glassdoor.com,💼 平台 | Glassdoor
+  - DOMAIN-SUFFIX,wellfound.com,💼 平台 | Wellfound
+  - DOMAIN-SUFFIX,google.co.jp,🔎 平台 | Google
+  - DOMAIN-SUFFIX,google.co.uk,🔎 平台 | Google
+  - DOMAIN-SUFFIX,mzstatic.com,🍎 平台 | Apple
+  - DOMAIN-SUFFIX,onedrive.com,🪟 平台 | Microsoft
+  - DOMAIN-SUFFIX,facebook.com,💬 平台 | Meta
+  - DOMAIN-SUFFIX,whatsapp.com,💬 平台 | Meta
+  - DOMAIN-SUFFIX,whatsapp.net,💬 平台 | Meta
+  - DOMAIN-SUFFIX,ttcdn-us.com,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,amazon.co.jp,🛒 平台 | Amazon
+  - DOMAIN-SUFFIX,amazon.co.uk,🛒 平台 | Amazon
+  - DOMAIN-SUFFIX,snapchat.com,💬 平台 | Snapchat
+  - DOMAIN-SUFFIX,linkedin.com,💬 平台 | LinkedIn
+  - DOMAIN-SUFFIX,tdesktop.com,✈️ 平台 | Telegram
+  - DOMAIN-SUFFIX,telegram.dog,✈️ 平台 | Telegram
+  - DOMAIN-SUFFIX,telegram.org,✈️ 平台 | Telegram
+  - DOMAIN-SUFFIX,signal.group,💬 平台 | Signal
+  - DOMAIN-SUFFIX,zohoapis.com,📧 平台 | Zoho
+  - DOMAIN-SUFFIX,zohomail.com,📧 平台 | Zoho
+  - DOMAIN-SUFFIX,yastatic.net,📧 平台 | Yandex
+  - DOMAIN-SUFFIX,tutanota.com,📧 平台 | Tuta
+  - DOMAIN-SUFFIX,fastmail.com,📧 平台 | Fastmail
+  - DOMAIN-SUFFIX,hushmail.com,📧 平台 | Hushmail
+  - DOMAIN-SUFFIX,anonaddy.com,📧 平台 | Addy.io
+  - DOMAIN-SUFFIX,improvmx.com,📧 平台 | ImprovMX
+  - DOMAIN-SUFFIX,hcaptcha.com,🔐 平台 | hCaptcha
+  - DOMAIN-SUFFIX,1password.eu,🔑 平台 | 1Password
+  - DOMAIN-SUFFIX,canokeys.org,🔐 平台 | CanoKey
+  - DOMAIN-SUFFIX,skinny.co.nz,📡 平台 | Skinny
+  - DOMAIN-SUFFIX,three.com.hk,📡 平台 | 3HK
+  - DOMAIN-SUFFIX,t-mobile.com,📡 平台 | T-Mobile
+  - DOMAIN-SUFFIX,usmobile.com,📡 平台 | US Mobile
+  - DOMAIN-SUFFIX,getnomad.app,📡 平台 | Nomad
+  - DOMAIN-SUFFIX,sendgrid.com,📡 平台 | Twilio
+  - DOMAIN-SUFFIX,sendgrid.net,📡 平台 | Twilio
+  - DOMAIN-SUFFIX,windsurf.com,🤖 平台 | Windsurf
+  - DOMAIN-SUFFIX,stability.ai,🤖 平台 | Stability AI
+  - DOMAIN-SUFFIX,runwayml.com,🤖 平台 | Runway
+  - DOMAIN-SUFFIX,anaconda.com,💻 平台 | Conda
+  - DOMAIN-SUFFIX,anaconda.org,💻 平台 | Conda
+  - DOMAIN-SUFFIX,supabase.com,☁️ 平台 | Supabase
+  - DOMAIN-SUFFIX,namesilo.com,🌐 平台 | NameSilo
+  - DOMAIN-SUFFIX,shopline.com,🛒 平台 | Shopline
+  - DOMAIN-SUFFIX,printful.com,🛒 平台 | Printful
+  - DOMAIN-SUFFIX,printify.com,🛒 平台 | Printify
+  - DOMAIN-SUFFIX,payoneer.com,💳 平台 | Payoneer
+  - DOMAIN-SUFFIX,checkout.com,💳 平台 | Checkout.com
+  - DOMAIN-SUFFIX,firstbase.io,🏢 平台 | Firstbase
+  - DOMAIN-SUFFIX,docusign.com,🏢 平台 | DocuSign
+  - DOMAIN-SUFFIX,docusign.net,🏢 平台 | DocuSign
+  - DOMAIN-SUFFIX,goshippo.com,📦 平台 | Shippo
+  - DOMAIN-SUFFIX,easyship.com,📦 平台 | Easyship
+  - DOMAIN-SUFFIX,flexport.com,📦 平台 | Flexport
+  - DOMAIN-SUFFIX,mixpanel.com,📢 平台 | Mixpanel
+  - DOMAIN-SUFFIX,intercom.com,📢 平台 | Intercom
+  - DOMAIN-SUFFIX,airtable.com,📊 平台 | Airtable
+  - DOMAIN-SUFFIX,evernote.com,📋 平台 | Evernote
+  - DOMAIN-SUFFIX,fortnite.com,🎮 平台 | Epic Games
+  - DOMAIN-SUFFIX,blizzard.com,🎮 平台 | Battle.net
+  - DOMAIN-SUFFIX,nintendo.com,🎮 平台 | Nintendo
+  - DOMAIN-SUFFIX,coursera.org,📚 平台 | Coursera
+  - DOMAIN-SUFFIX,substack.com,📚 平台 | Substack
+  - DOMAIN-SUFFIX,fireworks.ai,🤖 平台 | Fireworks AI
+  - DOMAIN-SUFFIX,descript.com,🤖 平台 | Descript
+  - DOMAIN-SUFFIX,synthesia.io,🤖 平台 | Synthesia
+  - DOMAIN-SUFFIX,character.ai,🤖 平台 | Character.AI
+  - DOMAIN-SUFFIX,nextdoor.com,💬 平台 | Nextdoor
+  - DOMAIN-SUFFIX,dashlane.com,🔐 平台 | Dashlane
+  - DOMAIN-SUFFIX,nordpass.com,🔐 平台 | NordPass
+  - DOMAIN-SUFFIX,giffgaff.com,📡 平台 | giffgaff
+  - DOMAIN-SUFFIX,roamless.com,📡 平台 | Roamless
+  - DOMAIN-SUFFIX,hashnode.com,💻 平台 | Hashnode
+  - DOMAIN-SUFFIX,circleci.com,💻 平台 | CircleCI
+  - DOMAIN-SUFFIX,rubygems.org,💻 平台 | RubyGems
+  - DOMAIN-SUFFIX,scaleway.com,☁️ 平台 | Scaleway
+  - DOMAIN-SUFFIX,bluehost.com,🌐 平台 | Bluehost
+  - DOMAIN-SUFFIX,shipmonk.com,🛒 平台 | ShipMonk
+  - DOMAIN-SUFFIX,squareup.com,💳 平台 | Square
+  - DOMAIN-SUFFIX,afterpay.com,💳 平台 | Afterpay
+  - DOMAIN-SUFFIX,zellepay.com,💳 平台 | Zelle
+  - DOMAIN-SUFFIX,fidelity.com,💳 平台 | Fidelity
+  - DOMAIN-SUFFIX,coinbase.com,💳 平台 | Coinbase
+  - DOMAIN-SUFFIX,rippling.com,🏢 平台 | Rippling
+  - DOMAIN-SUFFIX,bamboohr.com,🏢 平台 | BambooHR
+  - DOMAIN-SUFFIX,nzpost.co.nz,📦 平台 | NZ Post
+  - DOMAIN-SUFFIX,shiphero.com,📦 平台 | ShipHero
+  - DOMAIN-SUFFIX,matomo.cloud,📢 平台 | Matomo Cloud
+  - DOMAIN-SUFFIX,calendly.com,📋 平台 | Calendly
+  - DOMAIN-SUFFIX,ticktick.com,📋 平台 | TickTick 国际版
+  - DOMAIN-SUFFIX,basecamp.com,📋 平台 | Basecamp
+  - DOMAIN-SUFFIX,typeform.com,📋 平台 | Typeform
+  - DOMAIN-SUFFIX,modrinth.com,🎮 平台 | Modrinth
+  - DOMAIN-SUFFIX,duolingo.com,📚 平台 | Duolingo
+  - DOMAIN-SUFFIX,ubereats.com,✈️ 平台 | Uber
+  - DOMAIN-SUFFIX,doordash.com,✈️ 平台 | DoorDash
+  - DOMAIN-SUFFIX,gstatic.com,🔎 平台 | Google
+  - DOMAIN-SUFFIX,youtube.com,🔎 平台 | Google
+  - DOMAIN-SUFFIX,hotmail.com,🪟 平台 | Microsoft
+  - DOMAIN-SUFFIX,outlook.com,🪟 平台 | Microsoft
+  - DOMAIN-SUFFIX,threads.com,💬 平台 | Meta
+  - DOMAIN-SUFFIX,threads.net,💬 平台 | Meta
+  - DOMAIN-SUFFIX,tiktokd.net,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,tiktokd.org,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,tiktokv.com,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,audible.com,🛒 平台 | Amazon
+  - DOMAIN-SUFFIX,twitter.com,💬 平台 | X
+  - DOMAIN-SUFFIX,bitmoji.com,💬 平台 | Snapchat
+  - DOMAIN-SUFFIX,bsky.social,💬 平台 | Bluesky
+  - DOMAIN-SUFFIX,telegram.me,✈️ 平台 | Telegram
+  - DOMAIN-SUFFIX,discord.com,💬 平台 | Discord
+  - DOMAIN-SUFFIX,discord.dev,💬 平台 | Discord
+  - DOMAIN-SUFFIX,signal.link,💬 平台 | Signal
+  - DOMAIN-SUFFIX,signal.tube,💬 平台 | Signal
+  - DOMAIN-SUFFIX,zoho.com.au,📧 平台 | Zoho
+  - DOMAIN-SUFFIX,zohocdn.com,📧 平台 | Zoho
+  - DOMAIN-SUFFIX,tutanota.de,📧 平台 | Tuta
+  - DOMAIN-SUFFIX,mailbox.org,📧 平台 | Mailbox.org
+  - DOMAIN-SUFFIX,disroot.org,📧 平台 | Disroot
+  - DOMAIN-SUFFIX,titan.email,📧 平台 | Titan
+  - DOMAIN-SUFFIX,mxroute.com,📧 平台 | MXroute
+  - DOMAIN-SUFFIX,mailgun.com,📧 平台 | Mailgun
+  - DOMAIN-SUFFIX,klaviyo.com,📧 平台 | Klaviyo
+  - DOMAIN-SUFFIX,spark.co.nz,📡 平台 | Spark
+  - DOMAIN-SUFFIX,verizon.com,📡 平台 | Verizon
+  - DOMAIN-SUFFIX,chatgpt.com,🤖 平台 | OpenAI
+  - DOMAIN-SUFFIX,claude.site,🤖 平台 | Anthropic
+  - DOMAIN-SUFFIX,together.ai,🤖 平台 | Together AI
+  - DOMAIN-SUFFIX,lmstudio.ai,🤖 平台 | LM Studio
+  - DOMAIN-SUFFIX,github.blog,🐙 平台 | GitHub
+  - DOMAIN-SUFFIX,yarnpkg.com,💻 平台 | Yarn
+  - DOMAIN-SUFFIX,hetzner.com,☁️ 平台 | Hetzner
+  - DOMAIN-SUFFIX,railway.app,☁️ 平台 | Railway
+  - DOMAIN-SUFFIX,railway.com,☁️ 平台 | Railway
+  - DOMAIN-SUFFIX,mongodb.com,☁️ 平台 | MongoDB Atlas
+  - DOMAIN-SUFFIX,netlify.com,☁️ 平台 | Netlify
+  - DOMAIN-SUFFIX,godaddy.com,🌐 平台 | GoDaddy
+  - DOMAIN-SUFFIX,dynadot.com,🌐 平台 | Dynadot
+  - DOMAIN-SUFFIX,porkbun.com,🌐 平台 | Porkbun
+  - DOMAIN-SUFFIX,zerossl.com,🌐 平台 | ZeroSSL
+  - DOMAIN-SUFFIX,webflow.com,🌐 平台 | Webflow
+  - DOMAIN-SUFFIX,shopify.com,🛒 平台 | Shopify
+  - DOMAIN-SUFFIX,shopify.dev,🛒 平台 | Shopify
+  - DOMAIN-SUFFIX,walmart.com,🛒 平台 | Walmart
+  - DOMAIN-SUFFIX,alibaba.com,🛒 平台 | Alibaba
+  - DOMAIN-SUFFIX,gumroad.com,🛒 平台 | Gumroad
+  - DOMAIN-SUFFIX,patreon.com,🛒 平台 | Patreon
+  - DOMAIN-SUFFIX,revolut.com,💳 平台 | Revolut
+  - DOMAIN-SUFFIX,mercury.com,💳 平台 | Mercury
+  - DOMAIN-SUFFIX,relayfi.com,💳 平台 | Relay
+  - DOMAIN-SUFFIX,17track.net,📦 平台 | 17TRACK
+  - DOMAIN-SUFFIX,shipbob.com,📦 平台 | ShipBob
+  - DOMAIN-SUFFIX,semrush.com,📢 平台 | Semrush
+  - DOMAIN-SUFFIX,hubspot.com,📢 平台 | HubSpot
+  - DOMAIN-SUFFIX,zendesk.com,📢 平台 | Zendesk
+  - DOMAIN-SUFFIX,clickup.com,📋 平台 | ClickUp
+  - DOMAIN-SUFFIX,obsidian.md,📋 平台 | Obsidian
+  - DOMAIN-SUFFIX,dropbox.com,📋 平台 | Dropbox
+  - DOMAIN-SUFFIX,netflix.com,🎬 平台 | Netflix
+  - DOMAIN-SUFFIX,netflix.net,🎬 平台 | Netflix
+  - DOMAIN-SUFFIX,nflxext.com,🎬 平台 | Netflix
+  - DOMAIN-SUFFIX,nflximg.com,🎬 平台 | Netflix
+  - DOMAIN-SUFFIX,nflximg.net,🎬 平台 | Netflix
+  - DOMAIN-SUFFIX,spotify.com,🎧 平台 | Spotify
+  - DOMAIN-SUFFIX,ubisoft.com,🎮 平台 | Ubisoft
+  - DOMAIN-SUFFIX,reuters.com,📚 平台 | Reuters
+  - DOMAIN-SUFFIX,nytimes.com,📚 平台 | The New York Times
+  - DOMAIN-SUFFIX,archive.org,📚 平台 | Internet Archive
+  - DOMAIN-SUFFIX,cerebras.ai,🤖 平台 | Cerebras
+  - DOMAIN-SUFFIX,opencode.ai,🤖 平台 | OpenCode
+  - DOMAIN-SUFFIX,genspark.ai,🤖 平台 | Genspark
+  - DOMAIN-SUFFIX,lovable.dev,🤖 平台 | Lovable
+  - DOMAIN-SUFFIX,lumalabs.ai,🤖 平台 | Luma AI
+  - DOMAIN-SUFFIX,freepik.com,🤖 平台 | Freepik
+  - DOMAIN-SUFFIX,leonardo.ai,🤖 平台 | Leonardo.Ai
+  - DOMAIN-SUFFIX,ideogram.ai,🤖 平台 | Ideogram
+  - DOMAIN-SUFFIX,mailjet.com,📧 平台 | Mailjet
+  - DOMAIN-SUFFIX,mailtrap.io,📧 平台 | Mailtrap
+  - DOMAIN-SUFFIX,beehiiv.com,📧 平台 | beehiiv
+  - DOMAIN-SUFFIX,visible.com,📡 平台 | Visible
+  - DOMAIN-SUFFIX,2degrees.nz,📡 平台 | 2degrees
+  - DOMAIN-SUFFIX,holafly.com,📡 平台 | Holafly
+  - DOMAIN-SUFFIX,postman.com,💻 平台 | Postman
+  - DOMAIN-SUFFIX,flathub.org,💻 平台 | Flathub
+  - DOMAIN-SUFFIX,upstash.com,☁️ 平台 | Upstash
+  - DOMAIN-SUFFIX,grafana.com,☁️ 平台 | Grafana Cloud
+  - DOMAIN-SUFFIX,coupang.com,🛒 平台 | Coupang
+  - DOMAIN-SUFFIX,bestbuy.com,🛒 平台 | Best Buy
+  - DOMAIN-SUFFIX,wayfair.com,🛒 平台 | Wayfair
+  - DOMAIN-SUFFIX,zalando.com,🛒 平台 | Zalando
+  - DOMAIN-SUFFIX,whatnot.com,🛒 平台 | Whatnot
+  - DOMAIN-SUFFIX,binance.com,💳 平台 | Binance
+  - DOMAIN-SUFFIX,workday.com,🏢 平台 | Workday
+  - DOMAIN-SUFFIX,gorgias.com,📢 平台 | Gorgias
+  - DOMAIN-SUFFIX,todoist.com,📋 平台 | Todoist
+  - DOMAIN-SUFFIX,stan.com.au,🎬 平台 | Stan
+  - DOMAIN-SUFFIX,bilibili.tv,🎬 平台 | Bilibili 国际版
+  - DOMAIN-SUFFIX,pandora.com,🎬 平台 | Pandora
+  - DOMAIN-SUFFIX,quizlet.com,📚 平台 | Quizlet
+  - DOMAIN-SUFFIX,booking.com,✈️ 平台 | Booking.com
+  - DOMAIN-SUFFIX,expedia.com,✈️ 平台 | Expedia
+  - DOMAIN-SUFFIX,google.com,🔎 平台 | Google
+  - DOMAIN-SUFFIX,google.dev,🔎 平台 | Google
+  - DOMAIN-SUFFIX,icloud.com,🍎 平台 | Apple
+  - DOMAIN-SUFFIX,office.com,🪟 平台 | Microsoft
+  - DOMAIN-SUFFIX,office.net,🪟 平台 | Microsoft
+  - DOMAIN-SUFFIX,oculus.com,💬 平台 | Meta
+  - DOMAIN-SUFFIX,muscdn.com,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,musical.ly,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,tiktok.com,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,tiktokv.eu,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,tiktokv.us,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,tiktokw.eu,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,tiktokw.us,🎵 平台 | TikTok
+  - DOMAIN-SUFFIX,amazon.com,🛒 平台 | Amazon
+  - DOMAIN-SUFFIX,kindle.com,🛒 平台 | Amazon
+  - DOMAIN-SUFFIX,sc-cdn.net,💬 平台 | Snapchat
+  - DOMAIN-SUFFIX,tumblr.com,💬 平台 | Tumblr
+  - DOMAIN-SUFFIX,capcut.com,💬 平台 | CapCut
+  - DOMAIN-SUFFIX,reddit.com,💬 平台 | Reddit
+  - DOMAIN-SUFFIX,pinimg.com,💬 平台 | Pinterest
+  - DOMAIN-SUFFIX,telegra.ph,✈️ 平台 | Telegram
+  - DOMAIN-SUFFIX,telesco.pe,✈️ 平台 | Telegram
+  - DOMAIN-SUFFIX,discord.gg,💬 平台 | Discord
+  - DOMAIN-SUFFIX,signal.art,💬 平台 | Signal
+  - DOMAIN-SUFFIX,signal.org,💬 平台 | Signal
+  - DOMAIN-SUFFIX,yandex.com,📧 平台 | Yandex
+  - DOMAIN-SUFFIX,runbox.com,📧 平台 | Runbox
+  - DOMAIN-SUFFIX,rambler.ru,📧 平台 | Rambler
+  - DOMAIN-SUFFIX,migadu.com,📧 平台 | Migadu
+  - DOMAIN-SUFFIX,resend.com,📧 平台 | Resend
+  - DOMAIN-SUFFIX,yubico.com,🔐 平台 | Yubico
+  - DOMAIN-SUFFIX,token2.com,🔐 平台 | Token2
+  - DOMAIN-SUFFIX,airalo.com,📡 平台 | Airalo
+  - DOMAIN-SUFFIX,telnyx.com,📡 平台 | Telnyx
+  - DOMAIN-SUFFIX,twilio.com,📡 平台 | Twilio
+  - DOMAIN-SUFFIX,openai.com,🤖 平台 | OpenAI
+  - DOMAIN-SUFFIX,claude.app,🤖 平台 | Anthropic
+  - DOMAIN-SUFFIX,claude.com,🤖 平台 | Anthropic
+  - DOMAIN-SUFFIX,claude.dev,🤖 平台 | Anthropic
+  - DOMAIN-SUFFIX,claude.new,🤖 平台 | Anthropic
+  - DOMAIN-SUFFIX,cursor.com,🤖 平台 | Cursor
+  - DOMAIN-SUFFIX,ollama.com,🤖 平台 | Ollama
+  - DOMAIN-SUFFIX,zapier.com,🤖 平台 | Zapier
+  - DOMAIN-SUFFIX,github.com,🐙 平台 | GitHub
+  - DOMAIN-SUFFIX,github.dev,🐙 平台 | GitHub
+  - DOMAIN-SUFFIX,gitlab.com,🦊 平台 | GitLab
+  - DOMAIN-SUFFIX,nodejs.org,💻 平台 | Node.js
+  - DOMAIN-SUFFIX,golang.org,💻 平台 | Go Modules
+  - DOMAIN-SUFFIX,gradle.org,💻 平台 | Gradle
+  - DOMAIN-SUFFIX,docker.com,🐳 平台 | Docker
+  - DOMAIN-SUFFIX,linode.com,☁️ 平台 | Linode
+  - DOMAIN-SUFFIX,render.com,☁️ 平台 | Render
+  - DOMAIN-SUFFIX,vercel.com,☁️ 平台 | Vercel
+  - DOMAIN-SUFFIX,framer.com,🌐 平台 | Framer
+  - DOMAIN-SUFFIX,shopee.com,🛒 平台 | Shopee
+  - DOMAIN-SUFFIX,lazada.com,🛒 平台 | Lazada
+  - DOMAIN-SUFFIX,spocket.co,🛒 平台 | Spocket
+  - DOMAIN-SUFFIX,paypal.com,💳 平台 | PayPal
+  - DOMAIN-SUFFIX,stripe.com,💳 平台 | Stripe
+  - DOMAIN-SUFFIX,paddle.com,💳 平台 | Paddle
+  - DOMAIN-SUFFIX,ahrefs.com,📢 平台 | Ahrefs
+  - DOMAIN-SUFFIX,crisp.chat,📢 平台 | Crisp
+  - DOMAIN-SUFFIX,buffer.com,📢 平台 | Buffer
+  - DOMAIN-SUFFIX,notion.com,📋 平台 | Notion
+  - DOMAIN-SUFFIX,trello.com,📋 平台 | Trello
+  - DOMAIN-SUFFIX,monday.com,📋 平台 | Monday
+  - DOMAIN-SUFFIX,linear.app,📋 平台 | Linear
+  - DOMAIN-SUFFIX,pcloud.com,📋 平台 | pCloud
+  - DOMAIN-SUFFIX,nflxso.net,🎬 平台 | Netflix
+  - DOMAIN-SUFFIX,dssott.com,🎬 平台 | Disney+
+  - DOMAIN-SUFFIX,hbomax.com,🎬 平台 | HBO Max
+  - DOMAIN-SUFFIX,deezer.com,🎬 平台 | Deezer
+  - DOMAIN-SUFFIX,sndcdn.com,🎧 平台 | SoundCloud
+  - DOMAIN-SUFFIX,battle.net,🎮 平台 | Battle.net
+  - DOMAIN-SUFFIX,roblox.com,🎮 平台 | Roblox
+  - DOMAIN-SUFFIX,medium.com,📚 平台 | Medium
+  - DOMAIN-SUFFIX,mistral.ai,🤖 平台 | Mistral AI
+  - DOMAIN-SUFFIX,cohere.com,🤖 平台 | Cohere
+  - DOMAIN-SUFFIX,granola.ai,🤖 平台 | Granola
+  - DOMAIN-SUFFIX,replit.com,🤖 平台 | Replit
+  - DOMAIN-SUFFIX,base44.com,🤖 平台 | Base44
+  - DOMAIN-SUFFIX,heygen.com,🤖 平台 | HeyGen
+  - DOMAIN-SUFFIX,threema.ch,💬 平台 | Threema
+  - DOMAIN-SUFFIX,element.io,💬 平台 | Element
+  - DOMAIN-SUFFIX,tinder.com,💬 平台 | Tinder
+  - DOMAIN-SUFFIX,bumble.com,💬 平台 | Bumble
+  - DOMAIN-SUFFIX,weverse.io,💬 平台 | Weverse
+  - DOMAIN-SUFFIX,stytch.com,🔐 平台 | Stytch
+  - DOMAIN-SUFFIX,workos.com,🔐 平台 | WorkOS
+  - DOMAIN-SUFFIX,alosim.com,📡 平台 | aloSIM
+  - DOMAIN-SUFFIX,firsty.app,📡 平台 | Firsty
+  - DOMAIN-SUFFIX,vonage.com,📡 平台 | Vonage
+  - DOMAIN-SUFFIX,codepen.io,💻 平台 | CodePen
+  - DOMAIN-SUFFIX,heroku.com,☁️ 平台 | Heroku
+  - DOMAIN-SUFFIX,elastic.co,☁️ 平台 | Elastic Cloud
+  - DOMAIN-SUFFIX,wasabi.com,☁️ 平台 | Wasabi
+  - DOMAIN-SUFFIX,fastly.com,☁️ 平台 | Fastly
+  - DOMAIN-SUFFIX,akamai.com,☁️ 平台 | Akamai
+  - DOMAIN-SUFFIX,beacons.ai,🌐 平台 | Beacons
+  - DOMAIN-SUFFIX,target.com,🛒 平台 | Target
+  - DOMAIN-SUFFIX,costco.com,🛒 平台 | Costco
+  - DOMAIN-SUFFIX,newegg.com,🛒 平台 | Newegg
+  - DOMAIN-SUFFIX,vinted.com,🛒 平台 | Vinted
+  - DOMAIN-SUFFIX,klarna.com,💳 平台 | Klarna
+  - DOMAIN-SUFFIX,schwab.com,💳 平台 | Charles Schwab
+  - DOMAIN-SUFFIX,webull.com,💳 平台 | Webull
+  - DOMAIN-SUFFIX,kraken.com,💳 平台 | Kraken
+  - DOMAIN-SUFFIX,remote.com,🏢 平台 | Remote
+  - DOMAIN-SUFFIX,clerky.com,🏢 平台 | Clerky
+  - DOMAIN-SUFFIX,aramex.com,📦 平台 | Aramex
+  - DOMAIN-SUFFIX,hotjar.com,📢 平台 | Hotjar
+  - DOMAIN-SUFFIX,adjust.com,📢 平台 | Adjust
+  - DOMAIN-SUFFIX,tubitv.com,🎬 平台 | Tubi
+  - DOMAIN-SUFFIX,tvnz.co.nz,🎬 平台 | TVNZ+
+  - DOMAIN-SUFFIX,capcom.com,🎮 平台 | Capcom
+  - DOMAIN-SUFFIX,apnews.com,📚 平台 | Associated Press
+  - DOMAIN-SUFFIX,ipwhois.io,🧪 平台 | IPWhois
+  - DOMAIN-SUFFIX,ipleak.net,🧪 平台 | ipleak.net
+  - DOMAIN-SUFFIX,airbnb.com,🏠 平台 | Airbnb
+  - DOMAIN-SUFFIX,hotels.com,✈️ 平台 | Hotels.com
+  - DOMAIN-SUFFIX,upwork.com,💼 平台 | Upwork
+  - DOMAIN-SUFFIX,fiverr.com,💼 平台 | Fiverr
+  - DOMAIN-SUFFIX,toptal.com,💼 平台 | Toptal
+  - DOMAIN-SUFFIX,indeed.com,💼 平台 | Indeed
+  - DOMAIN-SUFFIX,ggpht.com,🔎 平台 | Google
+  - DOMAIN-SUFFIX,gmail.com,🔎 平台 | Google
+  - DOMAIN-SUFFIX,google.ai,🔎 平台 | Google
+  - DOMAIN-SUFFIX,ytimg.com,🔎 平台 | Google
+  - DOMAIN-SUFFIX,apple.com,🍎 平台 | Apple
+  - DOMAIN-SUFFIX,nuget.org,🪟 平台 | Microsoft
+  - DOMAIN-SUFFIX,fbcdn.net,💬 平台 | Meta
+  - DOMAIN-SUFFIX,fbsbx.com,💬 平台 | Meta
+  - DOMAIN-SUFFIX,igcdn.com,💬 平台 | Meta
+  - DOMAIN-SUFFIX,twimg.com,💬 平台 | X
+  - DOMAIN-SUFFIX,twvid.com,💬 平台 | X
+  - DOMAIN-SUFFIX,quora.com,💬 平台 | Quora
+  - DOMAIN-SUFFIX,licdn.com,💬 平台 | LinkedIn
+  - DOMAIN-SUFFIX,kakao.com,💬 平台 | KakaoTalk
+  - DOMAIN-SUFFIX,viber.com,💬 平台 | Viber
+  - DOMAIN-SUFFIX,signal.me,💬 平台 | Signal
+  - DOMAIN-SUFFIX,proton.ch,📧 平台 | Proton
+  - DOMAIN-SUFFIX,proton.me,📧 平台 | Proton
+  - DOMAIN-SUFFIX,yandex.ru,📧 平台 | Yandex
+  - DOMAIN-SUFFIX,yahoo.com,📧 平台 | Yahoo
+  - DOMAIN-SUFFIX,posteo.de,📧 平台 | Posteo
+  - DOMAIN-SUFFIX,naver.com,📧 平台 | Naver
+  - DOMAIN-SUFFIX,brevo.com,📧 平台 | Brevo
+  - DOMAIN-SUFFIX,auth0.com,🔐 平台 | Auth0
+  - DOMAIN-SUFFIX,clerk.com,🔐 平台 | Clerk
+  - DOMAIN-SUFFIX,tello.com,📡 平台 | Tello
+  - DOMAIN-SUFFIX,hkcsl.com,📡 平台 | CSL
+  - DOMAIN-SUFFIX,saily.com,📡 平台 | Saily
+  - DOMAIN-SUFFIX,ubigi.com,📡 平台 | Ubigi
+  - DOMAIN-SUFFIX,9esim.com,📡 平台 | 9eSIM
+  - DOMAIN-SUFFIX,claude.ai,🤖 平台 | Anthropic
+  - DOMAIN-SUFFIX,cursor.sh,🤖 平台 | Cursor
+  - DOMAIN-SUFFIX,npmjs.com,💻 平台 | npm
+  - DOMAIN-SUFFIX,npmjs.org,💻 平台 | npm
+  - DOMAIN-SUFFIX,deno.land,🦕 平台 | Deno
+  - DOMAIN-SUFFIX,maven.org,💻 平台 | Maven
+  - DOMAIN-SUFFIX,crates.io,💻 平台 | Rust
+  - DOMAIN-SUFFIX,docker.io,🐳 平台 | Docker
+  - DOMAIN-SUFFIX,vultr.com,☁️ 平台 | Vultr
+  - DOMAIN-SUFFIX,neon.tech,☁️ 平台 | Neon
+  - DOMAIN-SUFFIX,icann.org,🌐 平台 | ICANN
+  - DOMAIN-SUFFIX,shein.com,🛒 平台 | SHEIN
+  - DOMAIN-SUFFIX,dsers.com,🛒 平台 | DSers
+  - DOMAIN-SUFFIX,adyen.com,💳 平台 | Adyen
+  - DOMAIN-SUFFIX,doola.com,🏢 平台 | Doola
+  - DOMAIN-SUFFIX,bizee.com,🏢 平台 | Bizee
+  - DOMAIN-SUFFIX,adobe.com,🏢 平台 | Adobe
+  - DOMAIN-SUFFIX,fedex.com,📦 平台 | FedEx
+  - DOMAIN-SUFFIX,notion.so,📋 平台 | Notion
+  - DOMAIN-SUFFIX,slack.com,📋 平台 | Slack
+  - DOMAIN-SUFFIX,figma.com,📋 平台 | Figma
+  - DOMAIN-SUFFIX,canva.com,📋 平台 | Canva
+  - DOMAIN-SUFFIX,asana.com,📋 平台 | Asana
+  - DOMAIN-SUFFIX,tidal.com,🎧 平台 | Tidal
+  - DOMAIN-SUFFIX,vimeo.com,🎬 平台 | Vimeo
+  - DOMAIN-SUFFIX,ttvnw.net,🎬 平台 | Twitch
+  - DOMAIN-SUFFIX,twitch.tv,🎬 平台 | Twitch
+  - DOMAIN-SUFFIX,bbc.co.uk,📚 平台 | BBC
+  - DOMAIN-SUFFIX,udemy.com,📚 平台 | Udemy
+  - DOMAIN-SUFFIX,arxiv.org,📚 平台 | arXiv
+  - DOMAIN-SUFFIX,ipify.org,🧪 平台 | ipify
+  - DOMAIN-SUFFIX,modal.com,🤖 平台 | Modal
+  - DOMAIN-SUFFIX,gamma.app,🤖 平台 | Gamma
+  - DOMAIN-SUFFIX,deepl.com,🤖 平台 | DeepL
+  - DOMAIN-SUFFIX,pixiv.net,💬 平台 | Pixiv
+  - DOMAIN-SUFFIX,enpass.io,🔐 平台 | Enpass
+  - DOMAIN-SUFFIX,sinch.com,📡 平台 | Sinch
+  - DOMAIN-SUFFIX,sentry.io,💻 平台 | Sentry
+  - DOMAIN-SUFFIX,runpod.io,☁️ 平台 | RunPod
+  - DOMAIN-SUFFIX,lambda.ai,☁️ 平台 | Lambda Cloud
+  - DOMAIN-SUFFIX,gandi.net,🌐 平台 | Gandi
+  - DOMAIN-SUFFIX,hover.com,🌐 平台 | Hover
+  - DOMAIN-SUFFIX,linktr.ee,🌐 平台 | Linktree
+  - DOMAIN-SUFFIX,iherb.com,🛒 平台 | iHerb
+  - DOMAIN-SUFFIX,depop.com,🛒 平台 | Depop
+  - DOMAIN-SUFFIX,faire.com,🛒 平台 | Faire
+  - DOMAIN-SUFFIX,ko-fi.com,🛒 平台 | Ko-fi
+  - DOMAIN-SUFFIX,venmo.com,💳 平台 | Venmo
+  - DOMAIN-SUFFIX,monzo.com,💳 平台 | Monzo
+  - DOMAIN-SUFFIX,chime.com,💳 平台 | Chime
+  - DOMAIN-SUFFIX,gusto.com,🏢 平台 | Gusto
+  - DOMAIN-SUFFIX,branch.io,📢 平台 | Branch
+  - DOMAIN-SUFFIX,front.com,📢 平台 | Front
+  - DOMAIN-SUFFIX,later.com,📢 平台 | Later
+  - DOMAIN-SUFFIX,tving.com,🎬 平台 | TVING
+  - DOMAIN-SUFFIX,qobuz.com,🎬 平台 | Qobuz
+  - DOMAIN-SUFFIX,jstor.org,📚 平台 | JSTOR
+  - DOMAIN-SUFFIX,ipinfo.io,🧪 平台 | IPinfo
+  - DOMAIN-SUFFIX,agoda.com,✈️ 平台 | Agoda
+  - DOMAIN-SUFFIX,kayak.com,✈️ 平台 | KAYAK
+  - DOMAIN-SUFFIX,klook.com,✈️ 平台 | Klook
+  - DOMAIN-SUFFIX,youtu.be,🔎 平台 | Google
+  - DOMAIN-SUFFIX,bing.com,🪟 平台 | Microsoft
+  - DOMAIN-SUFFIX,live.com,🪟 平台 | Microsoft
+  - DOMAIN-SUFFIX,xbox.com,🪟 平台 | Microsoft
+  - DOMAIN-SUFFIX,igtv.com,💬 平台 | Meta
+  - DOMAIN-SUFFIX,meta.com,💬 平台 | Meta
+  - DOMAIN-SUFFIX,snap.com,💬 平台 | Snapchat
+  - DOMAIN-SUFFIX,bsky.app,💬 平台 | Bluesky
+  - DOMAIN-SUFFIX,zoom.com,💬 平台 | Zoom
+  - DOMAIN-SUFFIX,zoho.com,📧 平台 | Zoho
+  - DOMAIN-SUFFIX,tuta.com,📧 平台 | Tuta
+  - DOMAIN-SUFFIX,yimg.com,📧 平台 | Yahoo
+  - DOMAIN-SUFFIX,mail.com,📧 平台 | Mail.com
+  - DOMAIN-SUFFIX,daum.net,📧 平台 | Daum
+  - DOMAIN-SUFFIX,duck.com,📧 平台 | DuckDuckGo Email
+  - DOMAIN-SUFFIX,okta.com,🔐 平台 | Okta
+  - DOMAIN-SUFFIX,2fas.com,🔐 平台 | 2FAS
+  - DOMAIN-SUFFIX,chat.com,🤖 平台 | OpenAI
+  - DOMAIN-SUFFIX,sora.com,🤖 平台 | OpenAI
+  - DOMAIN-SUFFIX,grok.com,🤖 平台 | xAI
+  - DOMAIN-SUFFIX,groq.com,🤖 平台 | Groq
+  - DOMAIN-SUFFIX,suno.com,🤖 平台 | Suno
+  - DOMAIN-SUFFIX,make.com,🤖 平台 | Make
+  - DOMAIN-SUFFIX,deno.com,🦕 平台 | Deno
+  - DOMAIN-SUFFIX,pypi.org,💻 平台 | PyPI
+  - DOMAIN-SUFFIX,shop.app,🛒 平台 | Shopify
+  - DOMAIN-SUFFIX,ebay.com,🛒 平台 | eBay
+  - DOMAIN-SUFFIX,etsy.com,🛒 平台 | Etsy
+  - DOMAIN-SUFFIX,temu.com,🛒 平台 | Temu
+  - DOMAIN-SUFFIX,wise.com,💳 平台 | Wise
+  - DOMAIN-SUFFIX,brex.com,💳 平台 | Brex
+  - DOMAIN-SUFFIX,xero.com,🏢 平台 | Xero
+  - DOMAIN-SUFFIX,usps.com,📦 平台 | USPS
+  - DOMAIN-SUFFIX,miro.com,📋 平台 | Miro
+  - DOMAIN-SUFFIX,hulu.com,🎬 平台 | Hulu
+  - DOMAIN-SUFFIX,kick.com,🎬 平台 | Kick
+  - DOMAIN-SUFFIX,manus.im,🤖 平台 | Manus
+  - DOMAIN-SUFFIX,otter.ai,🤖 平台 | Otter.ai
+  - DOMAIN-SUFFIX,bolt.new,🤖 平台 | Bolt.new
+  - DOMAIN-SUFFIX,pika.art,🤖 平台 | Pika
+  - DOMAIN-SUFFIX,kwai.com,💬 平台 | Kwai
+  - DOMAIN-SUFFIX,hinge.co,💬 平台 | Hinge
+  - DOMAIN-SUFFIX,ee.co.uk,📡 平台 | EE
+  - DOMAIN-SUFFIX,o2.co.uk,📡 平台 | O2 UK
+  - DOMAIN-SUFFIX,redis.io,☁️ 平台 | Redis Cloud
+  - DOMAIN-SUFFIX,carrd.co,🌐 平台 | Carrd
+  - DOMAIN-SUFFIX,polar.sh,💳 平台 | Polar
+  - DOMAIN-SUFFIX,cash.app,💳 平台 | Cash App
+  - DOMAIN-SUFFIX,deel.com,🏢 平台 | Deel
+  - DOMAIN-SUFFIX,evri.com,📦 平台 | Evri
+  - DOMAIN-SUFFIX,sync.com,📋 平台 | Sync.com
+  - DOMAIN-SUFFIX,dazn.com,🎬 平台 | DAZN
+  - DOMAIN-SUFFIX,pluto.tv,🎬 平台 | Pluto TV
+  - DOMAIN-SUFFIX,abema.tv,🎬 平台 | Abema
+  - DOMAIN-SUFFIX,unext.jp,🎬 平台 | U-NEXT
+  - DOMAIN-SUFFIX,viki.com,🎬 平台 | Viki
+  - DOMAIN-SUFFIX,wetv.vip,🎬 平台 | WeTV
+  - DOMAIN-SUFFIX,trip.com,✈️ 平台 | Trip.com 国际版
+  - DOMAIN-SUFFIX,uber.com,✈️ 平台 | Uber
+  - DOMAIN-SUFFIX,lyft.com,✈️ 平台 | Lyft
+  - DOMAIN-SUFFIX,grab.com,✈️ 平台 | Grab
+  - DOMAIN-SUFFIX,1drv.ms,🪟 平台 | Microsoft
+  - DOMAIN-SUFFIX,msn.com,🪟 平台 | Microsoft
+  - DOMAIN-SUFFIX,redd.it,💬 平台 | Reddit
+  - DOMAIN-SUFFIX,lnkd.in,💬 平台 | LinkedIn
+  - DOMAIN-SUFFIX,line.me,💬 平台 | LINE
+  - DOMAIN-SUFFIX,zoom.us,💬 平台 | Zoom
+  - DOMAIN-SUFFIX,zoho.eu,📧 平台 | Zoho
+  - DOMAIN-SUFFIX,zoho.in,📧 平台 | Zoho
+  - DOMAIN-SUFFIX,tuta.io,📧 平台 | Tuta
+  - DOMAIN-SUFFIX,aol.com,📧 平台 | AOL
+  - DOMAIN-SUFFIX,gmx.com,📧 平台 | GMX
+  - DOMAIN-SUFFIX,gmx.net,📧 平台 | GMX
+  - DOMAIN-SUFFIX,hey.com,📧 平台 | HEY
+  - DOMAIN-SUFFIX,mail.ru,📧 平台 | Mail.ru
+  - DOMAIN-SUFFIX,addy.io,📧 平台 | Addy.io
+  - DOMAIN-SUFFIX,att.com,📡 平台 | AT&T
+  - DOMAIN-SUFFIX,poe.com,🤖 平台 | Poe
+  - DOMAIN-SUFFIX,dify.ai,🤖 平台 | Dify
+  - DOMAIN-SUFFIX,ghcr.io,🐙 平台 | GitHub
+  - DOMAIN-SUFFIX,pnpm.io,💻 平台 | pnpm
+  - DOMAIN-SUFFIX,brew.sh,💻 平台 | Homebrew
+  - DOMAIN-SUFFIX,zed.dev,💻 平台 | Zed
+  - DOMAIN-SUFFIX,ovh.com,☁️ 平台 | OVH
+  - DOMAIN-SUFFIX,wix.com,🌐 平台 | Wix
+  - DOMAIN-SUFFIX,irs.gov,🏢 平台 | IRS
+  - DOMAIN-SUFFIX,dhl.com,📦 平台 | DHL
+  - DOMAIN-SUFFIX,ups.com,📦 平台 | UPS
+  - DOMAIN-SUFFIX,box.com,📋 平台 | Box
+  - DOMAIN-SUFFIX,mega.nz,📋 平台 | MEGA
+  - DOMAIN-SUFFIX,max.com,🎬 平台 | HBO Max
+  - DOMAIN-SUFFIX,scdn.co,🎧 平台 | Spotify
+  - DOMAIN-SUFFIX,plex.tv,🎬 平台 | Plex
+  - DOMAIN-SUFFIX,gog.com,🎮 平台 | GOG
+  - DOMAIN-SUFFIX,bbc.com,📚 平台 | BBC
+  - DOMAIN-SUFFIX,edx.org,📚 平台 | edX
+  - DOMAIN-SUFFIX,bigo.tv,💬 平台 | BIGO LIVE
+  - DOMAIN-SUFFIX,zalo.me,💬 平台 | Zalo
+  - DOMAIN-SUFFIX,bere.al,💬 平台 | BeReal
+  - DOMAIN-SUFFIX,kit.com,📧 平台 | Kit
+  - DOMAIN-SUFFIX,duo.com,🔐 平台 | Duo Security
+  - DOMAIN-SUFFIX,n26.com,💳 平台 | N26
+  - DOMAIN-SUFFIX,dpd.com,📦 平台 | DPD
+  - DOMAIN-SUFFIX,coda.io,📋 平台 | Coda
+  - DOMAIN-SUFFIX,fubo.tv,🎬 平台 | Fubo
+  - DOMAIN-SUFFIX,viu.com,🎬 平台 | Viu
+  - DOMAIN-SUFFIX,itch.io,🎮 平台 | itch.io
+  - DOMAIN-SUFFIX,cnn.com,📚 平台 | CNN
+  - DOMAIN-SUFFIX,wsj.com,📚 平台 | The Wall Street Journal
+  - DOMAIN-SUFFIX,bolt.eu,✈️ 平台 | Bolt 出行
+  - DOMAIN-SUFFIX,goo.gl,🔎 平台 | Google
+  - DOMAIN-SUFFIX,me.com,🍎 平台 | Apple
+  - DOMAIN-SUFFIX,fb.com,💬 平台 | Meta
+  - DOMAIN-SUFFIX,tg.dev,✈️ 平台 | Telegram
+  - DOMAIN-SUFFIX,dis.gd,💬 平台 | Discord
+  - DOMAIN-SUFFIX,one.nz,📡 平台 | One NZ
+  - DOMAIN-SUFFIX,n8n.io,🤖 平台 | n8n
+  - DOMAIN-SUFFIX,git.io,🐙 平台 | GitHub
+  - DOMAIN-SUFFIX,bun.sh,💻 平台 | Bun
+  - DOMAIN-SUFFIX,go.dev,💻 平台 | Go Modules
+  - DOMAIN-SUFFIX,ea.com,🎮 平台 | EA
+  - DOMAIN-SUFFIX,ft.com,📚 平台 | Financial Times
+  - DOMAIN-SUFFIX,fal.ai,🤖 平台 | fal
+  - DOMAIN-SUFFIX,imo.im,💬 平台 | imo
+  - DOMAIN-SUFFIX,dev.to,💻 平台 | DEV Community
+  - DOMAIN-SUFFIX,fly.io,☁️ 平台 | Fly.io
+  - DOMAIN-SUFFIX,iq.com,🎬 平台 | iQIYI 国际版
+  - DOMAIN-SUFFIX,2k.com,🎮 平台 | 2K
+  - DOMAIN-SUFFIX,fb.me,💬 平台 | Meta
+  - DOMAIN-SUFFIX,ig.me,💬 平台 | Meta
+  - DOMAIN-SUFFIX,wa.me,💬 平台 | Meta
+  - DOMAIN-SUFFIX,x.com,💬 平台 | X
+  - DOMAIN-SUFFIX,tx.me,✈️ 平台 | Telegram
+  - DOMAIN-SUFFIX,pm.me,📧 平台 | Proton
+  - DOMAIN-SUFFIX,ya.ru,📧 平台 | Yandex
+  - DOMAIN-SUFFIX,hf.co,🤖 平台 | Hugging Face
+  - DOMAIN-SUFFIX,g.co,🔎 平台 | Google
+  - DOMAIN-SUFFIX,t.co,💬 平台 | X
+  - DOMAIN-SUFFIX,t.me,✈️ 平台 | Telegram
+  - DOMAIN-SUFFIX,x.ai,🤖 平台 | xAI
   - RULE-SET,nr-global,🌍 其他海外服务
   - RULE-SET,nr-direct,DIRECT
   - RULE-SET,nr-cn-ipv4,DIRECT,no-resolve
@@ -892,127 +892,127 @@ proxy-groups: #!replace
       - REJECT
     include-all-proxies: true
     include-all-providers: true
-  - name: 🤖 人工智能
+  - name: 🤖 策略 | 人工智能
     type: select
     proxies:
       - 🌐 主代理
     include-all-proxies: true
     include-all-providers: true
-  - name: 📧 邮件服务
+  - name: 📧 策略 | 邮件服务
     type: select
     proxies:
       - 🌐 主代理
     include-all-proxies: true
     include-all-providers: true
-  - name: 📢 广告营销
+  - name: 📢 策略 | 广告营销
     type: select
     proxies:
       - 🌐 主代理
     include-all-proxies: true
     include-all-providers: true
-  - name: ☁️ 云计算
+  - name: ☁️ 策略 | 云计算
     type: select
     proxies:
       - 🌐 主代理
     include-all-proxies: true
     include-all-providers: true
-  - name: 🎬 流媒体
+  - name: 🎬 策略 | 流媒体
     type: select
     proxies:
       - 🌐 主代理
     include-all-proxies: true
     include-all-providers: true
-  - name: 📋 办公协作
+  - name: 📋 策略 | 办公协作
     type: select
     proxies:
       - 🌐 主代理
     include-all-proxies: true
     include-all-providers: true
-  - name: 📡 海外通信
+  - name: 📡 策略 | 海外通信
     type: select
     proxies:
       - 🌐 主代理
     include-all-proxies: true
     include-all-providers: true
-  - name: 💬 即时通信
+  - name: 💬 策略 | 即时通信
     type: select
     proxies:
       - 🌐 主代理
     include-all-proxies: true
     include-all-providers: true
-  - name: 💻 软件开发
+  - name: 💻 策略 | 软件开发
     type: select
     proxies:
       - 🌐 主代理
     include-all-proxies: true
     include-all-providers: true
-  - name: 🌍 域名建站
+  - name: 🌍 策略 | 域名建站
     type: select
     proxies:
       - 🌐 主代理
     include-all-proxies: true
     include-all-providers: true
-  - name: 📚 新闻知识
+  - name: 📚 策略 | 新闻知识
     type: select
     proxies:
       - 🌐 主代理
     include-all-proxies: true
     include-all-providers: true
-  - name: 📥 下载加速
+  - name: 📥 策略 | 下载加速
     type: select
     proxies:
       - 🌐 主代理
     include-all-proxies: true
     include-all-providers: true
-  - name: 🔐 身份安全
+  - name: 🔐 策略 | 身份安全
     type: select
     proxies:
       - 🌐 主代理
     include-all-proxies: true
     include-all-providers: true
-  - name: 📱 社交平台
+  - name: 📱 策略 | 社交平台
     type: select
     proxies:
       - 🌐 主代理
     include-all-proxies: true
     include-all-providers: true
-  - name: ✈️ 旅行出行
+  - name: ✈️ 策略 | 旅行出行
     type: select
     proxies:
       - 🌐 主代理
     include-all-proxies: true
     include-all-providers: true
-  - name: 💳 金融支付
+  - name: 💳 策略 | 金融支付
     type: select
     proxies:
       - 🌐 主代理
     include-all-proxies: true
     include-all-providers: true
-  - name: 🎮 游戏娱乐
+  - name: 🎮 策略 | 游戏娱乐
     type: select
     proxies:
       - 🌐 主代理
     include-all-proxies: true
     include-all-providers: true
-  - name: 🛒 跨境电商
+  - name: 🛒 策略 | 跨境电商
     type: select
     proxies:
       - 🌐 主代理
     include-all-proxies: true
     include-all-providers: true
-  - name: 🚚 物流供应链
+  - name: 🚚 策略 | 物流供应链
     type: select
     proxies:
       - 🌐 主代理
     include-all-proxies: true
     include-all-providers: true
-  - name: 🏢 企业服务
+  - name: 🏢 策略 | 企业服务
     type: select
     proxies:
       - 🌐 主代理
     include-all-proxies: true
     include-all-providers: true
-  - name: 🧪 网络诊断
+  - name: 🧪 策略 | 网络诊断
     type: select
     proxies:
       - 🌐 主代理
@@ -1030,4353 +1030,4353 @@ proxy-groups: #!replace
       - 🌐 主代理
     include-all-proxies: true
     include-all-providers: true
-  - name: 1Password
+  - name: 🔑 平台 | 1Password
     type: select
     proxies:
       - 🌐 主代理
-      - 🔐 身份安全
+      - 🔐 策略 | 身份安全
     include-all-proxies: true
     include-all-providers: true
-  - name: 2degrees
+  - name: 📡 平台 | 2degrees
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: 2FAS
+  - name: 🔐 平台 | 2FAS
     type: select
     proxies:
       - 🌐 主代理
-      - 🔐 身份安全
+      - 🔐 策略 | 身份安全
     include-all-proxies: true
     include-all-providers: true
-  - name: 2K
+  - name: 🎮 平台 | 2K
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: 3HK
+  - name: 📡 平台 | 3HK
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: 9eSIM
+  - name: 📡 平台 | 9eSIM
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: 17TRACK
+  - name: 📦 平台 | 17TRACK
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
+      - 🚚 策略 | 物流供应链
     include-all-proxies: true
     include-all-providers: true
-  - name: Abema
+  - name: 🎬 平台 | Abema
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Addy.io
+  - name: 📧 平台 | Addy.io
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 🔐 身份安全
+      - 📧 策略 | 邮件服务
+      - 🔐 策略 | 身份安全
     include-all-proxies: true
     include-all-providers: true
-  - name: Adjust
+  - name: 📢 平台 | Adjust
     type: select
     proxies:
       - 🌐 主代理
-      - 📢 广告营销
+      - 📢 策略 | 广告营销
     include-all-proxies: true
     include-all-providers: true
-  - name: Adobe
+  - name: 🏢 平台 | Adobe
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
-      - 📋 办公协作
-      - 🤖 人工智能
-      - 📥 下载加速
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
+      - 🤖 策略 | 人工智能
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Adyen
+  - name: 💳 平台 | Adyen
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
-      - 🛒 跨境电商
-      - 🏢 企业服务
-      - 💻 软件开发
+      - 💳 策略 | 金融支付
+      - 🛒 策略 | 跨境电商
+      - 🏢 策略 | 企业服务
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Afterpay
+  - name: 💳 平台 | Afterpay
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
-      - 🛒 跨境电商
+      - 💳 策略 | 金融支付
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: AfterShip
+  - name: 📦 平台 | AfterShip
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
-      - 🛒 跨境电商
+      - 🚚 策略 | 物流供应链
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Agoda
+  - name: ✈️ 平台 | Agoda
     type: select
     proxies:
       - 🌐 主代理
-      - ✈️ 旅行出行
+      - ✈️ 策略 | 旅行出行
     include-all-proxies: true
     include-all-providers: true
-  - name: Ahrefs
+  - name: 📢 平台 | Ahrefs
     type: select
     proxies:
       - 🌐 主代理
-      - 📢 广告营销
-      - 🌍 域名建站
+      - 📢 策略 | 广告营销
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: Airalo
+  - name: 📡 平台 | Airalo
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
-      - ✈️ 旅行出行
+      - 📡 策略 | 海外通信
+      - ✈️ 策略 | 旅行出行
     include-all-proxies: true
     include-all-providers: true
-  - name: Airbnb
+  - name: 🏠 平台 | Airbnb
     type: select
     proxies:
       - 🌐 主代理
-      - ✈️ 旅行出行
+      - ✈️ 策略 | 旅行出行
     include-all-proxies: true
     include-all-providers: true
-  - name: Airtable
+  - name: 📊 平台 | Airtable
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 💬 即时通信
+      - 📋 策略 | 办公协作
+      - 💬 策略 | 即时通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Airwallex
+  - name: 💳 平台 | Airwallex
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
-      - 🛒 跨境电商
-      - 🏢 企业服务
-      - 💻 软件开发
+      - 💳 策略 | 金融支付
+      - 🛒 策略 | 跨境电商
+      - 🏢 策略 | 企业服务
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Akamai
+  - name: ☁️ 平台 | Akamai
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Alibaba
+  - name: 🛒 平台 | Alibaba
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: AliExpress
+  - name: 🛒 平台 | AliExpress
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Al Jazeera
+  - name: 📚 平台 | Al Jazeera
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: aloSIM
+  - name: 📡 平台 | aloSIM
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Amazon
+  - name: 🛒 平台 | Amazon
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
-      - 📢 广告营销
-      - 🎬 流媒体
-      - 📚 新闻知识
-      - 🚚 物流供应链
-      - 💳 金融支付
+      - 🛒 策略 | 跨境电商
+      - 📢 策略 | 广告营销
+      - 🎬 策略 | 流媒体
+      - 📚 策略 | 新闻知识
+      - 🚚 策略 | 物流供应链
+      - 💳 策略 | 金融支付
     include-all-proxies: true
     include-all-providers: true
-  - name: Amplitude
+  - name: 📢 平台 | Amplitude
     type: select
     proxies:
       - 🌐 主代理
-      - 📢 广告营销
-      - 💻 软件开发
+      - 📢 策略 | 广告营销
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Anthropic
+  - name: 🤖 平台 | Anthropic
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: AOL
+  - name: 📧 平台 | AOL
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
+      - 📧 策略 | 邮件服务
     include-all-proxies: true
     include-all-providers: true
-  - name: Apple
+  - name: 🍎 平台 | Apple
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 📧 邮件服务
-      - 🎬 流媒体
-      - 💬 即时通信
-      - 🤖 人工智能
-      - 💻 软件开发
-      - 📥 下载加速
-      - 🔐 身份安全
-      - 💳 金融支付
+      - 📋 策略 | 办公协作
+      - 📧 策略 | 邮件服务
+      - 🎬 策略 | 流媒体
+      - 💬 策略 | 即时通信
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
+      - 🔐 策略 | 身份安全
+      - 💳 策略 | 金融支付
     include-all-proxies: true
     include-all-providers: true
-  - name: AppsFlyer
+  - name: 📢 平台 | AppsFlyer
     type: select
     proxies:
       - 🌐 主代理
-      - 📢 广告营销
+      - 📢 策略 | 广告营销
     include-all-proxies: true
     include-all-providers: true
-  - name: Aramex
+  - name: 📦 平台 | Aramex
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
+      - 🚚 策略 | 物流供应链
     include-all-proxies: true
     include-all-providers: true
-  - name: arXiv
+  - name: 📚 平台 | arXiv
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: Asana
+  - name: 📋 平台 | Asana
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 💬 即时通信
+      - 📋 策略 | 办公协作
+      - 💬 策略 | 即时通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Associated Press
+  - name: 📚 平台 | Associated Press
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: AT&T
+  - name: 📡 平台 | AT&T
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Australia Post
+  - name: 📦 平台 | Australia Post
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
+      - 🚚 策略 | 物流供应链
     include-all-proxies: true
     include-all-providers: true
-  - name: Auth0
+  - name: 🔐 平台 | Auth0
     type: select
     proxies:
       - 🌐 主代理
-      - 🔐 身份安全
-      - 💻 软件开发
+      - 🔐 策略 | 身份安全
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: AWS
+  - name: ☁️ 平台 | AWS
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
-      - 🌍 域名建站
-      - 📧 邮件服务
-      - 🤖 人工智能
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
+      - 🌍 策略 | 域名建站
+      - 📧 策略 | 邮件服务
+      - 🤖 策略 | 人工智能
     include-all-proxies: true
     include-all-providers: true
-  - name: Backblaze
+  - name: ☁️ 平台 | Backblaze
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: BambooHR
+  - name: 🏢 平台 | BambooHR
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Bandai Namco
+  - name: 🎮 平台 | Bandai Namco
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Base44
+  - name: 🤖 平台 | Base44
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
-      - 🌍 域名建站
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: Basecamp
+  - name: 📋 平台 | Basecamp
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Battle.net
+  - name: 🎮 平台 | Battle.net
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: BBC
+  - name: 📚 平台 | BBC
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
-      - 🎬 流媒体
+      - 📚 策略 | 新闻知识
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Beacons
+  - name: 🌐 平台 | Beacons
     type: select
     proxies:
       - 🌐 主代理
-      - 🌍 域名建站
-      - 📢 广告营销
+      - 🌍 策略 | 域名建站
+      - 📢 策略 | 广告营销
     include-all-proxies: true
     include-all-providers: true
-  - name: beehiiv
+  - name: 📧 平台 | beehiiv
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 📢 广告营销
+      - 📧 策略 | 邮件服务
+      - 📢 策略 | 广告营销
     include-all-proxies: true
     include-all-providers: true
-  - name: BeReal
+  - name: 💬 平台 | BeReal
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Best Buy
+  - name: 🛒 平台 | Best Buy
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: BigCommerce
+  - name: 🛒 平台 | BigCommerce
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
-      - 🌍 域名建站
+      - 🛒 策略 | 跨境电商
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: BIGO LIVE
+  - name: 💬 平台 | BIGO LIVE
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
-      - 🎬 流媒体
+      - 📱 策略 | 社交平台
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Bilibili 国际版
+  - name: 🎬 平台 | Bilibili 国际版
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Binance
+  - name: 💳 平台 | Binance
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
+      - 💳 策略 | 金融支付
     include-all-proxies: true
     include-all-providers: true
-  - name: Bitbucket
+  - name: 💻 平台 | Bitbucket
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Bitwarden
+  - name: 🔑 平台 | Bitwarden
     type: select
     proxies:
       - 🌐 主代理
-      - 🔐 身份安全
+      - 🔐 策略 | 身份安全
     include-all-proxies: true
     include-all-providers: true
-  - name: Bizee
+  - name: 🏢 平台 | Bizee
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
+      - 🏢 策略 | 企业服务
     include-all-proxies: true
     include-all-providers: true
-  - name: Bloomberg
+  - name: 📚 平台 | Bloomberg
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: Bluehost
+  - name: 🌐 平台 | Bluehost
     type: select
     proxies:
       - 🌐 主代理
-      - 🌍 域名建站
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: Bluesky
+  - name: 💬 平台 | Bluesky
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Bolt.new
+  - name: 🤖 平台 | Bolt.new
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
-      - 🌍 域名建站
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: Bolt 出行
+  - name: ✈️ 平台 | Bolt 出行
     type: select
     proxies:
       - 🌐 主代理
-      - ✈️ 旅行出行
+      - ✈️ 策略 | 旅行出行
     include-all-proxies: true
     include-all-providers: true
-  - name: Booking.com
+  - name: ✈️ 平台 | Booking.com
     type: select
     proxies:
       - 🌐 主代理
-      - ✈️ 旅行出行
+      - ✈️ 策略 | 旅行出行
     include-all-proxies: true
     include-all-providers: true
-  - name: Box
+  - name: 📋 平台 | Box
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 📥 下载加速
+      - 📋 策略 | 办公协作
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Branch
+  - name: 📢 平台 | Branch
     type: select
     proxies:
       - 🌐 主代理
-      - 📢 广告营销
+      - 📢 策略 | 广告营销
     include-all-proxies: true
     include-all-providers: true
-  - name: Brevo
+  - name: 📧 平台 | Brevo
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 📢 广告营销
-      - 🛒 跨境电商
+      - 📧 策略 | 邮件服务
+      - 📢 策略 | 广告营销
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Brex
+  - name: 💳 平台 | Brex
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
-      - 🏢 企业服务
+      - 💳 策略 | 金融支付
+      - 🏢 策略 | 企业服务
     include-all-proxies: true
     include-all-providers: true
-  - name: BrowserLeaks
+  - name: 🧪 平台 | BrowserLeaks
     type: select
     proxies:
       - 🌐 主代理
-      - 🧪 网络诊断
+      - 🧪 策略 | 网络诊断
     include-all-proxies: true
     include-all-providers: true
-  - name: Buffer
+  - name: 📢 平台 | Buffer
     type: select
     proxies:
       - 🌐 主代理
-      - 📢 广告营销
-      - 📱 社交平台
+      - 📢 策略 | 广告营销
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Bumble
+  - name: 💬 平台 | Bumble
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Bun
+  - name: 💻 平台 | Bun
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Buy Me a Coffee
+  - name: 🛒 平台 | Buy Me a Coffee
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
-      - 📱 社交平台
+      - 🛒 策略 | 跨境电商
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Calendly
+  - name: 📋 平台 | Calendly
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Canada Post
+  - name: 📦 平台 | Canada Post
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
+      - 🚚 策略 | 物流供应链
     include-all-proxies: true
     include-all-providers: true
-  - name: CanoKey
+  - name: 🔐 平台 | CanoKey
     type: select
     proxies:
       - 🌐 主代理
-      - 🔐 身份安全
+      - 🔐 策略 | 身份安全
     include-all-proxies: true
     include-all-providers: true
-  - name: Canva
+  - name: 📋 平台 | Canva
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 💬 即时通信
-      - 🤖 人工智能
+      - 📋 策略 | 办公协作
+      - 💬 策略 | 即时通信
+      - 🤖 策略 | 人工智能
     include-all-proxies: true
     include-all-providers: true
-  - name: Capcom
+  - name: 🎮 平台 | Capcom
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: CapCut
+  - name: 💬 平台 | CapCut
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
-      - 📱 社交平台
-      - 📥 下载加速
+      - 🎬 策略 | 流媒体
+      - 📱 策略 | 社交平台
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Carrd
+  - name: 🌐 平台 | Carrd
     type: select
     proxies:
       - 🌐 主代理
-      - 🌍 域名建站
-      - 📢 广告营销
+      - 🌍 策略 | 域名建站
+      - 📢 策略 | 广告营销
     include-all-proxies: true
     include-all-providers: true
-  - name: Cash App
+  - name: 💳 平台 | Cash App
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
+      - 💳 策略 | 金融支付
     include-all-proxies: true
     include-all-providers: true
-  - name: Cerebras
+  - name: 🤖 平台 | Cerebras
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Character.AI
+  - name: 🤖 平台 | Character.AI
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 📱 社交平台
+      - 🤖 策略 | 人工智能
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Charles Schwab
+  - name: 💳 平台 | Charles Schwab
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
+      - 💳 策略 | 金融支付
     include-all-proxies: true
     include-all-providers: true
-  - name: Checkout.com
+  - name: 💳 平台 | Checkout.com
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
-      - 🛒 跨境电商
-      - 🏢 企业服务
-      - 💻 软件开发
+      - 💳 策略 | 金融支付
+      - 🛒 策略 | 跨境电商
+      - 🏢 策略 | 企业服务
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Chime
+  - name: 💳 平台 | Chime
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
+      - 💳 策略 | 金融支付
     include-all-proxies: true
     include-all-providers: true
-  - name: Chocolatey
+  - name: 💻 平台 | Chocolatey
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: CircleCI
+  - name: 💻 平台 | CircleCI
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: CJdropshipping
+  - name: 🛒 平台 | CJdropshipping
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
-      - 🚚 物流供应链
+      - 🛒 策略 | 跨境电商
+      - 🚚 策略 | 物流供应链
     include-all-proxies: true
     include-all-providers: true
-  - name: Clerk
+  - name: 🔐 平台 | Clerk
     type: select
     proxies:
       - 🌐 主代理
-      - 🔐 身份安全
-      - 💻 软件开发
+      - 🔐 策略 | 身份安全
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Clerky
+  - name: 🏢 平台 | Clerky
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
+      - 🏢 策略 | 企业服务
     include-all-proxies: true
     include-all-providers: true
-  - name: ClickUp
+  - name: 📋 平台 | ClickUp
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 💬 即时通信
+      - 📋 策略 | 办公协作
+      - 💬 策略 | 即时通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Cloudflare
+  - name: ☁️ 平台 | Cloudflare
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
-      - 🌍 域名建站
-      - 🔐 身份安全
-      - 📧 邮件服务
-      - 🤖 人工智能
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
+      - 🌍 策略 | 域名建站
+      - 🔐 策略 | 身份安全
+      - 📧 策略 | 邮件服务
+      - 🤖 策略 | 人工智能
     include-all-proxies: true
     include-all-providers: true
-  - name: Cloudways
+  - name: 🌐 平台 | Cloudways
     type: select
     proxies:
       - 🌐 主代理
-      - 🌍 域名建站
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: CNN
+  - name: 📚 平台 | CNN
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: Coda
+  - name: 📋 平台 | Coda
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: CodePen
+  - name: 💻 平台 | CodePen
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: CodeSandbox
+  - name: 💻 平台 | CodeSandbox
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Cohere
+  - name: 🤖 平台 | Cohere
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Coinbase
+  - name: 💳 平台 | Coinbase
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
+      - 💳 策略 | 金融支付
     include-all-proxies: true
     include-all-providers: true
-  - name: Conda
+  - name: 💻 平台 | Conda
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Confluence
+  - name: 📋 平台 | Confluence
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 💻 软件开发
+      - 📋 策略 | 办公协作
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Costco
+  - name: 🛒 平台 | Costco
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Coupang
+  - name: 🛒 平台 | Coupang
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Coursera
+  - name: 📚 平台 | Coursera
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: Cricket Wireless
+  - name: 📡 平台 | Cricket Wireless
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Crisp
+  - name: 📢 平台 | Crisp
     type: select
     proxies:
       - 🌐 主代理
-      - 📢 广告营销
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 📢 策略 | 广告营销
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Crunchyroll
+  - name: 🎬 平台 | Crunchyroll
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: CSL
+  - name: 📡 平台 | CSL
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: CurseForge
+  - name: 🎮 平台 | CurseForge
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Cursor
+  - name: 🤖 平台 | Cursor
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Dashlane
+  - name: 🔐 平台 | Dashlane
     type: select
     proxies:
       - 🌐 主代理
-      - 🔐 身份安全
+      - 🔐 策略 | 身份安全
     include-all-proxies: true
     include-all-providers: true
-  - name: Datadog
+  - name: ☁️ 平台 | Datadog
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Daum
+  - name: 📧 平台 | Daum
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
+      - 📧 策略 | 邮件服务
     include-all-proxies: true
     include-all-providers: true
-  - name: DAZN
+  - name: 🎬 平台 | DAZN
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Deel
+  - name: 🏢 平台 | Deel
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: DeepInfra
+  - name: 🤖 平台 | DeepInfra
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: DeepL
+  - name: 🤖 平台 | DeepL
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 📋 办公协作
+      - 🤖 策略 | 人工智能
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Deezer
+  - name: 🎬 平台 | Deezer
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Deliveroo
+  - name: ✈️ 平台 | Deliveroo
     type: select
     proxies:
       - 🌐 主代理
-      - ✈️ 旅行出行
+      - ✈️ 策略 | 旅行出行
     include-all-proxies: true
     include-all-providers: true
-  - name: Deno
+  - name: 🦕 平台 | Deno
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Depop
+  - name: 🛒 平台 | Depop
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Descript
+  - name: 🤖 平台 | Descript
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 🎬 流媒体
+      - 🤖 策略 | 人工智能
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: DEV Community
+  - name: 💻 平台 | DEV Community
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📚 新闻知识
+      - 💻 策略 | 软件开发
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: DHL
+  - name: 📦 平台 | DHL
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
+      - 🚚 策略 | 物流供应链
     include-all-proxies: true
     include-all-providers: true
-  - name: Dify
+  - name: 🤖 平台 | Dify
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: DigitalOcean
+  - name: ☁️ 平台 | DigitalOcean
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Discord
+  - name: 💬 平台 | Discord
     type: select
     proxies:
       - 🌐 主代理
-      - 💬 即时通信
-      - 📱 社交平台
+      - 💬 策略 | 即时通信
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Discovery+
+  - name: 🎬 平台 | Discovery+
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Disney+
+  - name: 🎬 平台 | Disney+
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Disroot
+  - name: 📧 平台 | Disroot
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
+      - 📧 策略 | 邮件服务
     include-all-proxies: true
     include-all-providers: true
-  - name: DNSLeakTest
+  - name: 🧪 平台 | DNSLeakTest
     type: select
     proxies:
       - 🌐 主代理
-      - 🧪 网络诊断
+      - 🧪 策略 | 网络诊断
     include-all-proxies: true
     include-all-providers: true
-  - name: Docker
+  - name: 🐳 平台 | Docker
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - ☁️ 云计算
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - ☁️ 策略 | 云计算
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: DocuSign
+  - name: 🏢 平台 | DocuSign
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Doola
+  - name: 🏢 平台 | Doola
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
+      - 🏢 策略 | 企业服务
     include-all-proxies: true
     include-all-providers: true
-  - name: DoorDash
+  - name: ✈️ 平台 | DoorDash
     type: select
     proxies:
       - 🌐 主代理
-      - ✈️ 旅行出行
+      - ✈️ 策略 | 旅行出行
     include-all-proxies: true
     include-all-providers: true
-  - name: DPD
+  - name: 📦 平台 | DPD
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
+      - 🚚 策略 | 物流供应链
     include-all-proxies: true
     include-all-providers: true
-  - name: Dropbox
+  - name: 📋 平台 | Dropbox
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 📥 下载加速
+      - 📋 策略 | 办公协作
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: DSers
+  - name: 🛒 平台 | DSers
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
-      - 🚚 物流供应链
+      - 🛒 策略 | 跨境电商
+      - 🚚 策略 | 物流供应链
     include-all-proxies: true
     include-all-providers: true
-  - name: DuckDuckGo Email
+  - name: 📧 平台 | DuckDuckGo Email
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 🔐 身份安全
+      - 📧 策略 | 邮件服务
+      - 🔐 策略 | 身份安全
     include-all-proxies: true
     include-all-providers: true
-  - name: Duolingo
+  - name: 📚 平台 | Duolingo
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: Duo Security
+  - name: 🔐 平台 | Duo Security
     type: select
     proxies:
       - 🌐 主代理
-      - 🔐 身份安全
+      - 🔐 策略 | 身份安全
     include-all-proxies: true
     include-all-providers: true
-  - name: Dynadot
+  - name: 🌐 平台 | Dynadot
     type: select
     proxies:
       - 🌐 主代理
-      - 🌍 域名建站
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: EA
+  - name: 🎮 平台 | EA
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Easyship
+  - name: 📦 平台 | Easyship
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
-      - 🛒 跨境电商
+      - 🚚 策略 | 物流供应链
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: eBay
+  - name: 🛒 平台 | eBay
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: edX
+  - name: 📚 平台 | edX
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: EE
+  - name: 📡 平台 | EE
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Elastic Cloud
+  - name: ☁️ 平台 | Elastic Cloud
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Element
+  - name: 💬 平台 | Element
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
-      - 💬 即时通信
+      - 📱 策略 | 社交平台
+      - 💬 策略 | 即时通信
     include-all-proxies: true
     include-all-providers: true
-  - name: ElevenLabs
+  - name: 🤖 平台 | ElevenLabs
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 🎬 流媒体
+      - 🤖 策略 | 人工智能
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Enpass
+  - name: 🔐 平台 | Enpass
     type: select
     proxies:
       - 🌐 主代理
-      - 🔐 身份安全
+      - 🔐 策略 | 身份安全
     include-all-proxies: true
     include-all-providers: true
-  - name: Epic Games
+  - name: 🎮 平台 | Epic Games
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
-      - 💻 软件开发
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: ESPN+
+  - name: 🎬 平台 | ESPN+
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Etsy
+  - name: 🛒 平台 | Etsy
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Evernote
+  - name: 📋 平台 | Evernote
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 💬 即时通信
+      - 📋 策略 | 办公协作
+      - 💬 策略 | 即时通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Evri
+  - name: 📦 平台 | Evri
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
+      - 🚚 策略 | 物流供应链
     include-all-proxies: true
     include-all-providers: true
-  - name: Excalidraw
+  - name: 📋 平台 | Excalidraw
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Expedia
+  - name: ✈️ 平台 | Expedia
     type: select
     proxies:
       - 🌐 主代理
-      - ✈️ 旅行出行
+      - ✈️ 策略 | 旅行出行
     include-all-proxies: true
     include-all-providers: true
-  - name: Faire
+  - name: 🛒 平台 | Faire
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
-      - 🚚 物流供应链
+      - 🛒 策略 | 跨境电商
+      - 🚚 策略 | 物流供应链
     include-all-proxies: true
     include-all-providers: true
-  - name: fal
+  - name: 🤖 平台 | fal
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Fastly
+  - name: ☁️ 平台 | Fastly
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Fastmail
+  - name: 📧 平台 | Fastmail
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
+      - 📧 策略 | 邮件服务
     include-all-proxies: true
     include-all-providers: true
-  - name: FedEx
+  - name: 📦 平台 | FedEx
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
+      - 🚚 策略 | 物流供应链
     include-all-proxies: true
     include-all-providers: true
-  - name: Fidelity
+  - name: 💳 平台 | Fidelity
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
+      - 💳 策略 | 金融支付
     include-all-proxies: true
     include-all-providers: true
-  - name: Figma
+  - name: 📋 平台 | Figma
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 💬 即时通信
-      - 🤖 人工智能
+      - 📋 策略 | 办公协作
+      - 💬 策略 | 即时通信
+      - 🤖 策略 | 人工智能
     include-all-proxies: true
     include-all-providers: true
-  - name: Financial Times
+  - name: 📚 平台 | Financial Times
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: Firefox Relay
+  - name: 📧 平台 | Firefox Relay
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 🔐 身份安全
+      - 📧 策略 | 邮件服务
+      - 🔐 策略 | 身份安全
     include-all-proxies: true
     include-all-providers: true
-  - name: Fireworks AI
+  - name: 🤖 平台 | Fireworks AI
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Firstbase
+  - name: 🏢 平台 | Firstbase
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
+      - 🏢 策略 | 企业服务
     include-all-proxies: true
     include-all-providers: true
-  - name: Firsty
+  - name: 📡 平台 | Firsty
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Fiverr
+  - name: 💼 平台 | Fiverr
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Flathub
+  - name: 💻 平台 | Flathub
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Flexport
+  - name: 📦 平台 | Flexport
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
-      - 🛒 跨境电商
+      - 🚚 策略 | 物流供应链
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Fly.io
+  - name: ☁️ 平台 | Fly.io
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: foodpanda
+  - name: ✈️ 平台 | foodpanda
     type: select
     proxies:
       - 🌐 主代理
-      - ✈️ 旅行出行
+      - ✈️ 策略 | 旅行出行
     include-all-proxies: true
     include-all-providers: true
-  - name: Forward Email
+  - name: 📧 平台 | Forward Email
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 💻 软件开发
+      - 📧 策略 | 邮件服务
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Framer
+  - name: 🌐 平台 | Framer
     type: select
     proxies:
       - 🌐 主代理
-      - 🌍 域名建站
-      - 📋 办公协作
+      - 🌍 策略 | 域名建站
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Freelancer.com
+  - name: 💼 平台 | Freelancer.com
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Freepik
+  - name: 🤖 平台 | Freepik
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 📋 办公协作
-      - 📢 广告营销
+      - 🤖 策略 | 人工智能
+      - 📋 策略 | 办公协作
+      - 📢 策略 | 广告营销
     include-all-proxies: true
     include-all-providers: true
-  - name: FreshBooks
+  - name: 🏢 平台 | FreshBooks
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Freshdesk
+  - name: 📢 平台 | Freshdesk
     type: select
     proxies:
       - 🌐 主代理
-      - 📢 广告营销
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 📢 策略 | 广告营销
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Front
+  - name: 📢 平台 | Front
     type: select
     proxies:
       - 🌐 主代理
-      - 📢 广告营销
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 📢 策略 | 广告营销
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Fubo
+  - name: 🎬 平台 | Fubo
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: FullStory
+  - name: 📢 平台 | FullStory
     type: select
     proxies:
       - 🌐 主代理
-      - 📢 广告营销
+      - 📢 策略 | 广告营销
     include-all-proxies: true
     include-all-providers: true
-  - name: Gamma
+  - name: 🤖 平台 | Gamma
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 📋 办公协作
+      - 🤖 策略 | 人工智能
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Gandi
+  - name: 🌐 平台 | Gandi
     type: select
     proxies:
       - 🌐 主代理
-      - 🌍 域名建站
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: Genspark
+  - name: 🤖 平台 | Genspark
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 📋 办公协作
+      - 🤖 策略 | 人工智能
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: giffgaff
+  - name: 📡 平台 | giffgaff
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: GitHub
+  - name: 🐙 平台 | GitHub
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
-      - 🤖 人工智能
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
+      - 🤖 策略 | 人工智能
     include-all-proxies: true
     include-all-providers: true
-  - name: GitLab
+  - name: 🦊 平台 | GitLab
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Glassdoor
+  - name: 💼 平台 | Glassdoor
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: GLS
+  - name: 📦 平台 | GLS
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
+      - 🚚 策略 | 物流供应链
     include-all-proxies: true
     include-all-providers: true
-  - name: GMX
+  - name: 📧 平台 | GMX
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
+      - 📧 策略 | 邮件服务
     include-all-proxies: true
     include-all-providers: true
-  - name: GoDaddy
+  - name: 🌐 平台 | GoDaddy
     type: select
     proxies:
       - 🌐 主代理
-      - 🌍 域名建站
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: GOG
+  - name: 🎮 平台 | GOG
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Go Modules
+  - name: 💻 平台 | Go Modules
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Google
+  - name: 🔎 平台 | Google
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 📧 邮件服务
-      - 📢 广告营销
-      - ☁️ 云计算
-      - 🎬 流媒体
-      - 📋 办公协作
-      - 📡 海外通信
-      - 💬 即时通信
-      - 💻 软件开发
-      - 🌍 域名建站
-      - 📚 新闻知识
-      - 📥 下载加速
-      - 🔐 身份安全
-      - 📱 社交平台
-      - ✈️ 旅行出行
+      - 🤖 策略 | 人工智能
+      - 📧 策略 | 邮件服务
+      - 📢 策略 | 广告营销
+      - ☁️ 策略 | 云计算
+      - 🎬 策略 | 流媒体
+      - 📋 策略 | 办公协作
+      - 📡 策略 | 海外通信
+      - 💬 策略 | 即时通信
+      - 💻 策略 | 软件开发
+      - 🌍 策略 | 域名建站
+      - 📚 策略 | 新闻知识
+      - 📥 策略 | 下载加速
+      - 🔐 策略 | 身份安全
+      - 📱 策略 | 社交平台
+      - ✈️ 策略 | 旅行出行
     include-all-proxies: true
     include-all-providers: true
-  - name: Gorgias
+  - name: 📢 平台 | Gorgias
     type: select
     proxies:
       - 🌐 主代理
-      - 📢 广告营销
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 📢 策略 | 广告营销
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Grab
+  - name: ✈️ 平台 | Grab
     type: select
     proxies:
       - 🌐 主代理
-      - ✈️ 旅行出行
+      - ✈️ 策略 | 旅行出行
     include-all-proxies: true
     include-all-providers: true
-  - name: Gradle
+  - name: 💻 平台 | Gradle
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Grafana Cloud
+  - name: ☁️ 平台 | Grafana Cloud
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Grammarly
+  - name: 🤖 平台 | Grammarly
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 📋 办公协作
+      - 🤖 策略 | 人工智能
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Granola
+  - name: 🤖 平台 | Granola
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 📋 办公协作
+      - 🤖 策略 | 人工智能
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Groq
+  - name: 🤖 平台 | Groq
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Gumroad
+  - name: 🛒 平台 | Gumroad
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
-      - 📱 社交平台
+      - 🛒 策略 | 跨境电商
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Gusto
+  - name: 🏢 平台 | Gusto
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Harbor Compliance
+  - name: 🏢 平台 | Harbor Compliance
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
+      - 🏢 策略 | 企业服务
     include-all-proxies: true
     include-all-providers: true
-  - name: Hashnode
+  - name: 💻 平台 | Hashnode
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📚 新闻知识
+      - 💻 策略 | 软件开发
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: HBO Max
+  - name: 🎬 平台 | HBO Max
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: hCaptcha
+  - name: 🔐 平台 | hCaptcha
     type: select
     proxies:
       - 🌐 主代理
-      - 🔐 身份安全
-      - 💻 软件开发
+      - 🔐 策略 | 身份安全
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Heroku
+  - name: ☁️ 平台 | Heroku
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Hetzner
+  - name: ☁️ 平台 | Hetzner
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: HEY
+  - name: 📧 平台 | HEY
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
+      - 📧 策略 | 邮件服务
     include-all-proxies: true
     include-all-providers: true
-  - name: HeyGen
+  - name: 🤖 平台 | HeyGen
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 🎬 流媒体
+      - 🤖 策略 | 人工智能
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Higgsfield
+  - name: 🤖 平台 | Higgsfield
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 🎬 流媒体
+      - 🤖 策略 | 人工智能
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Hinge
+  - name: 💬 平台 | Hinge
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Holafly
+  - name: 📡 平台 | Holafly
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Homebrew
+  - name: 💻 平台 | Homebrew
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Hootsuite
+  - name: 📢 平台 | Hootsuite
     type: select
     proxies:
       - 🌐 主代理
-      - 📢 广告营销
-      - 📱 社交平台
+      - 📢 策略 | 广告营销
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Hostinger
+  - name: 🌐 平台 | Hostinger
     type: select
     proxies:
       - 🌐 主代理
-      - 🌍 域名建站
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: Hotels.com
+  - name: ✈️ 平台 | Hotels.com
     type: select
     proxies:
       - 🌐 主代理
-      - ✈️ 旅行出行
+      - ✈️ 策略 | 旅行出行
     include-all-proxies: true
     include-all-providers: true
-  - name: Hotjar
+  - name: 📢 平台 | Hotjar
     type: select
     proxies:
       - 🌐 主代理
-      - 📢 广告营销
+      - 📢 策略 | 广告营销
     include-all-proxies: true
     include-all-providers: true
-  - name: Hover
+  - name: 🌐 平台 | Hover
     type: select
     proxies:
       - 🌐 主代理
-      - 🌍 域名建站
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: HoYoverse 国际服
+  - name: 🎮 平台 | HoYoverse 国际服
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: HubSpot
+  - name: 📢 平台 | HubSpot
     type: select
     proxies:
       - 🌐 主代理
-      - 📢 广告营销
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 📢 策略 | 广告营销
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Hugging Face
+  - name: 🤖 平台 | Hugging Face
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
-      - 📥 下载加速
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Hulu
+  - name: 🎬 平台 | Hulu
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Hushmail
+  - name: 📧 平台 | Hushmail
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
+      - 📧 策略 | 邮件服务
     include-all-proxies: true
     include-all-providers: true
-  - name: IBKR
+  - name: 💳 平台 | IBKR
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
+      - 💳 策略 | 金融支付
     include-all-proxies: true
     include-all-providers: true
-  - name: ICANN
+  - name: 🌐 平台 | ICANN
     type: select
     proxies:
       - 🌐 主代理
-      - 🌍 域名建站
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: Ideogram
+  - name: 🤖 平台 | Ideogram
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 📋 办公协作
-      - 📢 广告营销
+      - 🤖 策略 | 人工智能
+      - 📋 策略 | 办公协作
+      - 📢 策略 | 广告营销
     include-all-proxies: true
     include-all-providers: true
-  - name: iHerb
+  - name: 🛒 平台 | iHerb
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: imo
+  - name: 💬 平台 | imo
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
-      - 💬 即时通信
+      - 📱 策略 | 社交平台
+      - 💬 策略 | 即时通信
     include-all-proxies: true
     include-all-providers: true
-  - name: ImprovMX
+  - name: 📧 平台 | ImprovMX
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 💻 软件开发
+      - 📧 策略 | 邮件服务
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Indeed
+  - name: 💼 平台 | Indeed
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Insomnia
+  - name: 💻 平台 | Insomnia
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Instacart
+  - name: ✈️ 平台 | Instacart
     type: select
     proxies:
       - 🌐 主代理
-      - ✈️ 旅行出行
+      - ✈️ 策略 | 旅行出行
     include-all-proxies: true
     include-all-providers: true
-  - name: Intercom
+  - name: 📢 平台 | Intercom
     type: select
     proxies:
       - 🌐 主代理
-      - 📢 广告营销
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 📢 策略 | 广告营销
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Internet Archive
+  - name: 📚 平台 | Internet Archive
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
-      - 📥 下载加速
+      - 📚 策略 | 新闻知识
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: ipify
+  - name: 🧪 平台 | ipify
     type: select
     proxies:
       - 🌐 主代理
-      - 🧪 网络诊断
+      - 🧪 策略 | 网络诊断
     include-all-proxies: true
     include-all-providers: true
-  - name: IPinfo
+  - name: 🧪 平台 | IPinfo
     type: select
     proxies:
       - 🌐 主代理
-      - 🧪 网络诊断
+      - 🧪 策略 | 网络诊断
     include-all-proxies: true
     include-all-providers: true
-  - name: ipleak.net
+  - name: 🧪 平台 | ipleak.net
     type: select
     proxies:
       - 🌐 主代理
-      - 🧪 网络诊断
+      - 🧪 策略 | 网络诊断
     include-all-proxies: true
     include-all-providers: true
-  - name: IPWhois
+  - name: 🧪 平台 | IPWhois
     type: select
     proxies:
       - 🌐 主代理
-      - 🧪 网络诊断
+      - 🧪 策略 | 网络诊断
     include-all-proxies: true
     include-all-providers: true
-  - name: iQIYI 国际版
+  - name: 🎬 平台 | iQIYI 国际版
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: IRS
+  - name: 🏢 平台 | IRS
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
+      - 🏢 策略 | 企业服务
     include-all-proxies: true
     include-all-providers: true
-  - name: itch.io
+  - name: 🎮 平台 | itch.io
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Japan Post
+  - name: 📦 平台 | Japan Post
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
+      - 🚚 策略 | 物流供应链
     include-all-proxies: true
     include-all-providers: true
-  - name: JetBrains
+  - name: 💻 平台 | JetBrains
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Jira
+  - name: 📋 平台 | Jira
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 💻 软件开发
+      - 📋 策略 | 办公协作
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: JSTOR
+  - name: 📚 平台 | JSTOR
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: KakaoTalk
+  - name: 💬 平台 | KakaoTalk
     type: select
     proxies:
       - 🌐 主代理
-      - 💬 即时通信
-      - 📱 社交平台
+      - 💬 策略 | 即时通信
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: KAYAK
+  - name: ✈️ 平台 | KAYAK
     type: select
     proxies:
       - 🌐 主代理
-      - ✈️ 旅行出行
+      - ✈️ 策略 | 旅行出行
     include-all-proxies: true
     include-all-providers: true
-  - name: Keeper
+  - name: 🔐 平台 | Keeper
     type: select
     proxies:
       - 🌐 主代理
-      - 🔐 身份安全
+      - 🔐 策略 | 身份安全
     include-all-proxies: true
     include-all-providers: true
-  - name: Khan Academy
+  - name: 📚 平台 | Khan Academy
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: Kick
+  - name: 🎬 平台 | Kick
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
-      - 🎮 游戏娱乐
-      - 📱 社交平台
+      - 🎬 策略 | 流媒体
+      - 🎮 策略 | 游戏娱乐
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Kit
+  - name: 📧 平台 | Kit
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 📢 广告营销
+      - 📧 策略 | 邮件服务
+      - 📢 策略 | 广告营销
     include-all-proxies: true
     include-all-providers: true
-  - name: Klarna
+  - name: 💳 平台 | Klarna
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
-      - 🛒 跨境电商
+      - 💳 策略 | 金融支付
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Klaviyo
+  - name: 📧 平台 | Klaviyo
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 📢 广告营销
-      - 🛒 跨境电商
+      - 📧 策略 | 邮件服务
+      - 📢 策略 | 广告营销
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Klook
+  - name: ✈️ 平台 | Klook
     type: select
     proxies:
       - 🌐 主代理
-      - ✈️ 旅行出行
+      - ✈️ 策略 | 旅行出行
     include-all-proxies: true
     include-all-providers: true
-  - name: Ko-fi
+  - name: 🛒 平台 | Ko-fi
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
-      - 📱 社交平台
+      - 🛒 策略 | 跨境电商
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Kraken
+  - name: 💳 平台 | Kraken
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
+      - 💳 策略 | 金融支付
     include-all-proxies: true
     include-all-providers: true
-  - name: Kubernetes
+  - name: 💻 平台 | Kubernetes
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Kwai
+  - name: 💬 平台 | Kwai
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
-      - 🎬 流媒体
+      - 📱 策略 | 社交平台
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Lambda Cloud
+  - name: ☁️ 平台 | Lambda Cloud
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 🤖 人工智能
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Later
+  - name: 📢 平台 | Later
     type: select
     proxies:
       - 🌐 主代理
-      - 📢 广告营销
-      - 📱 社交平台
+      - 📢 策略 | 广告营销
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Lazada
+  - name: 🛒 平台 | Lazada
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: LegalZoom
+  - name: 🏢 平台 | LegalZoom
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
+      - 🏢 策略 | 企业服务
     include-all-proxies: true
     include-all-providers: true
-  - name: Lemon8
+  - name: 💬 平台 | Lemon8
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Lemon Squeezy
+  - name: 💳 平台 | Lemon Squeezy
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
-      - 🛒 跨境电商
+      - 💳 策略 | 金融支付
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Leonardo.Ai
+  - name: 🤖 平台 | Leonardo.Ai
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 📋 办公协作
-      - 📢 广告营销
+      - 🤖 策略 | 人工智能
+      - 📋 策略 | 办公协作
+      - 📢 策略 | 广告营销
     include-all-proxies: true
     include-all-providers: true
-  - name: Let's Encrypt
+  - name: 🌐 平台 | Let's Encrypt
     type: select
     proxies:
       - 🌐 主代理
-      - 🌍 域名建站
-      - 🔐 身份安全
-      - 💻 软件开发
+      - 🌍 策略 | 域名建站
+      - 🔐 策略 | 身份安全
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: LINE
+  - name: 💬 平台 | LINE
     type: select
     proxies:
       - 🌐 主代理
-      - 💬 即时通信
-      - 📱 社交平台
+      - 💬 策略 | 即时通信
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Linear
+  - name: 📋 平台 | Linear
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 💻 软件开发
+      - 📋 策略 | 办公协作
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: LinkedIn
+  - name: 💬 平台 | LinkedIn
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
-      - 📢 广告营销
-      - 🏢 企业服务
+      - 📱 策略 | 社交平台
+      - 📢 策略 | 广告营销
+      - 🏢 策略 | 企业服务
     include-all-proxies: true
     include-all-providers: true
-  - name: Linktree
+  - name: 🌐 平台 | Linktree
     type: select
     proxies:
       - 🌐 主代理
-      - 🌍 域名建站
-      - 📢 广告营销
+      - 🌍 策略 | 域名建站
+      - 📢 策略 | 广告营销
     include-all-proxies: true
     include-all-providers: true
-  - name: Linode
+  - name: ☁️ 平台 | Linode
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: LM Studio
+  - name: 🤖 平台 | LM Studio
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
-      - 📥 下载加速
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Lovable
+  - name: 🤖 平台 | Lovable
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
-      - 🌍 域名建站
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: Lucidchart
+  - name: 📋 平台 | Lucidchart
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Luma AI
+  - name: 🤖 平台 | Luma AI
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 🎬 流媒体
+      - 🤖 策略 | 人工智能
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Lyca Mobile UK
+  - name: 📡 平台 | Lyca Mobile UK
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Lyft
+  - name: ✈️ 平台 | Lyft
     type: select
     proxies:
       - 🌐 主代理
-      - ✈️ 旅行出行
+      - ✈️ 策略 | 旅行出行
     include-all-proxies: true
     include-all-providers: true
-  - name: Mailbox.org
+  - name: 📧 平台 | Mailbox.org
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
+      - 📧 策略 | 邮件服务
     include-all-proxies: true
     include-all-providers: true
-  - name: Mailchimp
+  - name: 📧 平台 | Mailchimp
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 📢 广告营销
-      - 🛒 跨境电商
+      - 📧 策略 | 邮件服务
+      - 📢 策略 | 广告营销
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Mail.com
+  - name: 📧 平台 | Mail.com
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
+      - 📧 策略 | 邮件服务
     include-all-proxies: true
     include-all-providers: true
-  - name: MailerLite
+  - name: 📧 平台 | MailerLite
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 📢 广告营销
+      - 📧 策略 | 邮件服务
+      - 📢 策略 | 广告营销
     include-all-proxies: true
     include-all-providers: true
-  - name: MailerSend
+  - name: 📧 平台 | MailerSend
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 💻 软件开发
+      - 📧 策略 | 邮件服务
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Mailfence
+  - name: 📧 平台 | Mailfence
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
+      - 📧 策略 | 邮件服务
     include-all-proxies: true
     include-all-providers: true
-  - name: Mailgun
+  - name: 📧 平台 | Mailgun
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 💻 软件开发
+      - 📧 策略 | 邮件服务
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Mailjet
+  - name: 📧 平台 | Mailjet
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 💻 软件开发
+      - 📧 策略 | 邮件服务
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Mail.ru
+  - name: 📧 平台 | Mail.ru
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
+      - 📧 策略 | 邮件服务
     include-all-proxies: true
     include-all-providers: true
-  - name: Mailtrap
+  - name: 📧 平台 | Mailtrap
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 💻 软件开发
+      - 📧 策略 | 邮件服务
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Make
+  - name: 🤖 平台 | Make
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 💻 软件开发
-      - 🤖 人工智能
+      - 📋 策略 | 办公协作
+      - 💻 策略 | 软件开发
+      - 🤖 策略 | 人工智能
     include-all-proxies: true
     include-all-providers: true
-  - name: Manus
+  - name: 🤖 平台 | Manus
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 📋 办公协作
+      - 🤖 策略 | 人工智能
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Mastodon
+  - name: 💬 平台 | Mastodon
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Matomo Cloud
+  - name: 📢 平台 | Matomo Cloud
     type: select
     proxies:
       - 🌐 主代理
-      - 📢 广告营销
+      - 📢 策略 | 广告营销
     include-all-proxies: true
     include-all-providers: true
-  - name: Maven
+  - name: 💻 平台 | Maven
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: MediaFire
+  - name: 📋 平台 | MediaFire
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 📥 下载加速
+      - 📋 策略 | 办公协作
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Medium
+  - name: 📚 平台 | Medium
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
-      - 📱 社交平台
+      - 📚 策略 | 新闻知识
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: MEGA
+  - name: 📋 平台 | MEGA
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 📥 下载加速
+      - 📋 策略 | 办公协作
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Mercado Libre
+  - name: 🛒 平台 | Mercado Libre
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Mercury
+  - name: 💳 平台 | Mercury
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
-      - 🏢 企业服务
+      - 💳 策略 | 金融支付
+      - 🏢 策略 | 企业服务
     include-all-proxies: true
     include-all-providers: true
-  - name: Meta
+  - name: 💬 平台 | Meta
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
-      - 💬 即时通信
-      - 📢 广告营销
-      - 🛒 跨境电商
+      - 📱 策略 | 社交平台
+      - 💬 策略 | 即时通信
+      - 📢 策略 | 广告营销
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Microsoft
+  - name: 🪟 平台 | Microsoft
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 📧 邮件服务
-      - ☁️ 云计算
-      - 🤖 人工智能
-      - 💻 软件开发
-      - 💬 即时通信
-      - 🎮 游戏娱乐
-      - 📥 下载加速
-      - 🔐 身份安全
-      - 🌍 域名建站
-      - 📚 新闻知识
+      - 📋 策略 | 办公协作
+      - 📧 策略 | 邮件服务
+      - ☁️ 策略 | 云计算
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
+      - 💬 策略 | 即时通信
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
+      - 🔐 策略 | 身份安全
+      - 🌍 策略 | 域名建站
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: Midjourney
+  - name: 🤖 平台 | Midjourney
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 🎬 流媒体
+      - 🤖 策略 | 人工智能
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Migadu
+  - name: 📧 平台 | Migadu
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 🏢 企业服务
+      - 📧 策略 | 邮件服务
+      - 🏢 策略 | 企业服务
     include-all-proxies: true
     include-all-providers: true
-  - name: Mint Mobile
+  - name: 📡 平台 | Mint Mobile
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Miro
+  - name: 📋 平台 | Miro
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 💬 即时通信
+      - 📋 策略 | 办公协作
+      - 💬 策略 | 即时通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Mistral AI
+  - name: 🤖 平台 | Mistral AI
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Mixpanel
+  - name: 📢 平台 | Mixpanel
     type: select
     proxies:
       - 🌐 主代理
-      - 📢 广告营销
-      - 💻 软件开发
+      - 📢 策略 | 广告营销
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Modal
+  - name: 🤖 平台 | Modal
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Modrinth
+  - name: 🎮 平台 | Modrinth
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Monday
+  - name: 📋 平台 | Monday
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 💬 即时通信
+      - 📋 策略 | 办公协作
+      - 💬 策略 | 即时通信
     include-all-proxies: true
     include-all-providers: true
-  - name: MongoDB Atlas
+  - name: ☁️ 平台 | MongoDB Atlas
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Monzo
+  - name: 💳 平台 | Monzo
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
+      - 💳 策略 | 金融支付
     include-all-proxies: true
     include-all-providers: true
-  - name: MXroute
+  - name: 📧 平台 | MXroute
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 🏢 企业服务
+      - 📧 策略 | 邮件服务
+      - 🏢 策略 | 企业服务
     include-all-proxies: true
     include-all-providers: true
-  - name: n8n
+  - name: 🤖 平台 | n8n
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 💻 软件开发
-      - 🤖 人工智能
+      - 📋 策略 | 办公协作
+      - 💻 策略 | 软件开发
+      - 🤖 策略 | 人工智能
     include-all-proxies: true
     include-all-providers: true
-  - name: N26
+  - name: 💳 平台 | N26
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
+      - 💳 策略 | 金融支付
     include-all-proxies: true
     include-all-providers: true
-  - name: Namecheap
+  - name: 🌐 平台 | Namecheap
     type: select
     proxies:
       - 🌐 主代理
-      - 🌍 域名建站
-      - 📧 邮件服务
+      - 🌍 策略 | 域名建站
+      - 📧 策略 | 邮件服务
     include-all-proxies: true
     include-all-providers: true
-  - name: NameSilo
+  - name: 🌐 平台 | NameSilo
     type: select
     proxies:
       - 🌐 主代理
-      - 🌍 域名建站
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: Naver
+  - name: 📧 平台 | Naver
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
+      - 📧 策略 | 邮件服务
     include-all-proxies: true
     include-all-providers: true
-  - name: Neon
+  - name: ☁️ 平台 | Neon
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Netflix
+  - name: 🎬 平台 | Netflix
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
-      - 🎮 游戏娱乐
+      - 🎬 策略 | 流媒体
+      - 🎮 策略 | 游戏娱乐
     include-all-proxies: true
     include-all-providers: true
-  - name: Netlify
+  - name: ☁️ 平台 | Netlify
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
-      - 🌍 域名建站
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: Newegg
+  - name: 🛒 平台 | Newegg
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Nextdoor
+  - name: 💬 平台 | Nextdoor
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Nexus Mods
+  - name: 🎮 平台 | Nexus Mods
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Nikkei Asia
+  - name: 📚 平台 | Nikkei Asia
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: Nintendo
+  - name: 🎮 平台 | Nintendo
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Node.js
+  - name: 💻 平台 | Node.js
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Nomad
+  - name: 📡 平台 | Nomad
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: NordPass
+  - name: 🔐 平台 | NordPass
     type: select
     proxies:
       - 🌐 主代理
-      - 🔐 身份安全
+      - 🔐 策略 | 身份安全
     include-all-proxies: true
     include-all-providers: true
-  - name: Northwest Registered Agent
+  - name: 🏢 平台 | Northwest Registered Agent
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
+      - 🏢 策略 | 企业服务
     include-all-proxies: true
     include-all-providers: true
-  - name: Notion
+  - name: 📋 平台 | Notion
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 🤖 人工智能
-      - 📧 邮件服务
+      - 📋 策略 | 办公协作
+      - 🤖 策略 | 人工智能
+      - 📧 策略 | 邮件服务
     include-all-proxies: true
     include-all-providers: true
-  - name: npm
+  - name: 💻 平台 | npm
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: NVIDIA GeForce NOW
+  - name: 🎮 平台 | NVIDIA GeForce NOW
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: NZ Post
+  - name: 📦 平台 | NZ Post
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
+      - 🚚 策略 | 物流供应链
     include-all-proxies: true
     include-all-providers: true
-  - name: O2 UK
+  - name: 📡 平台 | O2 UK
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Obsidian
+  - name: 📋 平台 | Obsidian
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 💬 即时通信
+      - 📋 策略 | 办公协作
+      - 💬 策略 | 即时通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Okta
+  - name: 🔐 平台 | Okta
     type: select
     proxies:
       - 🌐 主代理
-      - 🔐 身份安全
-      - 💻 软件开发
+      - 🔐 策略 | 身份安全
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Ollama
+  - name: 🤖 平台 | Ollama
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
-      - 📥 下载加速
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: One NZ
+  - name: 📡 平台 | One NZ
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: OpenAI
+  - name: 🤖 平台 | OpenAI
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: OpenCode
+  - name: 🤖 平台 | OpenCode
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: OpenRouter
+  - name: 🤖 平台 | OpenRouter
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Oracle Cloud
+  - name: ☁️ 平台 | Oracle Cloud
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Otter.ai
+  - name: 🤖 平台 | Otter.ai
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 📋 办公协作
+      - 🤖 策略 | 人工智能
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: OVH
+  - name: ☁️ 平台 | OVH
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Packagist
+  - name: 💻 平台 | Packagist
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Paddle
+  - name: 💳 平台 | Paddle
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
-      - 🛒 跨境电商
-      - 🏢 企业服务
-      - 💻 软件开发
+      - 💳 策略 | 金融支付
+      - 🛒 策略 | 跨境电商
+      - 🏢 策略 | 企业服务
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Pandora
+  - name: 🎬 平台 | Pandora
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Paramount+
+  - name: 🎬 平台 | Paramount+
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Patreon
+  - name: 🛒 平台 | Patreon
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
-      - 📱 社交平台
+      - 🛒 策略 | 跨境电商
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Payoneer
+  - name: 💳 平台 | Payoneer
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
-      - 🛒 跨境电商
-      - 🏢 企业服务
-      - 💻 软件开发
+      - 💳 策略 | 金融支付
+      - 🛒 策略 | 跨境电商
+      - 🏢 策略 | 企业服务
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: PayPal
+  - name: 💳 平台 | PayPal
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
-      - 🛒 跨境电商
+      - 💳 策略 | 金融支付
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: pCloud
+  - name: 📋 平台 | pCloud
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 📥 下载加速
+      - 📋 策略 | 办公协作
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Peacock
+  - name: 🎬 平台 | Peacock
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Perplexity
+  - name: 🤖 平台 | Perplexity
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 📚 新闻知识
+      - 🤖 策略 | 人工智能
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: Photoroom
+  - name: 🤖 平台 | Photoroom
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 📋 办公协作
-      - 📢 广告营销
+      - 🤖 策略 | 人工智能
+      - 📋 策略 | 办公协作
+      - 📢 策略 | 广告营销
     include-all-proxies: true
     include-all-providers: true
-  - name: Pika
+  - name: 🤖 平台 | Pika
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 🎬 流媒体
+      - 🤖 策略 | 人工智能
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: PingPong
+  - name: 💳 平台 | PingPong
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
-      - 🛒 跨境电商
-      - 🏢 企业服务
-      - 💻 软件开发
+      - 💳 策略 | 金融支付
+      - 🛒 策略 | 跨境电商
+      - 🏢 策略 | 企业服务
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Pinterest
+  - name: 💬 平台 | Pinterest
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
-      - 📢 广告营销
+      - 📱 策略 | 社交平台
+      - 📢 策略 | 广告营销
     include-all-proxies: true
     include-all-providers: true
-  - name: Pixiv
+  - name: 💬 平台 | Pixiv
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: PlanetScale
+  - name: ☁️ 平台 | PlanetScale
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: PlayStation
+  - name: 🎮 平台 | PlayStation
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Plex
+  - name: 🎬 平台 | Plex
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Pluto TV
+  - name: 🎬 平台 | Pluto TV
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: pnpm
+  - name: 💻 平台 | pnpm
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Poe
+  - name: 🤖 平台 | Poe
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 📱 社交平台
+      - 🤖 策略 | 人工智能
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Polar
+  - name: 💳 平台 | Polar
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
-      - 🛒 跨境电商
+      - 💳 策略 | 金融支付
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Porkbun
+  - name: 🌐 平台 | Porkbun
     type: select
     proxies:
       - 🌐 主代理
-      - 🌍 域名建站
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: Posteo
+  - name: 📧 平台 | Posteo
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
+      - 📧 策略 | 邮件服务
     include-all-proxies: true
     include-all-providers: true
-  - name: Postman
+  - name: 💻 平台 | Postman
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Postmark
+  - name: 📧 平台 | Postmark
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 💻 软件开发
+      - 📧 策略 | 邮件服务
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Printful
+  - name: 🛒 平台 | Printful
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
-      - 🚚 物流供应链
+      - 🛒 策略 | 跨境电商
+      - 🚚 策略 | 物流供应链
     include-all-proxies: true
     include-all-providers: true
-  - name: Printify
+  - name: 🛒 平台 | Printify
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
-      - 🚚 物流供应链
+      - 🛒 策略 | 跨境电商
+      - 🚚 策略 | 物流供应链
     include-all-proxies: true
     include-all-providers: true
-  - name: Proton
+  - name: 📧 平台 | Proton
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 📋 办公协作
-      - 🔐 身份安全
+      - 📧 策略 | 邮件服务
+      - 📋 策略 | 办公协作
+      - 🔐 策略 | 身份安全
     include-all-proxies: true
     include-all-providers: true
-  - name: PubMed
+  - name: 📚 平台 | PubMed
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: Purelymail
+  - name: 📧 平台 | Purelymail
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 🏢 企业服务
+      - 📧 策略 | 邮件服务
+      - 🏢 策略 | 企业服务
     include-all-proxies: true
     include-all-providers: true
-  - name: PyPI
+  - name: 💻 平台 | PyPI
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Qobuz
+  - name: 🎬 平台 | Qobuz
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: QuickBooks
+  - name: 🏢 平台 | QuickBooks
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
-      - 💳 金融支付
-      - 📋 办公协作
+      - 🏢 策略 | 企业服务
+      - 💳 策略 | 金融支付
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Quizlet
+  - name: 📚 平台 | Quizlet
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: Quora
+  - name: 💬 平台 | Quora
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
-      - 📚 新闻知识
+      - 📱 策略 | 社交平台
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: Railway
+  - name: ☁️ 平台 | Railway
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Rakuten
+  - name: 🛒 平台 | Rakuten
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Rambler
+  - name: 📧 平台 | Rambler
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
+      - 📧 策略 | 邮件服务
     include-all-proxies: true
     include-all-providers: true
-  - name: Reddit
+  - name: 💬 平台 | Reddit
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
-      - 📚 新闻知识
-      - 📢 广告营销
+      - 📱 策略 | 社交平台
+      - 📚 策略 | 新闻知识
+      - 📢 策略 | 广告营销
     include-all-proxies: true
     include-all-providers: true
-  - name: Redis Cloud
+  - name: ☁️ 平台 | Redis Cloud
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Relay
+  - name: 💳 平台 | Relay
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
-      - 🏢 企业服务
+      - 💳 策略 | 金融支付
+      - 🏢 策略 | 企业服务
     include-all-proxies: true
     include-all-providers: true
-  - name: Remote
+  - name: 🏢 平台 | Remote
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Render
+  - name: ☁️ 平台 | Render
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Replicate
+  - name: 🤖 平台 | Replicate
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Replit
+  - name: 🤖 平台 | Replit
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
-      - 🌍 域名建站
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: ResearchGate
+  - name: 📚 平台 | ResearchGate
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: Resend
+  - name: 📧 平台 | Resend
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 💻 软件开发
+      - 📧 策略 | 邮件服务
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Reuters
+  - name: 📚 平台 | Reuters
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: Revolut
+  - name: 💳 平台 | Revolut
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
+      - 💳 策略 | 金融支付
     include-all-proxies: true
     include-all-providers: true
-  - name: Riot Games
+  - name: 🎮 平台 | Riot Games
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Rippling
+  - name: 🏢 平台 | Rippling
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Roamless
+  - name: 📡 平台 | Roamless
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Robinhood
+  - name: 💳 平台 | Robinhood
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
+      - 💳 策略 | 金融支付
     include-all-proxies: true
     include-all-providers: true
-  - name: Roblox
+  - name: 🎮 平台 | Roblox
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Rockstar Games
+  - name: 🎮 平台 | Rockstar Games
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Royal Mail
+  - name: 📦 平台 | Royal Mail
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
+      - 🚚 策略 | 物流供应链
     include-all-proxies: true
     include-all-providers: true
-  - name: RubyGems
+  - name: 💻 平台 | RubyGems
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Runbox
+  - name: 📧 平台 | Runbox
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
+      - 📧 策略 | 邮件服务
     include-all-proxies: true
     include-all-providers: true
-  - name: RunPod
+  - name: ☁️ 平台 | RunPod
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 🤖 人工智能
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Runway
+  - name: 🤖 平台 | Runway
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 🎬 流媒体
+      - 🤖 策略 | 人工智能
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Rust
+  - name: 💻 平台 | Rust
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Saily
+  - name: 📡 平台 | Saily
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Salesforce
+  - name: 🏢 平台 | Salesforce
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Scaleway
+  - name: ☁️ 平台 | Scaleway
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: ScienceDirect
+  - name: 📚 平台 | ScienceDirect
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: Semrush
+  - name: 📢 平台 | Semrush
     type: select
     proxies:
       - 🌐 主代理
-      - 📢 广告营销
-      - 🌍 域名建站
+      - 📢 策略 | 广告营销
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: Sentry
+  - name: 💻 平台 | Sentry
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: SHEIN
+  - name: 🛒 平台 | SHEIN
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: ShipBob
+  - name: 📦 平台 | ShipBob
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
-      - 🛒 跨境电商
+      - 🚚 策略 | 物流供应链
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: ShipHero
+  - name: 📦 平台 | ShipHero
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
-      - 🛒 跨境电商
+      - 🚚 策略 | 物流供应链
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: ShipMonk
+  - name: 🛒 平台 | ShipMonk
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
-      - 🚚 物流供应链
+      - 🛒 策略 | 跨境电商
+      - 🚚 策略 | 物流供应链
     include-all-proxies: true
     include-all-providers: true
-  - name: Shippo
+  - name: 📦 平台 | Shippo
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
-      - 🛒 跨境电商
+      - 🚚 策略 | 物流供应链
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Shiprocket
+  - name: 📦 平台 | Shiprocket
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
-      - 🛒 跨境电商
+      - 🚚 策略 | 物流供应链
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: ShipStation
+  - name: 📦 平台 | ShipStation
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
-      - 🛒 跨境电商
+      - 🚚 策略 | 物流供应链
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Shopee
+  - name: 🛒 平台 | Shopee
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Shopify
+  - name: 🛒 平台 | Shopify
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
-      - 🌍 域名建站
-      - 💳 金融支付
+      - 🛒 策略 | 跨境电商
+      - 🌍 策略 | 域名建站
+      - 💳 策略 | 金融支付
     include-all-proxies: true
     include-all-providers: true
-  - name: Shoplazza
+  - name: 🛒 平台 | Shoplazza
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
-      - 🌍 域名建站
+      - 🛒 策略 | 跨境电商
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: Shopline
+  - name: 🛒 平台 | Shopline
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
-      - 🌍 域名建站
+      - 🛒 策略 | 跨境电商
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: Signal
+  - name: 💬 平台 | Signal
     type: select
     proxies:
       - 🌐 主代理
-      - 💬 即时通信
+      - 💬 策略 | 即时通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Similarweb
+  - name: 📢 平台 | Similarweb
     type: select
     proxies:
       - 🌐 主代理
-      - 📢 广告营销
-      - 🌍 域名建站
+      - 📢 策略 | 广告营销
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: SimpleLogin
+  - name: 📧 平台 | SimpleLogin
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 🔐 身份安全
+      - 📧 策略 | 邮件服务
+      - 🔐 策略 | 身份安全
     include-all-proxies: true
     include-all-providers: true
-  - name: Sinch
+  - name: 📡 平台 | Sinch
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
-      - 💻 软件开发
+      - 📡 策略 | 海外通信
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Skillshare
+  - name: 📚 平台 | Skillshare
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: Skinny
+  - name: 📡 平台 | Skinny
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Skyscanner
+  - name: ✈️ 平台 | Skyscanner
     type: select
     proxies:
       - 🌐 主代理
-      - ✈️ 旅行出行
+      - ✈️ 策略 | 旅行出行
     include-all-proxies: true
     include-all-providers: true
-  - name: Slack
+  - name: 📋 平台 | Slack
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 💬 即时通信
+      - 📋 策略 | 办公协作
+      - 💬 策略 | 即时通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Smartsheet
+  - name: 📋 平台 | Smartsheet
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Snapchat
+  - name: 💬 平台 | Snapchat
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
-      - 📢 广告营销
-      - 💬 即时通信
+      - 📱 策略 | 社交平台
+      - 📢 策略 | 广告营销
+      - 💬 策略 | 即时通信
     include-all-proxies: true
     include-all-providers: true
-  - name: SonarQube Cloud
+  - name: 💻 平台 | SonarQube Cloud
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: SoundCloud
+  - name: 🎧 平台 | SoundCloud
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Sourcegraph
+  - name: 💻 平台 | Sourcegraph
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Spaceship
+  - name: 🌐 平台 | Spaceship
     type: select
     proxies:
       - 🌐 主代理
-      - 🌍 域名建站
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: Spark
+  - name: 📡 平台 | Spark
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Speedtest by Ookla
+  - name: 🧪 平台 | Speedtest by Ookla
     type: select
     proxies:
       - 🌐 主代理
-      - 🧪 网络诊断
+      - 🧪 策略 | 网络诊断
     include-all-proxies: true
     include-all-providers: true
-  - name: Spocket
+  - name: 🛒 平台 | Spocket
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
-      - 🚚 物流供应链
+      - 🛒 策略 | 跨境电商
+      - 🚚 策略 | 物流供应链
     include-all-proxies: true
     include-all-providers: true
-  - name: Spotify
+  - name: 🎧 平台 | Spotify
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Springer Nature
+  - name: 📚 平台 | Springer Nature
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: Sprout Social
+  - name: 📢 平台 | Sprout Social
     type: select
     proxies:
       - 🌐 主代理
-      - 📢 广告营销
-      - 📱 社交平台
+      - 📢 策略 | 广告营销
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Square
+  - name: 💳 平台 | Square
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
-      - 🛒 跨境电商
+      - 💳 策略 | 金融支付
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Square Enix
+  - name: 🎮 平台 | Square Enix
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Squarespace
+  - name: 🌐 平台 | Squarespace
     type: select
     proxies:
       - 🌐 主代理
-      - 🌍 域名建站
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: Stability AI
+  - name: 🤖 平台 | Stability AI
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Stack Overflow
+  - name: 💻 平台 | Stack Overflow
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📚 新闻知识
+      - 💻 策略 | 软件开发
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: Stan
+  - name: 🎬 平台 | Stan
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: StartMail
+  - name: 📧 平台 | StartMail
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
+      - 📧 策略 | 邮件服务
     include-all-proxies: true
     include-all-providers: true
-  - name: Steam
+  - name: 🎮 平台 | Steam
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Stripe
+  - name: 💳 平台 | Stripe
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
-      - 🛒 跨境电商
-      - 🏢 企业服务
-      - 💻 软件开发
+      - 💳 策略 | 金融支付
+      - 🛒 策略 | 跨境电商
+      - 🏢 策略 | 企业服务
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Stytch
+  - name: 🔐 平台 | Stytch
     type: select
     proxies:
       - 🌐 主代理
-      - 🔐 身份安全
-      - 💻 软件开发
+      - 🔐 策略 | 身份安全
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Substack
+  - name: 📚 平台 | Substack
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
-      - 📱 社交平台
+      - 📚 策略 | 新闻知识
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Suno
+  - name: 🤖 平台 | Suno
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 🎬 流媒体
+      - 🤖 策略 | 人工智能
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Supabase
+  - name: ☁️ 平台 | Supabase
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
-      - 🔐 身份安全
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
+      - 🔐 策略 | 身份安全
     include-all-proxies: true
     include-all-providers: true
-  - name: Supercell
+  - name: 🎮 平台 | Supercell
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: SurveyMonkey
+  - name: 📋 平台 | SurveyMonkey
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Sync.com
+  - name: 📋 平台 | Sync.com
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 📥 下载加速
+      - 📋 策略 | 办公协作
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Synthesia
+  - name: 🤖 平台 | Synthesia
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 🎬 流媒体
+      - 🤖 策略 | 人工智能
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Target
+  - name: 🛒 平台 | Target
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Telegram
+  - name: ✈️ 平台 | Telegram
     type: select
     proxies:
       - 🌐 主代理
-      - 💬 即时通信
-      - 📱 社交平台
+      - 💬 策略 | 即时通信
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Tello
+  - name: 📡 平台 | Tello
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Telnyx
+  - name: 📡 平台 | Telnyx
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
-      - 💻 软件开发
+      - 📡 策略 | 海外通信
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Temu
+  - name: 🛒 平台 | Temu
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: test-ipv6
+  - name: 🧪 平台 | test-ipv6
     type: select
     proxies:
       - 🌐 主代理
-      - 🧪 网络诊断
+      - 🧪 策略 | 网络诊断
     include-all-proxies: true
     include-all-providers: true
-  - name: The Economist
+  - name: 📚 平台 | The Economist
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: The Guardian
+  - name: 📚 平台 | The Guardian
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: The New York Times
+  - name: 📚 平台 | The New York Times
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: The Wall Street Journal
+  - name: 📚 平台 | The Wall Street Journal
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: The Washington Post
+  - name: 📚 平台 | The Washington Post
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: Threema
+  - name: 💬 平台 | Threema
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
-      - 💬 即时通信
+      - 📱 策略 | 社交平台
+      - 💬 策略 | 即时通信
     include-all-proxies: true
     include-all-providers: true
-  - name: TickTick 国际版
+  - name: 📋 平台 | TickTick 国际版
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Tidal
+  - name: 🎧 平台 | Tidal
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: TikTok
+  - name: 🎵 平台 | TikTok
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
-      - 📢 广告营销
-      - 🛒 跨境电商
-      - 🎬 流媒体
+      - 📱 策略 | 社交平台
+      - 📢 策略 | 广告营销
+      - 🛒 策略 | 跨境电商
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Tinder
+  - name: 💬 平台 | Tinder
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Titan
+  - name: 📧 平台 | Titan
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 🏢 企业服务
+      - 📧 策略 | 邮件服务
+      - 🏢 策略 | 企业服务
     include-all-proxies: true
     include-all-providers: true
-  - name: T-Mobile
+  - name: 📡 平台 | T-Mobile
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Todoist
+  - name: 📋 平台 | Todoist
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Together AI
+  - name: 🤖 平台 | Together AI
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Token2
+  - name: 🔐 平台 | Token2
     type: select
     proxies:
       - 🌐 主代理
-      - 🔐 身份安全
+      - 🔐 策略 | 身份安全
     include-all-proxies: true
     include-all-providers: true
-  - name: Tokopedia
+  - name: 🛒 平台 | Tokopedia
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Toptal
+  - name: 💼 平台 | Toptal
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: TradingView
+  - name: 💳 平台 | TradingView
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
+      - 💳 策略 | 金融支付
     include-all-proxies: true
     include-all-providers: true
-  - name: Trello
+  - name: 📋 平台 | Trello
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 💬 即时通信
+      - 📋 策略 | 办公协作
+      - 💬 策略 | 即时通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Tripadvisor
+  - name: ✈️ 平台 | Tripadvisor
     type: select
     proxies:
       - 🌐 主代理
-      - ✈️ 旅行出行
+      - ✈️ 策略 | 旅行出行
     include-all-proxies: true
     include-all-providers: true
-  - name: Trip.com 国际版
+  - name: ✈️ 平台 | Trip.com 国际版
     type: select
     proxies:
       - 🌐 主代理
-      - ✈️ 旅行出行
+      - ✈️ 策略 | 旅行出行
     include-all-proxies: true
     include-all-providers: true
-  - name: Tubi
+  - name: 🎬 平台 | Tubi
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Tumblr
+  - name: 💬 平台 | Tumblr
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Tuta
+  - name: 📧 平台 | Tuta
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 🔐 身份安全
+      - 📧 策略 | 邮件服务
+      - 🔐 策略 | 身份安全
     include-all-proxies: true
     include-all-providers: true
-  - name: TVING
+  - name: 🎬 平台 | TVING
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: TVNZ+
+  - name: 🎬 平台 | TVNZ+
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Twilio
+  - name: 📡 平台 | Twilio
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
-      - 💻 软件开发
-      - 📧 邮件服务
+      - 📡 策略 | 海外通信
+      - 💻 策略 | 软件开发
+      - 📧 策略 | 邮件服务
     include-all-proxies: true
     include-all-providers: true
-  - name: Twitch
+  - name: 🎬 平台 | Twitch
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
-      - 🎮 游戏娱乐
-      - 📱 社交平台
+      - 🎬 策略 | 流媒体
+      - 🎮 策略 | 游戏娱乐
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: Typeform
+  - name: 📋 平台 | Typeform
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Uber
+  - name: ✈️ 平台 | Uber
     type: select
     proxies:
       - 🌐 主代理
-      - ✈️ 旅行出行
+      - ✈️ 策略 | 旅行出行
     include-all-proxies: true
     include-all-providers: true
-  - name: Ubigi
+  - name: 📡 平台 | Ubigi
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Ubisoft
+  - name: 🎮 平台 | Ubisoft
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Udemy
+  - name: 📚 平台 | Udemy
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: Ultra Mobile
+  - name: 📡 平台 | Ultra Mobile
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: U-NEXT
+  - name: 🎬 平台 | U-NEXT
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: UPS
+  - name: 📦 平台 | UPS
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
+      - 🚚 策略 | 物流供应链
     include-all-proxies: true
     include-all-providers: true
-  - name: Upstash
+  - name: ☁️ 平台 | Upstash
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Upwork
+  - name: 💼 平台 | Upwork
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: US Mobile
+  - name: 📡 平台 | US Mobile
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: USPS
+  - name: 📦 平台 | USPS
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
+      - 🚚 策略 | 物流供应链
     include-all-proxies: true
     include-all-providers: true
-  - name: Venmo
+  - name: 💳 平台 | Venmo
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
+      - 💳 策略 | 金融支付
     include-all-proxies: true
     include-all-providers: true
-  - name: Vercel
+  - name: ☁️ 平台 | Vercel
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
-      - 🌍 域名建站
-      - 🤖 人工智能
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
+      - 🌍 策略 | 域名建站
+      - 🤖 策略 | 人工智能
     include-all-proxies: true
     include-all-providers: true
-  - name: Verizon
+  - name: 📡 平台 | Verizon
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Viber
+  - name: 💬 平台 | Viber
     type: select
     proxies:
       - 🌐 主代理
-      - 💬 即时通信
+      - 💬 策略 | 即时通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Viki
+  - name: 🎬 平台 | Viki
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Vimeo
+  - name: 🎬 平台 | Vimeo
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Vinted
+  - name: 🛒 平台 | Vinted
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Visible
+  - name: 📡 平台 | Visible
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Viu
+  - name: 🎬 平台 | Viu
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Vodafone UK
+  - name: 📡 平台 | Vodafone UK
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
+      - 📡 策略 | 海外通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Vonage
+  - name: 📡 平台 | Vonage
     type: select
     proxies:
       - 🌐 主代理
-      - 📡 海外通信
-      - 💻 软件开发
+      - 📡 策略 | 海外通信
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Vultr
+  - name: ☁️ 平台 | Vultr
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Walmart
+  - name: 🛒 平台 | Walmart
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Wargaming
+  - name: 🎮 平台 | Wargaming
     type: select
     proxies:
       - 🌐 主代理
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🎮 策略 | 游戏娱乐
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Wasabi
+  - name: ☁️ 平台 | Wasabi
     type: select
     proxies:
       - 🌐 主代理
-      - ☁️ 云计算
-      - 💻 软件开发
+      - ☁️ 策略 | 云计算
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Wayfair
+  - name: 🛒 平台 | Wayfair
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Webflow
+  - name: 🌐 平台 | Webflow
     type: select
     proxies:
       - 🌐 主代理
-      - 🌍 域名建站
-      - 📋 办公协作
+      - 🌍 策略 | 域名建站
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Webull
+  - name: 💳 平台 | Webull
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
+      - 💳 策略 | 金融支付
     include-all-proxies: true
     include-all-providers: true
-  - name: Wellfound
+  - name: 💼 平台 | Wellfound
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: WeTransfer
+  - name: 📋 平台 | WeTransfer
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 📥 下载加速
+      - 📋 策略 | 办公协作
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: WeTV
+  - name: 🎬 平台 | WeTV
     type: select
     proxies:
       - 🌐 主代理
-      - 🎬 流媒体
+      - 🎬 策略 | 流媒体
     include-all-proxies: true
     include-all-providers: true
-  - name: Weverse
+  - name: 💬 平台 | Weverse
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
+      - 📱 策略 | 社交平台
     include-all-proxies: true
     include-all-providers: true
-  - name: WhatIsMyIP
+  - name: 🧪 平台 | WhatIsMyIP
     type: select
     proxies:
       - 🌐 主代理
-      - 🧪 网络诊断
+      - 🧪 策略 | 网络诊断
     include-all-proxies: true
     include-all-providers: true
-  - name: Whatnot
+  - name: 🛒 平台 | Whatnot
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Whimsical
+  - name: 📋 平台 | Whimsical
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Wikipedia
+  - name: 📚 平台 | Wikipedia
     type: select
     proxies:
       - 🌐 主代理
-      - 📚 新闻知识
+      - 📚 策略 | 新闻知识
     include-all-proxies: true
     include-all-providers: true
-  - name: Windsurf
+  - name: 🤖 平台 | Windsurf
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Wise
+  - name: 💳 平台 | Wise
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
+      - 💳 策略 | 金融支付
     include-all-proxies: true
     include-all-providers: true
-  - name: Wix
+  - name: 🌐 平台 | Wix
     type: select
     proxies:
       - 🌐 主代理
-      - 🌍 域名建站
-      - 📋 办公协作
+      - 🌍 策略 | 域名建站
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: WooCommerce
+  - name: 🛒 平台 | WooCommerce
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
-      - 🌍 域名建站
+      - 🛒 策略 | 跨境电商
+      - 🌍 策略 | 域名建站
     include-all-proxies: true
     include-all-providers: true
-  - name: WordPress
+  - name: 🌐 平台 | WordPress
     type: select
     proxies:
       - 🌐 主代理
-      - 🌍 域名建站
-      - 📋 办公协作
+      - 🌍 策略 | 域名建站
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Workday
+  - name: 🏢 平台 | Workday
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: WorkOS
+  - name: 🔐 平台 | WorkOS
     type: select
     proxies:
       - 🌐 主代理
-      - 🔐 身份安全
-      - 💻 软件开发
+      - 🔐 策略 | 身份安全
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: WorldFirst
+  - name: 💳 平台 | WorldFirst
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
-      - 🛒 跨境电商
-      - 🏢 企业服务
-      - 💻 软件开发
+      - 💳 策略 | 金融支付
+      - 🛒 策略 | 跨境电商
+      - 🏢 策略 | 企业服务
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: X
+  - name: 💬 平台 | X
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
-      - 📢 广告营销
+      - 📱 策略 | 社交平台
+      - 📢 策略 | 广告营销
     include-all-proxies: true
     include-all-providers: true
-  - name: xAI
+  - name: 🤖 平台 | xAI
     type: select
     proxies:
       - 🌐 主代理
-      - 🤖 人工智能
-      - 💻 软件开发
+      - 🤖 策略 | 人工智能
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Xero
+  - name: 🏢 平台 | Xero
     type: select
     proxies:
       - 🌐 主代理
-      - 🏢 企业服务
-      - 💳 金融支付
-      - 📋 办公协作
+      - 🏢 策略 | 企业服务
+      - 💳 策略 | 金融支付
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Yahoo
+  - name: 📧 平台 | Yahoo
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
+      - 📧 策略 | 邮件服务
     include-all-proxies: true
     include-all-providers: true
-  - name: Yandex
+  - name: 📧 平台 | Yandex
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 📋 办公协作
+      - 📧 策略 | 邮件服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: Yarn
+  - name: 💻 平台 | Yarn
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Yubico
+  - name: 🔐 平台 | Yubico
     type: select
     proxies:
       - 🌐 主代理
-      - 🔐 身份安全
+      - 🔐 策略 | 身份安全
     include-all-proxies: true
     include-all-providers: true
-  - name: YunExpress
+  - name: 📦 平台 | YunExpress
     type: select
     proxies:
       - 🌐 主代理
-      - 🚚 物流供应链
+      - 🚚 策略 | 物流供应链
     include-all-proxies: true
     include-all-providers: true
-  - name: Zalando
+  - name: 🛒 平台 | Zalando
     type: select
     proxies:
       - 🌐 主代理
-      - 🛒 跨境电商
+      - 🛒 策略 | 跨境电商
     include-all-proxies: true
     include-all-providers: true
-  - name: Zalo
+  - name: 💬 平台 | Zalo
     type: select
     proxies:
       - 🌐 主代理
-      - 📱 社交平台
-      - 💬 即时通信
+      - 📱 策略 | 社交平台
+      - 💬 策略 | 即时通信
     include-all-proxies: true
     include-all-providers: true
-  - name: Zapier
+  - name: 🤖 平台 | Zapier
     type: select
     proxies:
       - 🌐 主代理
-      - 📋 办公协作
-      - 💻 软件开发
-      - 🤖 人工智能
+      - 📋 策略 | 办公协作
+      - 💻 策略 | 软件开发
+      - 🤖 策略 | 人工智能
     include-all-proxies: true
     include-all-providers: true
-  - name: Zed
+  - name: 💻 平台 | Zed
     type: select
     proxies:
       - 🌐 主代理
-      - 💻 软件开发
-      - 📥 下载加速
+      - 💻 策略 | 软件开发
+      - 📥 策略 | 下载加速
     include-all-proxies: true
     include-all-providers: true
-  - name: Zelle
+  - name: 💳 平台 | Zelle
     type: select
     proxies:
       - 🌐 主代理
-      - 💳 金融支付
+      - 💳 策略 | 金融支付
     include-all-proxies: true
     include-all-providers: true
-  - name: Zendesk
+  - name: 📢 平台 | Zendesk
     type: select
     proxies:
       - 🌐 主代理
-      - 📢 广告营销
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 📢 策略 | 广告营销
+      - 🏢 策略 | 企业服务
+      - 📋 策略 | 办公协作
     include-all-proxies: true
     include-all-providers: true
-  - name: ZeroSSL
+  - name: 🌐 平台 | ZeroSSL
     type: select
     proxies:
       - 🌐 主代理
-      - 🌍 域名建站
-      - 🔐 身份安全
-      - 💻 软件开发
+      - 🌍 策略 | 域名建站
+      - 🔐 策略 | 身份安全
+      - 💻 策略 | 软件开发
     include-all-proxies: true
     include-all-providers: true
-  - name: Zoho
+  - name: 📧 平台 | Zoho
     type: select
     proxies:
       - 🌐 主代理
-      - 📧 邮件服务
-      - 📋 办公协作
-      - 🏢 企业服务
+      - 📧 策略 | 邮件服务
+      - 📋 策略 | 办公协作
+      - 🏢 策略 | 企业服务
     include-all-proxies: true
     include-all-providers: true
-  - name: Zoom
+  - name: 💬 平台 | Zoom
     type: select
     proxies:
       - 🌐 主代理
-      - 💬 即时通信
-      - 📋 办公协作
-      - 🤖 人工智能
+      - 💬 策略 | 即时通信
+      - 📋 策略 | 办公协作
+      - 🤖 策略 | 人工智能
     include-all-proxies: true
     include-all-providers: true
 hosts: {} #!replace
