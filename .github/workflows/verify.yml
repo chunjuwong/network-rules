@@ -48,6 +48,7 @@ jobs:
           CHANNEL: beta
         run: |
           pnpm build && pnpm test
+          CONCORD="$RUNNER_TEMP/concord" node src/core.ts
           cp dist/manifest.json "$RUNNER_TEMP/expected"
           pnpm build
           cmp dist/manifest.json "$RUNNER_TEMP/expected"

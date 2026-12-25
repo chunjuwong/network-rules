@@ -6,6 +6,7 @@ import { parse, stringify } from "yaml";
 import * as v from "valibot";
 import { generate, type Catalog, type Options } from "./engine.ts";
 import { suggestGroup } from "./groups.ts";
+import { managed } from "./managed.ts";
 const raw = v.parse(
   v.record(v.string(), v.string()),
   parse(readFileSync("src/catalog.yaml", "utf8")),
@@ -136,6 +137,31 @@ const opts: Options = {
   remote: base,
   notice,
 };
+const filter = readFileSync("src/data/filter.txt", "utf8").trim().split(/\s+/);
+if (
+  filter.length < 300 ||
+  filter.length > 900 ||
+  new Set(filter).size !== filter.length
+)
+  throw Error("Filter size changed");
+for (const d of filter) {
+  if (
+    !/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d) ||
+    global.some((k) => d === k || d.endsWith("." + k) || k.endsWith("." + d))
+  )
+    throw Error("Unsafe filter " + d);
+}
+put("rules/filter.yaml", stringify({ payload: filter.map((d) => "+." + d) }));
+for (const client of ["stash", "flclash"] as const)
+  for (const enabled of [false, true]) {
+    const filename =
+      (enabled ? "filtered" : "managed") +
+      (client === "stash" ? ".stoverride" : ".js");
+    put(
+      client + "/" + filename,
+      managed(data, { ...opts, client }, filter, enabled),
+    );
+  }
 for (const client of ["stash", "flclash"] as const)
   for (const mode of ["overlay", "profile"] as const) {
     const { body, file } = generate(data, {
@@ -223,6 +249,7 @@ put(
   JSON.stringify(
     {
       count: seen.size,
+      optionalFilter: filter.length,
       domestic: data.domestic.length,
       global: global.length,
       ipv4: data.ipv4.length,

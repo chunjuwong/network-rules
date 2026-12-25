@@ -1,0 +1,121 @@
+import { parse, stringify } from "yaml";
+import { generate, type Catalog, type Options } from "./engine.ts";
+
+// The remote script is a pure transformation. No URL fetches, logging or eval.
+function nodesOnly(c: Record<string, any>, policy: Record<string, any>) {
+  const proxies = c.proxies ?? [];
+  const sources = c["proxy-providers"] ?? {};
+  if (
+    !Array.isArray(proxies) ||
+    !sources ||
+    typeof sources !== "object" ||
+    Array.isArray(sources)
+  )
+    throw Error("Network Rules: invalid node input");
+  const kept = proxies.filter(
+    (n) =>
+      !["direct", "reject", "pass", "reject-drop"].includes(
+        String(n?.type).toLowerCase(),
+      ),
+  );
+  const names = kept.map((n) => n?.name);
+  const providers = Object.keys(sources);
+  if (!names.length && !providers.length)
+    throw Error("Network Rules: no nodes or providers");
+  if (
+    names.some(
+      (n) =>
+        typeof n !== "string" ||
+        !n.trim() ||
+        /^(NR-Main|DIRECT|REJECT|REJECT-DROP|PASS|GLOBAL)$/i.test(n),
+    ) ||
+    new Set(names).size !== names.length
+  )
+    throw Error("Network Rules: reserved or duplicate node name");
+  const main: Record<string, unknown> = { name: "NR-Main", type: "select" };
+  if (names.length) main.proxies = names;
+  if (providers.length) main.use = providers;
+  const result: Record<string, unknown> = { ...policy, "proxy-groups": [main] };
+  if (names.length) result.proxies = kept;
+  if (providers.length) result["proxy-providers"] = sources;
+  return result;
+}
+
+export function managed(
+  data: Catalog,
+  options: Options,
+  filter: string[],
+  enabled: boolean,
+) {
+  const stash = options.client === "stash";
+  const doc = parse(
+    generate(data, {
+      ...options,
+      mode: "profile",
+      privacy: false,
+      dns: true,
+      geo: true,
+      advanced: false,
+      wifi: false,
+      auto: false,
+      notice: undefined,
+    }).body,
+  );
+  delete doc["proxy-providers"];
+  delete doc["proxy-groups"];
+  if (enabled) {
+    const before =
+      doc.rules.indexOf("IP-CIDR,1.0.0.1/32,NR-Main,no-resolve") + 1;
+    if (!before) throw Error("Missing DNS routes");
+    if (options.remote) {
+      doc["rule-providers"]["nr-filter"] = {
+        type: "http",
+        behavior: "domain",
+        url: options.remote + "/rules/filter.yaml",
+        interval: 86400,
+        ...(stash ? {} : { path: "./rules/nr-filter.yaml" }),
+      };
+      doc.rules.splice(before, 0, "RULE-SET,nr-filter,REJECT");
+    } else
+      doc.rules.splice(
+        before,
+        0,
+        ...filter.map((d) => "DOMAIN-SUFFIX," + d + ",REJECT"),
+      );
+  }
+  const header = options.remote
+    ? ""
+    : (options.notice || "")
+        .split("\n")
+        .map((x) => (stash ? "# " : "// ") + x)
+        .join("\n") + "\n";
+  if (!stash)
+    return (
+      header +
+      "function main(config) {\n  return (" +
+      nodesOnly.toString() +
+      ")(config," +
+      JSON.stringify(doc) +
+      ");\n}\n"
+    );
+  const content = stringify(
+    {
+      name: enabled ? "Network Rules · 托管过滤" : "Network Rules · 托管",
+      desc: "使用订阅节点，替换策略组、规则、DNS 和 hosts。请检查 NR-Main 已选中有效节点。",
+      ...doc,
+      "proxy-groups": [
+        { name: "NR-Main", type: "select", "include-all": true },
+      ],
+      "rule-providers": doc["rule-providers"] || {},
+      hosts: {},
+    },
+    { lineWidth: 0 },
+  );
+  return (
+    header +
+    content.replace(
+      /^(proxy-groups|dns|hosts|rules|rule-providers):( \{\})?$/gm,
+      "$1:$2 #!replace",
+    )
+  );
+}
