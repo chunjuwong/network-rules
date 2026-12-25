@@ -63,8 +63,7 @@ export function managed(
   options: Options,
   filter: string[],
   enabled: boolean,
-  regional = false,
-  explicitProvider = false,
+  { regional = false, explicitProvider = false, compact = false } = {},
 ) {
   const stash = options.client === "stash";
   const doc = parse(
@@ -105,6 +104,13 @@ export function managed(
   doc["proxy-groups"] = platformPolicy(doc, data.domestic, filter);
   {
     const names = new Map<string, string>();
+    if (compact) {
+      doc["proxy-groups"] = doc["proxy-groups"].filter(
+        (g: any) =>
+          !strategies.includes(g.name) && !Object.hasOwn(platforms, g.name),
+      );
+      for (const name of Object.keys(platforms)) names.set(name, "🌐 主代理");
+    }
     for (const g of doc["proxy-groups"]) {
       const key = g.name;
       if (strategies.includes(key)) g.name = key.replace(" ", " 策略 | ");
@@ -153,7 +159,13 @@ export function managed(
     name:
       "Network Rules · " +
       (enabled ? "过滤版" : "业务版") +
-      (regional ? "带地区分组" : "") +
+      (compact
+        ? regional
+          ? "带地区"
+          : "（精简）"
+        : regional
+          ? "带平台和地区"
+          : "带平台") +
       (explicitProvider ? "（指定代理集）" : ""),
     desc: explicitProvider
       ? "在本机填写 HTTPS Clash YAML 地址，更新代理集并手选节点。仅启用这一份。"

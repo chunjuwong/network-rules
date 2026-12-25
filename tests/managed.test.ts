@@ -19,7 +19,11 @@ const sample = {
   "sub-rules": { legacy: ["MATCH,REJECT"] },
 };
 function apply(name: string, input: object) {
-  const js = read("flclash/" + name + ".js");
+  const js = read(
+    "flclash/Network Rules · " +
+      (name === "managed" ? "业务版" : "过滤版") +
+      "带平台.js",
+  );
   return runInNewContext(js + "\nmain(input)", { input }, { timeout: 3000 });
 }
 for (const name of ["managed", "filtered"]) {
@@ -56,7 +60,7 @@ for (const name of ["managed", "filtered"]) {
     }
   });
   test(name + " Stash replacement directives and cross-client parity", () => {
-    const s = read("stash/" + name + ".stoverride");
+    const s = read("stash/" + name + "-platforms.stoverride");
     for (const key of [
       "proxy-groups",
       "rules",
@@ -139,25 +143,4 @@ test("filter has no intersection with business domains", () => {
       remote ? "RULE-SET,nr-direct,DIRECT" : "DOMAIN-SUFFIX,qq.com,DIRECT",
     ),
   );
-});
-
-test("FlClash README links decode to display labels and duplicate exactly the legacy scripts", () => {
-  const readme = readFileSync("README.md", "utf8");
-  for (const [name, label] of [
-    ["managed", "业务版"],
-    ["filtered", "过滤版"],
-  ]) {
-    const path = "flclash/Network Rules · " + label + ".js";
-    const url =
-      "https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/" +
-      encodeURIComponent(path.split("/")[1]);
-    expect(readme).toContain("(" + url + ")");
-    expect(
-      decodeURIComponent(new URL(url).pathname.split("/").at(-1)!).slice(0, -3),
-    ).toBe("Network Rules · " + label);
-    expect(read(path)).toEqual(read("flclash/" + name + ".js"));
-    expect(manifest.files[path]).toEqual(
-      manifest.files["flclash/" + name + ".js"],
-    );
-  }
 });

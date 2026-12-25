@@ -59,10 +59,14 @@ try {
         }
       }
   for (const file of [
-    "managed",
-    "filtered",
-    "Network Rules · 业务版带地区分组",
-    "Network Rules · 过滤版带地区分组",
+    "Network Rules · 业务版（精简）",
+    "Network Rules · 过滤版（精简）",
+    "Network Rules · 业务版带地区",
+    "Network Rules · 过滤版带地区",
+    "Network Rules · 业务版带平台",
+    "Network Rules · 过滤版带平台",
+    "Network Rules · 业务版带平台和地区",
+    "Network Rules · 过滤版带平台和地区",
   ]) {
     const script = readFileSync("dist/flclash/" + file + ".js", "utf8");
     for (const c of [

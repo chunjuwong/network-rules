@@ -1,5 +1,3 @@
-import { parse, stringify } from "yaml";
-
 // Tokens are hints in node names, never assertions about IP geolocation.
 const hints = [
   "HK 香港 香港|Hong[ -]?Kong|HKG",
@@ -139,7 +137,7 @@ export const stashMembers = {
   "include-all-proxies": true,
   "include-all-providers": true,
 };
-// Keep the old groups-only URL for existing installations.
+
 // Stash treats empty groups as DIRECT. Keep a non-direct first member.
 export function addStashRegions(groups: Record<string, any>[]) {
   const labels = regions.map((r) => r.name);
@@ -161,15 +159,4 @@ export function addStashRegions(groups: Record<string, any>[]) {
     })),
   );
   return groups;
-}
-export function stashRegions(script: string) {
-  const groups = addStashRegions(parse(script)["proxy-groups"]);
-  return stringify(
-    {
-      name: "Network Rules · 地区分组（旧版）",
-      desc: "请停用本项，改为只启用带地区分组的业务版或过滤版。",
-      "proxy-groups": groups,
-    },
-    { lineWidth: 0 },
-  ).replace("proxy-groups:\n", "proxy-groups: #!replace\n");
 }

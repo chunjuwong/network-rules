@@ -29,7 +29,14 @@ if [[ -n "$old" ]]; then
   [[ "$(git -C "$dest" rev-parse HEAD)" == "$old" ]]
   node src/verify.ts "$old" "" "$dest"
   while IFS= read -r -d '' path; do
-    [[ -f "dist/$path" && ! -L "$dest/$path" ]] || exit 1
+    [[ ! -L "$dest/$path" ]] || exit 1
+    if [[ ! -f "dist/$path" ]]; then
+      # Retire only the replaced Beta 10 entry points, never unrelated files.
+      case "$path" in
+        stash/regions.stoverride|flclash/managed.js|flclash/filtered.js|stash/managed.stoverride|stash/managed-regions.stoverride|stash/managed-provider.stoverride|stash/managed-regions-provider.stoverride|stash/filtered.stoverride|stash/filtered-regions.stoverride|stash/filtered-provider.stoverride|stash/filtered-regions-provider.stoverride|"flclash/Network Rules · 业务版.js"|"flclash/Network Rules · 业务版带地区分组.js"|"flclash/Network Rules · 过滤版.js"|"flclash/Network Rules · 过滤版带地区分组.js") git -C "$dest" rm -- "$path" ;;
+        *) exit 1 ;;
+      esac
+    fi
   done < <(git -C "$dest" ls-files -z)
 else
   git worktree add --orphan -b "initial-$CHANNEL" "$dest"

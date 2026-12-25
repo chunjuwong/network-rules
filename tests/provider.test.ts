@@ -2,7 +2,12 @@ import { test, expect } from "vitest";
 import { parse } from "yaml";
 import { readFileSync } from "node:fs";
 const read = (key: string) =>
-  readFileSync("dist/stash/" + key + ".stoverride", "utf8");
+  readFileSync(
+    "dist/stash/" +
+      key.replace(/^(managed|filtered)/, "$1-platforms") +
+      ".stoverride",
+    "utf8",
+  );
 for (const key of [
   "managed",
   "managed-regions",

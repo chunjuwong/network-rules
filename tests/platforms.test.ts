@@ -14,9 +14,13 @@ const node = {
 };
 for (const version of ["managed", "filtered"]) {
   const script =
-    read("flclash/" + version + ".js") + "\nmain({proxies:[node]})";
+    read(
+      "flclash/Network Rules · " +
+        (version === "managed" ? "业务版" : "过滤版") +
+        "带平台.js",
+    ) + "\nmain({proxies:[node]})";
   const doc = runInNewContext(script, { node });
-  const stash = parse(read("stash/" + version + ".stoverride"));
+  const stash = parse(read("stash/" + version + "-platforms.stoverride"));
   test(version + " selectors never attach category rules", () => {
     expect(strategies.length).toBe(21);
     expect(Object.keys(platforms).length).toBe(561);

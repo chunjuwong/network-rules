@@ -17,16 +17,22 @@
 
 ## 安装
 
-先导入自己的节点订阅，停用旧覆写或脚本。**业务版、过滤版二选一。** 依赖公司 DNS、内网 hosts 或特殊代理链时，请先读[其他接入方式](docs/advanced.md)。
+先导入自己的节点订阅。手机推荐**业务版带地区**，电脑推荐**业务版带平台和地区**。同一订阅只启用一份。可以预先导入常用版本，切换时在 Stash 停用旧项再启用新项，在 FlClash 切换订阅关联脚本。
 
-| 版本 | Stash · 点击安装远程覆写 | FlClash · 复制链接地址 |
-| --- | --- | --- |
-| **业务版 · 默认** | [一键安装业务版](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed.stoverride) · [备用 URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed.stoverride) | [Network Rules · 业务版](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E4%B8%9A%E5%8A%A1%E7%89%88.js) |
-| **过滤版 · 可选** | [一键安装过滤版](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered.stoverride) · [备用 URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered.stoverride) | [Network Rules · 过滤版](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88.js) |
-| **业务版带地区分组** | [一键安装业务版带地区分组](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-regions.stoverride) · [备用 URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-regions.stoverride) | [Network Rules · 业务版带地区分组](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E4%B8%9A%E5%8A%A1%E7%89%88%E5%B8%A6%E5%9C%B0%E5%8C%BA%E5%88%86%E7%BB%84.js) |
-| **过滤版带地区分组** | [一键安装过滤版带地区分组](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-regions.stoverride) · [备用 URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-regions.stoverride) | [Network Rules · 过滤版带地区分组](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88%E5%B8%A6%E5%9C%B0%E5%8C%BA%E5%88%86%E7%BB%84.js) |
+不带平台时仍匹配相同的产品域名，统一走主代理，保留其他海外服务和漏网之鱼。带平台时增加 561 个独立平台与 21 个可选共享策略。地区开关独立。旧托管链接和独立地区覆写已移除，升级请重新导入。
 
-[所有安装地址与地区清单](docs/install.md) · Stash 和 FlClash 均为四选一，每次只启用一份。保留原分组请单独使用增强版。
+| 版本 | 适用场景 | Stash | FlClash |
+| --- | --- | --- | --- |
+| **业务版（精简）** | 手机 · 直接选节点 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-lite.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-lite.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E4%B8%9A%E5%8A%A1%E7%89%88%EF%BC%88%E7%B2%BE%E7%AE%80%EF%BC%89.js) |
+| **业务版带地区** | 手机 · 按地区选节点 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-lite-regions.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-lite-regions.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E4%B8%9A%E5%8A%A1%E7%89%88%E5%B8%A6%E5%9C%B0%E5%8C%BA.js) |
+| **业务版带平台** | 单独调整产品 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-platforms.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-platforms.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E4%B8%9A%E5%8A%A1%E7%89%88%E5%B8%A6%E5%B9%B3%E5%8F%B0.js) |
+| **业务版带平台和地区** | 电脑 · 完整分组 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-platforms-regions.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-platforms-regions.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E4%B8%9A%E5%8A%A1%E7%89%88%E5%B8%A6%E5%B9%B3%E5%8F%B0%E5%92%8C%E5%9C%B0%E5%8C%BA.js) |
+| **过滤版（精简）** | 手机 · 直接选节点 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-lite.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-lite.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88%EF%BC%88%E7%B2%BE%E7%AE%80%EF%BC%89.js) |
+| **过滤版带地区** | 手机 · 按地区选节点 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-lite-regions.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-lite-regions.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88%E5%B8%A6%E5%9C%B0%E5%8C%BA.js) |
+| **过滤版带平台** | 单独调整产品 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-platforms.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-platforms.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88%E5%B8%A6%E5%B9%B3%E5%8F%B0.js) |
+| **过滤版带平台和地区** | 电脑 · 完整分组 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-platforms-regions.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-platforms-regions.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88%E5%B8%A6%E5%B9%B3%E5%8F%B0%E5%92%8C%E5%9C%B0%E5%8C%BA.js) |
+
+[安装说明和指定代理集](docs/install.md) · [保留原订阅分组的增强版](docs/advanced.md)
 
 **业务版**适合日常使用、广告投放和交易。广告请求按正常规则分流。**过滤版**额外拒绝部分广告与遥测域名，可能影响归因、登录或支付回传。两版均不解密 HTTPS。
 
@@ -42,7 +48,7 @@
 
 ### FlClash
 
-新导入时脚本按链接文件名显示为「Network Rules · 业务版」或「Network Rules · 过滤版」，含地区的脚本会标明「带地区分组」。旧链接继续更新。若想替换已保存的旧名称，可从上表重新导入，再把订阅关联切到同一版本的新脚本。
+按完整文件名区分版本。切换后请检查主代理与各平台的选择。
 
 1. 长按或右键复制上表脚本链接。在「脚本 → 添加 → 通过 URL 导入」粘贴并保存。不要把 JS 填入节点订阅框。
 2. 打开当前订阅的扩展，选择刚添加的脚本并应用。切到规则模式，在 `🌐 主代理` 选择节点。更换订阅后重新关联即可。
@@ -68,7 +74,7 @@ Network Rules 把这件事分成三个独立的决定。
 ## 分组结构
 
 ```text
-订阅提供的可用节点
+业务版带平台和地区 · 订阅提供的可用节点
 │
 ├── 🌐 主代理
 │   └── 手选一个节点，作为全局默认出口
