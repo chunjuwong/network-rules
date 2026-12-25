@@ -23,18 +23,18 @@
 | --- | --- | --- |
 | **业务版 · 默认** | [一键安装业务版](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed.stoverride) · [备用 URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed.stoverride) | [Network Rules · 业务版](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E4%B8%9A%E5%8A%A1%E7%89%88.js) |
 | **过滤版 · 可选** | [一键安装过滤版](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered.stoverride) · [备用 URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered.stoverride) | [Network Rules · 过滤版](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88.js) |
-| **业务版带地区分组** | 业务版 + [地区覆写](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/regions.stoverride) | [Network Rules · 业务版带地区分组](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E4%B8%9A%E5%8A%A1%E7%89%88%E5%B8%A6%E5%9C%B0%E5%8C%BA%E5%88%86%E7%BB%84.js) |
-| **过滤版带地区分组** | 过滤版 + [地区覆写](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/regions.stoverride) | [Network Rules · 过滤版带地区分组](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88%E5%B8%A6%E5%9C%B0%E5%8C%BA%E5%88%86%E7%BB%84.js) |
+| **业务版带地区分组** | [一键安装业务版带地区分组](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-regions.stoverride) · [备用 URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-regions.stoverride) | [Network Rules · 业务版带地区分组](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E4%B8%9A%E5%8A%A1%E7%89%88%E5%B8%A6%E5%9C%B0%E5%8C%BA%E5%88%86%E7%BB%84.js) |
+| **过滤版带地区分组** | [一键安装过滤版带地区分组](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-regions.stoverride) · [备用 URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-regions.stoverride) | [Network Rules · 过滤版带地区分组](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88%E5%B8%A6%E5%9C%B0%E5%8C%BA%E5%88%86%E7%BB%84.js) |
 
-[所有安装地址与地区清单](docs/install.md) · FlClash 四选一。Stash 在基础版下方按需添加地区覆写。保留原分组请单独使用增强版。
+[所有安装地址与地区清单](docs/install.md) · Stash 和 FlClash 均为四选一，每次只启用一份。保留原分组请单独使用增强版。
 
 **业务版**适合日常使用、广告投放和交易。广告请求按正常规则分流。**过滤版**额外拒绝部分广告与遥测域名，可能影响归因、登录或支付回传。两版均不解密 HTTPS。
 
 ### Stash
 
 1. 在安装了 Stash 的设备上点击上表按钮，核对来源后确认添加并启用。若浏览器未唤起应用，复制备用 URL，在覆写中通过 URL 添加。
-2. 如需地区，在业务版或过滤版下方启用地区覆写。先在目标地区中选择节点，再将主代理切到该地区。初始的 REJECT 会拒绝连接。
-3. 切换到规则模式，打开 `🌐 主代理` 确认已选择有效节点或已配置的地区。**若为空组，立即停用覆写**，空组可能导致流量直连。
+2. 升级时停用旧的独立地区覆写和节点接入测试文件。主代理首项 REJECT 会拒绝连接，请手选节点。如选地区，先在地区内选节点，再将主代理切到该地区。
+3. 切换到规则模式，打开 `🌐 主代理` 确认已选择有效节点或已配置的地区。**若没有真实节点，请停用覆写并检查原订阅**，空组可能导致流量直连。
 4. 保持远程资源更新开启，首次手动刷新核对更新时间。[官方安装链接说明](https://stash.wiki/en/faq/url-schema)
 
 ### FlClash

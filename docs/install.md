@@ -4,17 +4,26 @@
 
 ## Stash
 
-| 顺序 | 远程覆写 | 作用 |
-| --- | --- | --- |
-| 上方，二选一 | [业务版](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed.stoverride) · [复制地址](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed.stoverride) | 不添加广告拦截 |
-| 上方，二选一 | [过滤版](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered.stoverride) · [复制地址](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered.stoverride) | 增加广告和遥测过滤 |
-| 下方，可选 | [地区分组](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/regions.stoverride) · [复制地址](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/regions.stoverride) | 单独替换策略组，沿用上方的规则与 DNS |
+**四选一，只启用一个。** 停用旧版地区覆写和节点接入测试文件，再导入下表的一份远程覆写。已有普通版链接保持不变，刷新即可。
 
-[Stash 按从上到下的顺序应用覆写](https://stash.wiki/configuration/override)。地区覆写依赖托管版，不能单独使用。建议使用支持 [include-all](https://stash.wiki/proxy-protocols/proxy-groups) 的 Stash 5.1 或更新版本。
+| 列表图标 | 单文件覆写 | 作用 |
+| --- | --- | --- |
+| <img src="stash/managed.png" width="36" alt="业务版"> | [业务版](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed.stoverride) · [备用 URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed.stoverride) | 普通分流 |
+| <img src="stash/managed-regions.png" width="36" alt="业务版带地区分组"> | [业务版带地区分组](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-regions.stoverride) · [备用 URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-regions.stoverride) | 普通分流，增加地区选择 |
+| <img src="stash/filtered.png" width="36" alt="过滤版"> | [过滤版](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered.stoverride) · [备用 URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered.stoverride) | 增加广告与遥测拦截 |
+| <img src="stash/filtered-regions.png" width="36" alt="过滤版带地区分组"> | [过滤版带地区分组](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-regions.stoverride) · [备用 URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-regions.stoverride) | 增加拦截和地区选择 |
+
+[Stash 从上到下应用多份覆写](https://stash.wiki/configuration/override)。本项目单独使用一份即可。若有其他覆写同时改写分组，先停用以排除冲突。覆写列表图标由客户端从本仓库获取，加载图片失败不影响分流。
+
+### 主代理无法展开或只能看到 REJECT
+
+1. 停用项目覆写，确认当前订阅本身可选节点。检查代理集是否下载成功。
+2. Stash 5.1 及以上通过 [include-all-proxies 与 include-all-providers](https://stash.wiki/proxy-protocols/proxy-groups) 引入顶层节点和代理集。仅在原组中通过 use-url 引用的来源可能随原组一起被替换。
+3. 只启用业务版并重载，确认主代理中出现真实节点。若仍只有 REJECT，停用并恢复原配置。反馈版本、策略组界面与顶层字段名称即可，请遮住地址和凭据。
 
 例如要让 GitHub 走日本，其余平台走香港，先分别在日本和香港组内选择有效节点，再把主代理设为香港、GitHub 设为日本。只需要固定某个节点时也可以直接选它。
 
-地区覆写列出全部 50 个地区。主代理与地区组首项为 REJECT，选中会拒绝连接。某地区只有 REJECT 时请换组。不同地区的名称匹配可能重叠。停用地区覆写后重载并重新检查主代理。
+带地区版列出全部 50 个地区。主代理与地区组首项为 REJECT，选中会拒绝连接。某地区只有 REJECT 时请换组。不同地区的名称匹配可能重叠。切换版本后请重载并重新检查主代理。
 
 ## FlClash
 

@@ -80,7 +80,11 @@ test("Stash layer only replaces groups, guarded empty matches", () => {
   const src = read("stash/regions.stoverride");
   const layer = parse(src);
   expect(src).toContain("proxy-groups: #!replace");
-  expect(Object.keys(layer)).toEqual(["name", "desc", "proxy-groups"]);
+  expect(Object.keys(layer).filter((k) => k !== "icon")).toEqual([
+    "name",
+    "desc",
+    "proxy-groups",
+  ]);
   const groups = layer["proxy-groups"];
   expect(groups[0].proxies[0]).toBe("REJECT");
   for (const base of ["managed", "filtered"])

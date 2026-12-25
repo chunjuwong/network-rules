@@ -80,7 +80,7 @@ for (const name of ["managed", "filtered"]) {
         return parts.join(",");
       }),
     );
-    expect(x["proxy-groups"][0]["include-all"]).toBe(true);
+    expect(x["proxy-groups"][0].proxies).toEqual(["REJECT"]);
     expect(x.dns["follow-rule"]).toBe(true);
     expect(y.dns["respect-rules"]).toBe(true);
     expect(x.rules.some((r: string) => r.endsWith(",REJECT"))).toBe(

@@ -142,29 +142,36 @@ export function composeRegions(script: string) {
   );
 }
 
-// Standalone optional group layer, installed BELOW a managed Stash override.
+export const stashMembers = {
+  "include-all-proxies": true,
+  "include-all-providers": true,
+};
+// Keep the old groups-only URL for existing installations.
 // Stash treats empty groups as DIRECT. Keep a non-direct first member.
-export function stashRegions(script: string) {
-  const groups = parse(script)["proxy-groups"];
+export function addStashRegions(groups: Record<string, any>[]) {
   const labels = regions.map((r) => r.name);
-  for (const [i, g] of groups.entries()) {
-    g.proxies = [...(i === 0 ? ["REJECT"] : g.proxies), ...labels];
+  for (const g of groups) {
+    g.proxies = [...g.proxies, ...labels];
   }
   for (const r of regions)
     groups.push({
       name: r.name,
       type: "select",
       proxies: ["REJECT"],
-      "include-all": true,
+      ...stashMembers,
       filter: "(?i)(" + r.pattern + ")",
       ...(r.name.endsWith(" 印度")
         ? { "exclude-filter": "印度尼西[亚亞]" }
         : {}),
     });
+  return groups;
+}
+export function stashRegions(script: string) {
+  const groups = addStashRegions(parse(script)["proxy-groups"]);
   return stringify(
     {
-      name: "Network Rules · 地区分组",
-      desc: "放在托管业务版或过滤版下方。请先选择地区内节点，再选择主代理。REJECT 表示尚未选择。",
+      name: "Network Rules · 地区分组（旧版）",
+      desc: "请停用本项，改为只启用带地区分组的业务版或过滤版。",
       "proxy-groups": groups,
     },
     { lineWidth: 0 },

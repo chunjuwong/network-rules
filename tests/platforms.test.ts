@@ -67,10 +67,11 @@ for (const version of ["managed", "filtered"]) {
     for (const [i, g] of selectors.entries()) {
       const s = stash["proxy-groups"][i];
       expect(s.name).toBe(plain(g.name));
-      expect(s["include-all"]).toBe(true);
+      expect(s["include-all-proxies"]).toBe(true);
+      expect(s["include-all-providers"]).toBe(true);
       const path =
         i === 0 ? [] : ["🌐 主代理", ...(platforms[s.name]?.via ?? [])];
-      expect(s.proxies ?? []).toEqual(path);
+      expect(s.proxies).toEqual(i === 0 ? ["REJECT"] : path);
       expect(g.proxies).toEqual([...path, node.name]);
     }
     for (const rule of doc.rules)

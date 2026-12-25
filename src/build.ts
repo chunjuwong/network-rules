@@ -55,6 +55,27 @@ function put(path: string, s: string) {
         .join("\n") +
       "\n" +
       s;
+  if (path.endsWith(".stoverride") && base) {
+    const key = path.slice(6, -11);
+    const icon = [
+      "managed",
+      "filtered",
+      "managed-regions",
+      "filtered-regions",
+    ].includes(key)
+      ? key
+      : "network";
+    s = s.replace(
+      /^name: .*$/m,
+      (name) =>
+        name +
+        "\nicon: https://raw.githubusercontent.com/" +
+        repo +
+        "/main/docs/stash/" +
+        icon +
+        ".png",
+    );
+  }
   if (!s.endsWith("\n")) s += "\n";
   if (
     Buffer.byteLength(s) > 2200000 ||
@@ -160,6 +181,11 @@ for (const client of ["stash", "flclash"] as const)
       (client === "stash" ? ".stoverride" : ".js");
     const body = managed(data, { ...opts, client }, filter, enabled);
     put(client + "/" + filename, body);
+    if (client === "stash")
+      put(
+        "stash/" + filename.replace(".stoverride", "-regions.stoverride"),
+        managed(data, { ...opts, client }, filter, enabled, true),
+      );
     if (client === "stash" && !enabled)
       put("stash/regions.stoverride", stashRegions(body));
     if (client === "flclash")
