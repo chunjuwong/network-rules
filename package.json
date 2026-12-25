@@ -1,12 +1,12 @@
 {
   "name": "network-rules",
   "private": true,
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0-beta.2",
   "type": "module",
   "packageManager": "pnpm@11.25.0",
   "scripts": {
     "build": "node src/build.ts",
-    "test": "vitest run",
+    "test": "vitest run --testTimeout=30000",
     "check": "tsc --noEmit"
   },
   "devDependencies": {

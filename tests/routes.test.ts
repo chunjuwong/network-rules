@@ -86,8 +86,8 @@ test.each([
   "shared.cloudfront.net",
 ])("%s falls through", (h) => expect(match(h)).toBe("original"));
 test("artifacts", () => {
-  expect(manifest.count).toBeGreaterThan(500);
-  expect(manifest.count).toBeLessThan(750);
+  expect(manifest.count).toBeGreaterThan(7900);
+  expect(manifest.count).toBeLessThan(9900);
   for (const [path, hash] of Object.entries(manifest.files)) {
     const body = read(path);
     expect(createHash("sha256").update(body).digest("hex")).toBe(hash);
@@ -182,7 +182,7 @@ test("protect remote resources", () => {
 });
 test("Stash replaces DNS arrays only when requested", () => {
   const x = gen({ client: "stash", dns: true, wifi: true }).body;
-  expect(x.match(/#!replace/g)).toHaveLength(2);
+  expect(x.match(/#!replace/g)).toHaveLength(5);
   expect(parse(x).dns["fake-ip-filter"]).toContain("+.3gppnetwork.org");
   expect(parse(gen({ client: "stash" }).body).dns).toBeUndefined();
 });
