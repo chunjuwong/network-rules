@@ -43,12 +43,12 @@ const run = (version: string, c: any) =>
     { timeout: 3000 },
   );
 for (const [version, base] of [
-  ["业务版", "managed"],
-  ["过滤版", "filtered"],
+  ["业务版", "Network Rules · 业务版带平台"],
+  ["过滤版", "Network Rules · 过滤版带平台"],
 ]) {
   test(version + " optional regions only, ambiguous names stay manual", () => {
     const c = { proxies: names.map((name) => ({ name, type: "socks5" })) };
-    const name = "Network Rules · " + version + "带地区分组";
+    const name = "Network Rules · " + version + "带平台和地区";
     const out = run(name, c);
     const orig = run(base, c);
     expect(out.rules).toEqual(orig.rules);
@@ -82,24 +82,18 @@ for (const [version, base] of [
     expect(run(name, p)).toEqual(run(base, p));
   });
 }
-test("Stash layer only replaces groups, guarded empty matches", () => {
-  const src = read("stash/regions.stoverride");
-  const layer = parse(src);
-  expect(src).toContain("proxy-groups: #!replace");
-  expect(Object.keys(layer).filter((k) => k !== "icon")).toEqual([
-    "name",
-    "desc",
-    "proxy-groups",
-  ]);
-  const groups = layer["proxy-groups"];
+test("Stash guards regions without nodes", () => {
+  const groups = parse(read("stash/managed-platforms-regions.stoverride"))[
+    "proxy-groups"
+  ];
   expect(groups[0].proxies[0]).toBe("REJECT");
   for (const base of ["managed", "filtered"])
     expect(
       [groups[0], ...groups.slice(1 + regions.length)].map((g: any) => g.name),
     ).toEqual(
-      parse(read("stash/" + base + ".stoverride"))["proxy-groups"].map(
-        (g: any) => g.name,
-      ),
+      parse(read("stash/" + base + "-platforms.stoverride"))[
+        "proxy-groups"
+      ].map((g: any) => g.name),
     );
   expect(groups).toHaveLength(585 + regions.length);
   for (const g of groups.slice(1, 1 + regions.length)) {

@@ -3,7 +3,12 @@ import { readFileSync } from "node:fs";
 import { parse } from "yaml";
 import { regions } from "../src/regions.ts";
 const read = (key: string) =>
-  readFileSync("dist/stash/" + key + ".stoverride", "utf8");
+  readFileSync(
+    "dist/stash/" +
+      key.replace(/^(managed|filtered)/, "$1-platforms") +
+      ".stoverride",
+    "utf8",
+  );
 for (const key of ["managed", "filtered"]) {
   test(key + " Stash standalone overrides", () => {
     const base = parse(read(key)),
@@ -25,7 +30,7 @@ for (const key of ["managed", "filtered"]) {
       expect(file.name).toBe(
         "Network Rules · " +
           (key === "managed" ? "业务版" : "过滤版") +
-          (id === key ? "" : "带地区分组"),
+          (id === key ? "带平台" : "带平台和地区"),
       );
       const groups = file["proxy-groups"];
       expect(groups[0].proxies[0]).toBe("REJECT");

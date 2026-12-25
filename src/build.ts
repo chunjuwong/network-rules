@@ -1,4 +1,4 @@
-import { composeRegions, stashRegions } from "./regions.ts";
+import { composeRegions } from "./regions.ts";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { isIP } from "node:net";
@@ -56,7 +56,10 @@ function put(path: string, s: string) {
       "\n" +
       s;
   if (path.endsWith(".stoverride") && base) {
-    const key = path.slice(6, -11).replace(/-provider$/, "");
+    const key = path
+      .slice(6, -11)
+      .replace(/-provider$/, "")
+      .replace(/-(lite|platforms)/, "");
     const icon = [
       "managed",
       "filtered",
@@ -176,49 +179,48 @@ for (const d of filter) {
     throw Error("Unsafe filter " + d);
 }
 put("rules/filter.yaml", stringify({ payload: filter.map((d) => "+." + d) }));
-for (const client of ["stash", "flclash"] as const)
-  for (const enabled of [false, true]) {
-    const filename =
-      (enabled ? "filtered" : "managed") +
-      (client === "stash" ? ".stoverride" : ".js");
-    const body = managed(data, { ...opts, client }, filter, enabled);
-    put(client + "/" + filename, body);
-    if (client === "stash")
-      put(
-        "stash/" + filename.replace(".stoverride", "-regions.stoverride"),
-        managed(data, { ...opts, client }, filter, enabled, true),
-      );
-    if (client === "stash" && base) {
-      for (const regional of [false, true])
+for (const enabled of [false, true]) {
+  const family = enabled ? "filtered" : "managed";
+  const title = "Network Rules · " + (enabled ? "过滤版" : "业务版");
+  for (const compact of [false, true]) {
+    const script = managed(
+      data,
+      { ...opts, client: "flclash" },
+      filter,
+      enabled,
+      { compact },
+    );
+    for (const regional of [false, true]) {
+      const key =
+        family +
+        (compact ? "-lite" : "-platforms") +
+        (regional ? "-regions" : "");
+      const label = compact
+        ? regional
+          ? "带地区"
+          : "（精简）"
+        : regional
+          ? "带平台和地区"
+          : "带平台";
+      const file = regional ? composeRegions(script) : script;
+      put("flclash/" + title + label + ".js", file);
+      for (const explicitProvider of base ? [false, true] : [false]) {
+        const body = managed(data, opts, filter, enabled, {
+          regional,
+          explicitProvider,
+          compact,
+        });
         put(
           "stash/" +
-            filename.replace(
-              ".stoverride",
-              regional
-                ? "-regions-provider.stoverride"
-                : "-provider.stoverride",
-            ),
-          managed(data, { ...opts, client }, filter, enabled, regional, true),
+            key +
+            (explicitProvider ? "-provider" : "") +
+            ".stoverride",
+          body,
         );
+      }
     }
-    if (client === "stash" && !enabled)
-      put("stash/regions.stoverride", stashRegions(body));
-    if (client === "flclash")
-      put(
-        enabled
-          ? "flclash/Network Rules · 过滤版带地区分组.js"
-          : "flclash/Network Rules · 业务版带地区分组.js",
-        composeRegions(body),
-      );
-    // FlClash uses the decoded URL filename as the initial script label.
-    if (client === "flclash")
-      put(
-        enabled
-          ? "flclash/Network Rules · 过滤版.js"
-          : "flclash/Network Rules · 业务版.js",
-        body,
-      );
   }
+}
 for (const client of ["stash", "flclash"] as const)
   for (const mode of ["overlay", "profile"] as const) {
     const { body, file } = generate(data, {
