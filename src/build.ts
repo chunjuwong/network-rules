@@ -56,7 +56,7 @@ function put(path: string, s: string) {
       "\n" +
       s;
   if (path.endsWith(".stoverride") && base) {
-    const key = path.slice(6, -11);
+    const key = path.slice(6, -11).replace(/-provider$/, "");
     const icon = [
       "managed",
       "filtered",
@@ -83,7 +83,9 @@ function put(path: string, s: string) {
       s,
     )
   )
-    throw Error("unsafe file " + path);
+    throw Error(
+      "unsafe file " + path + " (" + Buffer.byteLength(s) + " bytes)",
+    );
   if (/\.(yaml|stoverride)$/.test(path)) parse(s);
   mkdirSync(dirname("dist/" + path), { recursive: true });
   writeFileSync("dist/" + path, s);
@@ -186,6 +188,19 @@ for (const client of ["stash", "flclash"] as const)
         "stash/" + filename.replace(".stoverride", "-regions.stoverride"),
         managed(data, { ...opts, client }, filter, enabled, true),
       );
+    if (client === "stash" && base) {
+      for (const regional of [false, true])
+        put(
+          "stash/" +
+            filename.replace(
+              ".stoverride",
+              regional
+                ? "-regions-provider.stoverride"
+                : "-provider.stoverride",
+            ),
+          managed(data, { ...opts, client }, filter, enabled, regional, true),
+        );
+    }
     if (client === "stash" && !enabled)
       put("stash/regions.stoverride", stashRegions(body));
     if (client === "flclash")

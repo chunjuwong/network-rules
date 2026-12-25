@@ -15,6 +15,8 @@
 
 [Stash 从上到下应用多份覆写](https://stash.wiki/configuration/override)。本项目单独使用一份即可。若有其他覆写同时改写分组，先停用以排除冲突。覆写列表图标由客户端从本仓库获取，加载图片失败不影响分流。
 
+带地区版依次显示主代理、地区、共享策略、其他海外服务、漏网之鱼和按名称排序的平台。共享策略例如 **🤖 策略 | 人工智能**，产品例如 **🍎 平台 | Apple**。升级后原有手动选择可能重置。
+
 ### 主代理无法展开或只能看到 REJECT
 
 1. 停用项目覆写，确认当前订阅本身可选节点。检查代理集是否下载成功。
@@ -24,6 +26,14 @@
 例如要让 GitHub 走日本，其余平台走香港，先分别在日本和香港组内选择有效节点，再把主代理设为香港、GitHub 设为日本。只需要固定某个节点时也可以直接选它。
 
 带地区版列出全部 50 个地区。主代理与地区组首项为 REJECT，选中会拒绝连接。某地区只有 REJECT 时请换组。不同地区的名称匹配可能重叠。切换版本后请重载并重新检查主代理。
+
+### 指定代理集
+
+自动引入没有显示节点时，可用下面的对应入口**替换**原覆写。只启用一份，无需其他模块。支持 [Stash 参数](https://stash.wiki/configuration/override) 的客户端会在本机保存参数。请使用可信来源，仅在 Stash 参数中填入供应商的 HTTPS Clash YAML 地址。该地址必须返回含顶层 proxies 的[代理集](https://stash.wiki/proxy-protocols/proxy-providers)，不支持网页、纯文本链接列表或只包含其他代理集的配置。
+
+[业务版](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-provider.stoverride) · [业务版带地区分组](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-regions-provider.stoverride) · [过滤版](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-provider.stoverride) · [过滤版带地区分组](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-regions-provider.stoverride)
+
+更新 nr-user-nodes，展开主代理检查是否出现真实节点。地区组名例如 **🌐 地区 | 🇺🇸 美国**，组内节点例如 **🇺🇸 美国家宽 02**。首次启用先在地区内选择实际节点，再设置主代理。若代理集下载失败或只出现 DIRECT 或 REJECT，请停用覆写并恢复原配置。不要分享展开参数后的配置。
 
 ## FlClash
 

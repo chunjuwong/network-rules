@@ -51,11 +51,13 @@ for (const key of ["managed", "filtered"]) {
       expect(extended[k]).toEqual(base[k]);
     const all = extended["proxy-groups"];
     const labels = regions.map((r) => r.name);
-    expect(all.slice(585).map((g: any) => g.name)).toEqual(labels);
-    expect(all.slice(0, 585)).toEqual(
+    expect(all.slice(1, 1 + regions.length).map((g: any) => g.name)).toEqual(
+      labels,
+    );
+    expect([all[0], ...all.slice(1 + regions.length)]).toEqual(
       base["proxy-groups"].map((g: any) => ({
         ...g,
-        proxies: [...g.proxies, ...labels],
+        proxies: [g.proxies[0], ...labels, ...g.proxies.slice(1)],
       })),
     );
   });

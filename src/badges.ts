@@ -138,5 +138,5 @@ const symbols: Record<string, string> = {
 export function tabLabel(name: string, category: string) {
   const symbol = symbols[name] ?? categorySymbols[category];
   if (!symbol) throw Error("No symbol for " + name);
-  return symbol + " " + name;
+  return symbol + " 平台 | " + name;
 }
