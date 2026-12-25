@@ -5,10 +5,10 @@ import { runInNewContext } from "node:vm";
 import { stringify, parse } from "yaml";
 import { generate, type Catalog } from "./engine.ts";
 const dir = mkdtempSync(resolve("private-test-"));
-const data: Catalog = Object.fromEntries(
-  Object.entries(
-    parse(readFileSync("src/catalog.yaml", "utf8")) as Record<string, string>,
-  ).map(([k, v]) => [k, v.trim().split(/\s+/)]),
+const data: Catalog = JSON.parse(
+  readFileSync("dist/index.html", "utf8")
+    .split("const data=")[1]
+    .split(",base=")[0],
 );
 let count = 0;
 try {

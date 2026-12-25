@@ -1,13 +1,16 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
+import { isIP } from "node:net";
 import { createHash } from "node:crypto";
 import { parse, stringify } from "yaml";
 import * as v from "valibot";
 import { generate, type Catalog, type Options } from "./engine.ts";
+import { suggestGroup } from "./groups.ts";
 const raw = v.parse(
   v.record(v.string(), v.string()),
   parse(readFileSync("src/catalog.yaml", "utf8")),
 );
+raw.domestic += " " + readFileSync("src/data/domestic.txt", "utf8");
 const data: Catalog = {},
   seen = new Map<string, string>();
 for (const [key, line] of Object.entries(raw)) {
@@ -24,7 +27,14 @@ for (const [key, line] of Object.entries(raw)) {
   }
 }
 for (const [d, k] of seen)
-  for (const [parent, key] of seen) {
+  for (const parent of d.split(".").map((_, i) =>
+    d
+      .split(".")
+      .slice(i + 1)
+      .join("."),
+  )) {
+    const key = seen.get(parent);
+    if (!key) continue;
     if (
       d.endsWith("." + parent) &&
       key !== k &&
@@ -35,9 +45,17 @@ for (const [d, k] of seen)
   }
 const files: Record<string, string> = {};
 function put(path: string, s: string) {
+  if (path.startsWith("rules/") || /^stash\/(domestic|global)\./.test(path))
+    s =
+      notice
+        .split("\n")
+        .map((x) => "# " + x)
+        .join("\n") +
+      "\n" +
+      s;
   if (!s.endsWith("\n")) s += "\n";
   if (
-    Buffer.byteLength(s) > 500000 ||
+    Buffer.byteLength(s) > 2200000 ||
     /PRIVATE KEY|gh[pousr]_\w{20}|github_pat_|[?&](token|key|auth)=|\b[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}\b/i.test(
       s,
     )
@@ -48,6 +66,19 @@ function put(path: string, s: string) {
   writeFileSync("dist/" + path, s);
   files[path] = createHash("sha256").update(s).digest("hex");
 }
+const notice = ["v2fly", "gaoyifan"]
+  .map((n) =>
+    readFileSync("src/data/" + n + ".LICENSE", "utf8")
+      .trim()
+      .replaceAll("\r", ""),
+  )
+  .join("\n\n");
+put(
+  "notices.html",
+  "<!doctype html><meta charset=utf-8><title>Third-party licenses</title><pre>" +
+    notice +
+    "</pre>",
+);
 const global = Object.entries(data)
   .filter(([k]) => !["domestic", "privacy"].includes(k))
   .flatMap(([, ds]) => ds);
@@ -57,6 +88,31 @@ for (const [k, ds] of Object.entries({
   global,
 }))
   put("rules/" + k + ".yaml", stringify({ payload: ds.map((d) => "+." + d) }));
+for (const family of [4, 6]) {
+  const name = "ipv" + family;
+  const list = readFileSync("src/data/china" + family + ".txt", "utf8")
+    .trim()
+    .split(/\s+/);
+  if (
+    list.length < 1000 ||
+    list.length > 7000 ||
+    new Set(list).size !== list.length
+  )
+    throw Error("CIDR count");
+  for (const prefix of list) {
+    const [ip, bits, ...extra] = prefix.split("/");
+    if (
+      extra.length ||
+      isIP(ip) !== family ||
+      !/^\d+$/.test(bits) ||
+      +bits < (family === 4 ? 8 : 16) ||
+      +bits > (family === 4 ? 32 : 128)
+    )
+      throw Error(prefix);
+  }
+  data[name] = list;
+  put("rules/" + name + ".yaml", stringify({ payload: list }));
+}
 const repo = process.env.GITHUB_REPOSITORY,
   ref = process.env.CHANNEL;
 if (
@@ -74,14 +130,20 @@ const opts: Options = {
   url: "https://example.invalid/nodes",
   privacy: false,
   advanced: false,
-  dns: false,
+  dns: true,
   wifi: false,
-  geo: false,
+  geo: true,
   remote: base,
+  notice,
 };
 for (const client of ["stash", "flclash"] as const)
   for (const mode of ["overlay", "profile"] as const) {
-    const { body, file } = generate(data, { ...opts, client, mode });
+    const { body, file } = generate(data, {
+      ...opts,
+      client,
+      mode,
+      auto: client === "flclash" && mode === "overlay",
+    });
     put(client + "/" + (mode === "profile" ? "template-" : "") + file, body);
   }
 for (const k of ["domestic", "global", "privacy"]) {
@@ -113,16 +175,25 @@ for (const k of ["domestic", "global", "privacy"]) {
     }),
   );
 }
-const dns = parse(generate(data, { ...opts, dns: true }).body).dns;
+const dnsOnly = generate(data, { ...opts, remote: "", geo: false }).body;
 put(
   "stash/dns.stoverride",
-  stringify({ name: "Network Rules DNS", dns }).replace(
-    /nameserver:\n/g,
-    "nameserver: #!replace\n",
-  ),
+  dnsOnly
+    .split("\nrules:\n")[0]
+    .replace('name: "Network Rules"', 'name: "Network Rules DNS"') +
+    "\nrules:\n" +
+    dnsOnly
+      .split("\nrules:\n")[1]
+      .split("\n")
+      .filter((x) => x.includes("/32,"))
+      .join("\n"),
 );
 const page = readFileSync("src/index.html", "utf8")
-  .replace("/*ENGINE*/", () => generate.toString())
+  .replace("/*NOTICE*/", () => JSON.stringify(notice))
+  .replace(
+    "/*ENGINE*/",
+    () => suggestGroup.toString() + "\n" + generate.toString(),
+  )
   .replace("/*DATA*/", () => JSON.stringify(data))
   .replace("/*BASE*/", () => JSON.stringify(base));
 const { rolldown } = await import("rolldown");
@@ -139,6 +210,8 @@ put(
     "</script></html>",
     () =>
       "</script>\n<script>\n/*! " +
+      notice +
+      "\n" +
       license +
       " */\n" +
       output[0].code +
@@ -150,6 +223,10 @@ put(
   JSON.stringify(
     {
       count: seen.size,
+      domestic: data.domestic.length,
+      global: global.length,
+      ipv4: data.ipv4.length,
+      ipv6: data.ipv6.length,
       channel: ref || "offline",
       source: process.env.GITHUB_SHA || "local",
       files,

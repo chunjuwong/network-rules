@@ -9,20 +9,27 @@
 <h1>为你的客户端生成配置</h1><p id="count"></p>
 <section><div class="row"><label>客户端<select id="client"><option value="stash">Stash</option><option value="flclash">FlClash</option></select></label>
 <label>接入方式<select id="mode"><option value="overlay">增强现有订阅</option><option value="profile">独立主配置</option></select></label></div>
-<div id="groupBox"><label>现有主出口策略组全名<input id="group" list="groups" placeholder="例如 🚀 节点选择" autocomplete="off" spellcheck="false"></label><datalist id="groups"></datalist></div>
+<div id="groupBox"><label>现有主出口策略组全名<input id="group" list="groups" placeholder="例如 🚀 节点选择" autocomplete="off" spellcheck="false"></label><datalist id="groups"></datalist><label id="autoBox"><input type="checkbox" id="auto" checked> 每次加载时自动识别唯一的全节点手选组</label></div>
 <label id="urlBox" hidden>节点订阅地址 · 仅限 HTTPS Clash YAML<input id="url" type="password" autocomplete="off" placeholder="https://…"></label>
 <p id="note"></p>
-<details><summary>可选设置 · 默认全部关闭</summary>
+<label>DNS 策略<select id="dns"><option value="enhanced">增强 · 海外 DoH 跟随主出口（默认）</option><option value="inherit">普通 · 沿用订阅或客户端设置</option></select></label>
+<p id="dnsNote">国内域名和节点解析直连。增强模式会改变 DNS 设置，企业内网或特殊 DNS 环境可选普通。</p>
+<label><input id="geo" type="checkbox" checked> 国内 IPv4 / IPv6 网段直连 · 域名规则优先</label>
+<p>仅匹配已知目标 IP，不主动解析未知域名。覆盖范围取决于数据快照。</p>
+<details><summary>更多设置 · 过滤、分组与通话</summary>
 <label id="advBox"><input id="advanced" type="checkbox"> AI、媒体、下载分组，默认跟随主出口</label>
 <label><input id="privacy" type="checkbox"> 拦截精选广告与遥测域名，可能影响营销统计</label>
-<label><input id="dns" type="checkbox"> Cloudflare DoH，节点与 .cn 使用国内 DNS</label>
-<small>需能直达上游，不保证 DNS 与业务同出口。启用后将更改原解析设置。</small>
+<small>关闭过滤时营销后台仍走主出口，其他请求照常匹配。原订阅可能已有拦截。</small>
 <label><input id="wifi" type="checkbox"> Wi-Fi Calling 实验项，3GPP 域名排除 Fake-IP</label>
-<label><input id="geo" type="checkbox"> 依赖本机 GeoIP 库，对已有中国 IP 直连</label>
 <label id="remoteBox"><input id="remote" type="checkbox"> 通过 GitHub 每日检查规则更新</label></details>
 <button id="save">下载配置</button><div id="error" role="alert"></div></section>
 <h3>安装与撤销</h3><p id="help"></p>
-<section><label>检查域名分流<input id="host" placeholder="例如 api.openai.com" spellcheck="false"></label><output id="result">只模拟内置域名规则，不含原订阅、IP 与实际网络。</output></section>
+<section><label>检查域名或 IP 分流<input id="host" placeholder="例如 api.openai.com、223.5.5.5" spellcheck="false"></label><output id="result"></output></section>
+<section><details><summary>检查实际出口 · DNS、IPv6、WebRTC 与 UDP</summary>
+<p>请先确认代理节点的已知出口，再分别检查下列项目。只有点击链接才会访问外部测试网站，网站会看到请求地址。</p>
+<p><a href="https://api.ipify.org/" target="_blank" rel="noreferrer">IPv4</a>　<a href="https://api6.ipify.org/" target="_blank" rel="noreferrer">IPv6</a>　<a href="https://browserleaks.com/dns" target="_blank" rel="noreferrer">DNS</a>　<a href="https://browserleaks.com/webrtc" target="_blank" rel="noreferrer">WebRTC</a></p>
+<p>登录客户端连接日志，切换主出口后重新查询未缓存域名。确认 1.1.1.1 或 1.0.0.1 的 443 连接命中主组。DNS 测试显示的是解析器地址，不能直接与浏览器 IP 比较。UDP 请同时核对客户端实际 UDP 会话，浏览器结果不能代表全设备。</p>
+<div id="checks"></div><output id="verdict"></output></details></section>
 <section><details><summary>从本地配置读取策略组 · 比较当前订阅与候选订阅</summary>
 <p>供更换节点供应商时使用。仅解析本地 Clash YAML，不访问订阅链接。读取后可回到上方输入框选择策略组。只统计静态节点，倍率按名称估算。</p>
 <label>当前订阅（本地 YAML）<input type="file" id="current" accept=".yaml,.yml"></label><p id="currentInfo"></p>
@@ -32,21 +39,35 @@
 <script>
 /*ENGINE*/
 const data=/*DATA*/,base=/*BASE*/,el=id=>document.getElementById(id),on=id=>el(id).checked
-const options=()=>({client:el("client").value,mode:el("mode").value,group:el("group").value,url:el("url").value.trim(),dns:on("dns"),privacy:on("privacy"),advanced:on("advanced"),wifi:on("wifi"),geo:on("geo"),remote:on("remote")?base:""})
-el("count").textContent=Object.values(data).flat().length+" 条域名记录，含可选项 · 可离线生成，无需上传订阅"
+const options=()=>({client:el("client").value,mode:el("mode").value,group:el("group").value,url:el("url").value.trim(),dns:el("dns").value==="enhanced",privacy:on("privacy"),advanced:on("advanced"),wifi:on("wifi"),geo:on("geo"),remote:on("remote")?base:"",auto:el("client").value==="flclash"&&el("mode").value==="overlay"&&on("auto"),notice:/*NOTICE*/})
+el("count").textContent=data.domestic.length+" 个国内域名后缀 · "+data.ipv4.length+" 个 IPv4 网段 · "+data.ipv6.length+" 个 IPv6 网段"
+for(const label of ["IPv4 出口","IPv6 出口","DoH 主组命中","WebRTC 公网地址","UDP 会话出口"]){
+ const row=document.createElement("label");row.textContent=label
+ const s=document.createElement("select")
+ for(const [text,v] of [["待验证或不可用","?"],["符合预期","ok"],["与预期不符","bad"]])s.add(new Option(text,v))
+ row.append(s);el("checks").append(row)
+}
 function refresh(){
  const o=options(),full=o.mode==="profile",stash=o.client==="stash"
+ el("dnsNote").textContent=o.dns?"国内域名和节点解析直连。海外 DoH 走主组，使用自动组时节点可能不同。增强模式会更改原 DNS。":"沿用原有 DNS，独立配置使用客户端默认值。未强制解析出口。"
+ const checks=[...el("checks").querySelectorAll("select")]
+ const bad=checks.filter(s=>s.value==="bad").map(s=>s.parentNode.firstChild.textContent)
+ el("verdict").textContent=bad.length?"请复核 "+bad.join("、")+"。关闭可选设置并切回原配置对照。":checks.every(s=>s.value==="ok")?"所填项目符合预期，仅代表本次人工记录。":"还有 "+checks.filter(s=>s.value==="?").length+" 项未确认。"
  el("urlBox").hidden=el("advBox").hidden=!full
  el("groupBox").hidden=full
+ el("autoBox").hidden=stash
+ el("group").disabled=o.auto
  el("remoteBox").hidden=!base
  el("note").textContent=full?"请使用提供 proxies 列表的订阅。文件含私人链接，请勿上传。未匹配流量走 NR-Main，国内未收录域名也可能走代理。":"请从客户端复制策略组名。新增规则优先于多数原有规则，未命中时沿用原配置。"
+ if(o.auto)el("note").textContent="不依赖组名与排列顺序。自动识别失败时请取消勾选并手动指定，避免误选出口。"
  el("help").textContent=(full?"将 YAML 作为新本地配置导入，刷新 nodes，在 NR-Main 中选择节点。更换供应商时重新生成。":stash?"将 .stoverride 导入 Stash 覆写并启用，核对主出口参数。不要与同类覆写重复启用。":"在 FlClash 脚本管理中新建本地脚本，粘贴 main.js 全文，关联到原订阅并检查预览。保持规则模式。")+"\n先测国内站点、海外站点与局域网。异常时"+(full?"切回原配置。":"停用本次增强并重新加载订阅。")
  el("save").textContent="下载 "+(full?o.client+".yaml":stash?"network.stoverride":"main.js")
  el("error").textContent=""
  const h=el("host").value.trim().toLowerCase().replace(/\.$/,"")
- if(!h){el("result").textContent="仅模拟内置域名规则，不含原订阅、IP 与实际网络。";return}
+ if(!h){el("result").textContent="仅模拟本项目规则，实际命中以客户端日志为准。";return}
+ if(h.includes(":")||/^[0-9.]+$/.test(h)){el("result").textContent=window.lookupAddress(h,data,o);return}
  const keys=["privacy","ai","media","download",...Object.keys(data)]
- const k=keys.find(k=>(k!=="privacy"||o.privacy)&&data[k].some(d=>h===d||h.endsWith("."+d)))
+ const k=keys.find(k=>!["ipv4","ipv6"].includes(k)&&(k!=="privacy"||o.privacy)&&data[k].some(d=>h===d||h.endsWith("."+d)))
  el("result").textContent=!/^[a-z0-9.-]+$/.test(h)?"请只输入域名":h==="local"||h.endsWith(".local")||h==="localhost"||h.endsWith(".localhost")||h==="home.arpa"||h.endsWith(".home.arpa")?"局域网 · 直连":!k?full?"未收录 · NR-Main":"未收录 · 沿用原配置":k+" · "+(k==="privacy"?"拒绝":k==="domestic"?"直连":full&&o.advanced&&["ai","media","download"].includes(k)?"NR-"+k:"主出口")
 }
 document.addEventListener("input",refresh)

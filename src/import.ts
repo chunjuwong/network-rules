@@ -1,4 +1,5 @@
 import { parse } from "yaml";
+import { suggestGroup } from "./groups.ts";
 type Item = { name: string; type: string; proxies?: string[]; use?: string[] };
 function inspect(source: string) {
   const doc = parse(source, { maxAliasCount: 30, uniqueKeys: true });
@@ -72,7 +73,9 @@ function inspect(source: string) {
     ),
   ];
   const protocols = [...new Set(nodes.map((x) => x.type))];
+  const selected = suggestGroup(doc);
   return {
+    selected,
     groups: groups.map((x) => x.name),
     nodes: nodes.map((x) => x.name),
     protocols,
@@ -107,8 +110,11 @@ for (const id of ["current", "replacement"]) {
       if (id === "current") {
         for (const name of r.groups) list.append(new Option(name, name));
         const group = el("group") as HTMLInputElement;
-        if (r.groups.length === 1) group.value = r.groups[0];
-        else if (!r.groups.includes(group.value)) group.value = "";
+        group.value = r.selected;
+        group.dispatchEvent(new Event("input", { bubbles: true }));
+        el("currentInfo").textContent += r.selected
+          ? " · 已填入主组，请在上方核对"
+          : " · 请手选主组";
       }
       const a = records.get("current"),
         b = records.get("replacement");
@@ -136,3 +142,5 @@ for (const id of ["current", "replacement"]) {
     }
   });
 }
+import { lookupAddress } from "./address.ts";
+Object.assign(window, { lookupAddress });

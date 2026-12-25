@@ -40,7 +40,9 @@ jobs:
           curl -fLsS --retry 2 'https://github.com/concord-net/concord/releases/download/v0.1.1%2B3/concord-v0.1.1.3-x86_64-unknown-linux-gnu' -o "$RUNNER_TEMP/concord"
           echo "99494c8e2e63b7ffae1751477dd5ea1575e3290777be8824089998cd4cac9369  $RUNNER_TEMP/concord" | sha256sum -c -
           chmod +x "$RUNNER_TEMP/concord"
-          CONCORD="$RUNNER_TEMP/concord" node src/core.ts
+          export CONCORD="$RUNNER_TEMP/concord"
+          node src/core.ts
+          node scripts/dns-probe.ts
       - name: Test channel builds
         env:
           CHANNEL: beta

@@ -1,3 +1,4 @@
+import { suggestGroup } from "./groups.ts";
 export type Catalog = Record<string, string[]>;
 export type Options = {
   client: "stash" | "flclash";
@@ -8,13 +9,26 @@ export type Options = {
   privacy: boolean;
   advanced: boolean;
   remote: string;
+  auto?: boolean;
+  notice?: string;
   wifi: boolean;
   geo: boolean;
 };
 export function generate(data: Catalog, o: Options) {
   const stash = o.client === "stash",
     full = o.mode === "profile";
-  const group = full ? "NR-Main" : o.group.trim();
+  const group = full
+    ? "NR-Main"
+    : o.auto && !stash
+      ? "__NR_EXIT__"
+      : o.group.trim();
+  const notice =
+    o.notice && !o.remote
+      ? o.notice
+          .split("\n")
+          .map((s) => (!stash && !full ? "// " : "# ") + s)
+          .join("\n") + "\n"
+      : "";
   if (
     !group ||
     /[,#\r\n$]/.test(group) ||
@@ -39,7 +53,12 @@ export function generate(data: Catalog, o: Options) {
   }
   const advanced = full && o.advanced;
   const categories = ["ai", "media", "download"];
-  const target = stash && !full ? "$" + "{args.exit}" : group;
+  const target =
+    stash && !full
+      ? "$" + "{args.exit}"
+      : !full && o.auto
+        ? "__NR_EXIT__"
+        : group;
   const rules = [
     "DOMAIN-SUFFIX,local,DIRECT",
     "DOMAIN-SUFFIX,localhost,DIRECT",
@@ -64,6 +83,14 @@ export function generate(data: Catalog, o: Options) {
     ),
   ];
   const providers: Record<string, unknown> = {};
+  const bootstrap = ["223.5.5.5", "119.29.29.29"];
+  const doh = ["1.1.1.1", "1.0.0.1"];
+  if (o.dns) {
+    for (const ip of bootstrap)
+      rules.push("IP-CIDR," + ip + "/32,DIRECT,no-resolve");
+    for (const ip of doh)
+      rules.push("IP-CIDR," + ip + "/32," + target + ",no-resolve");
+  }
   function add(name: string, domains: string[], dest: string) {
     if (o.remote) {
       const id = "nr-" + name;
@@ -81,7 +108,7 @@ export function generate(data: Catalog, o: Options) {
   if (o.privacy) add("privacy", data.privacy, "REJECT");
   if (advanced) for (const k of categories) add(k, data[k], "NR-" + k);
   const overseas = Object.keys(data).filter(
-    (k) => !["privacy", "domestic"].includes(k),
+    (k) => !["privacy", "domestic", "ipv4", "ipv6"].includes(k),
   );
   add(
     "global",
@@ -91,7 +118,26 @@ export function generate(data: Catalog, o: Options) {
     target,
   );
   add("direct", data.domestic, "DIRECT");
-  if (o.geo) rules.push("GEOIP,CN,DIRECT,no-resolve");
+  if (o.geo)
+    for (const family of ["ipv4", "ipv6"]) {
+      const id = "nr-cn-" + family;
+      if (o.remote) {
+        providers[id] = {
+          type: "http",
+          behavior: "ipcidr",
+          url: o.remote + "/rules/" + family + ".yaml",
+          interval: 86400,
+          ...(stash ? {} : { path: "./rules/" + id + ".yaml" }),
+        };
+        rules.push("RULE-SET," + id + ",DIRECT,no-resolve");
+      } else
+        for (const prefix of data[family])
+          rules.push(
+            (family === "ipv4" ? "IP-CIDR," : "IP-CIDR6,") +
+              prefix +
+              ",DIRECT,no-resolve",
+          );
+    }
   if (full) rules.push("MATCH," + target);
   const extra: Record<string, unknown> = {};
   if (Object.keys(providers).length) extra["rule-providers"] = providers;
@@ -99,15 +145,20 @@ export function generate(data: Catalog, o: Options) {
   if (o.dns)
     Object.assign(dns, {
       ...(stash
-        ? {}
+        ? { "follow-rule": true }
         : {
             enable: true,
+            "respect-rules": true,
             "enhanced-mode": "fake-ip",
             "default-nameserver": ["223.5.5.5", "119.29.29.29"],
           }),
-      nameserver: ["https://1.1.1.1/dns-query", "https://1.0.0.1/dns-query"],
-      "proxy-server-nameserver": ["223.5.5.5", "119.29.29.29"],
-      "nameserver-policy": { "+.cn": ["223.5.5.5", "119.29.29.29"] },
+      nameserver: doh.map((ip) => "https://" + ip + "/dns-query"),
+      "proxy-server-nameserver": bootstrap,
+      "nameserver-policy": o.remote
+        ? { "rule-set:nr-direct": bootstrap }
+        : Object.fromEntries(
+            data.domestic.map((d) => ["+." + d, bootstrap.slice()]),
+          ),
     });
   if (o.wifi)
     dns["fake-ip-filter"] = ["+.3gppnetwork.org", "+.pub.3gppnetwork.org"];
@@ -117,8 +168,19 @@ export function generate(data: Catalog, o: Options) {
     g: string,
     r: string[],
     e: Record<string, any>,
+    detect: (doc: Record<string, any>) => string,
   ) {
     const groups = c["proxy-groups"];
+    if (g === "" && Array.isArray(groups)) {
+      g = detect(c);
+      if (!g)
+        throw Error(
+          "Network Rules: ambiguous target, choose a group in the configuration assistant",
+        );
+      r = r.map((s) =>
+        s.replace(/,__NR_EXIT__(?=,no-resolve$|$)/, () => "," + g),
+      );
+    }
     if (
       !Array.isArray(groups) ||
       groups.filter((x) => x.name === g).length !== 1
@@ -168,11 +230,13 @@ export function generate(data: Catalog, o: Options) {
     if (e["rule-providers"]) out["rule-providers"] = rp;
     if (e.dns) {
       const d = { ...c.dns, ...e.dns };
-      if (e.dns["nameserver-policy"])
-        d["nameserver-policy"] = {
-          ...c.dns?.["nameserver-policy"],
-          ...e.dns["nameserver-policy"],
-        };
+      if (e.dns["nameserver-policy"]) {
+        delete d.fallback;
+        delete d["fallback-filter"];
+        delete d["proxy-server-nameserver-policy"];
+        delete d["direct-nameserver"];
+        delete d["direct-nameserver-follow-policy"];
+      }
       if (e.dns["fake-ip-filter"]) {
         if (
           c.dns?.["fake-ip-filter-mode"] &&
@@ -195,14 +259,17 @@ export function generate(data: Catalog, o: Options) {
     return {
       file: "main.js",
       body:
+        notice +
         "function main(config) {\n  return (" +
         apply.toString() +
         ")(config," +
-        j(group) +
+        j(o.auto ? "" : group) +
         "," +
         j(rules) +
         "," +
         j(extra) +
+        "," +
+        suggestGroup.toString() +
         ");\n}\n",
     };
   const obj: Record<string, unknown> = full
@@ -239,17 +306,24 @@ export function generate(data: Catalog, o: Options) {
       .map(([k, v]) => {
         if (k !== "dns" || !stash || full) return k + ": " + j(v);
         return (
-          "dns:\n" +
+          (o.dns
+            ? "dns:\n  fallback: [] #!replace\n  proxy-server-nameserver-policy: {} #!replace\n"
+            : "dns:\n") +
           Object.entries(dns)
             .map(([key, value]) => {
+              if (key === "nameserver-policy")
+                return (
+                  "  nameserver-policy: #!replace\n" +
+                  Object.entries(value as Record<string, string[]>)
+                    .map(([d, v]) => "    " + j(d) + ": " + j(v))
+                    .join("\n")
+                );
               if (key === "nameserver" || key === "proxy-server-nameserver")
                 return (
                   "  " +
                   key +
                   ": #!replace\n" +
-                  (value as string[])
-                    .map((item) => "    - " + j(item))
-                    .join("\n")
+                  (value as string[]).map((x) => "    - " + j(x)).join("\n")
                 );
               return "  " + key + ": " + j(value);
             })
@@ -260,5 +334,8 @@ export function generate(data: Catalog, o: Options) {
     "\nrules:\n" +
     rules.map((s) => "  - " + j(s)).join("\n") +
     "\n";
-  return { file: full ? o.client + ".yaml" : "network.stoverride", body };
+  return {
+    file: full ? o.client + ".yaml" : "network.stoverride",
+    body: notice + body,
+  };
 }
