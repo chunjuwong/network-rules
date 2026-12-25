@@ -1,0 +1,59 @@
+import { test, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+import { parse } from "yaml";
+import { platforms, strategies } from "../src/platforms.ts";
+const read = (p: string) => readFileSync("dist/" + p, "utf8");
+const node = {
+  name: "Demo",
+  type: "socks5",
+  server: "example.invalid",
+  port: 1080,
+};
+for (const version of ["managed", "filtered"]) {
+  const script =
+    read("flclash/" + version + ".js") + "\nmain({proxies:[node]})";
+  const doc = runInNewContext(script, { node });
+  const stash = parse(read("stash/" + version + ".stoverride"));
+  test(version + " selectors never attach category rules", () => {
+    expect(strategies.length).toBe(21);
+    expect(Object.keys(platforms).length).toBe(561);
+    const selectors = doc["proxy-groups"];
+    expect(selectors.length).toBe(585);
+    for (const [i, g] of selectors.entries()) {
+      const s = stash["proxy-groups"][i];
+      expect(s.name).toBe(g.name);
+      expect(s["include-all"]).toBe(true);
+      const path =
+        i === 0 ? [] : ["NR-Main", ...(platforms[g.name]?.via ?? [])];
+      expect(s.proxies ?? []).toEqual(path);
+      expect(g.proxies).toEqual([...path, node.name]);
+    }
+    for (const rule of doc.rules)
+      expect(strategies).not.toContain(rule.split(",")[2]);
+    expect(doc.rules.at(-1)).toBe("MATCH,🐟 漏网之鱼");
+    expect(doc.rules.some((r: string) => r.endsWith(",🌍 其他海外服务"))).toBe(
+      true,
+    );
+    expect(() =>
+      runInNewContext(script, { node: { ...node, name: "Google" } }),
+    ).toThrow();
+  });
+  test(version + " longest suffix wins and all products reachable", () => {
+    const rules = doc.rules
+      .filter((s: string) => s.startsWith("DOMAIN-SUFFIX,"))
+      .map((s: string) => s.split(","));
+    const route = (host: string) =>
+      rules.find(
+        ([, d]: string[]) => host === d || host.endsWith("." + d),
+      )?.[2];
+    for (const [name, p] of Object.entries(platforms))
+      for (const d of p.domains) expect(route(d)).toBe(name);
+    for (const d of ["gemini.google.com", "www.youtube.com", "gmail.com"])
+      expect(route(d)).toBe("Google");
+    expect(route("console.aws.amazon.com")).toBe("AWS");
+    expect(route("shop.amazon.com")).toBe("Amazon");
+    expect(route("notgoogle.com")).not.toBe("Google");
+    expect(route("global.cainiao.com")).not.toBe("Cainiao International");
+  });
+}

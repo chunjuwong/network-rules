@@ -1,3 +1,4 @@
+import { platformPolicy } from "./platforms.ts";
 import { parse, stringify } from "yaml";
 import { generate, type Catalog, type Options } from "./engine.ts";
 
@@ -32,10 +33,24 @@ function nodesOnly(c: Record<string, any>, policy: Record<string, any>) {
     new Set(names).size !== names.length
   )
     throw Error("Network Rules: reserved or duplicate node name");
+  const selectors = policy["proxy-groups"];
+  const reserved = new Set(selectors.map((g: any) => g.name));
+  if (names.some((n) => reserved.has(n)))
+    throw Error("Network Rules: node conflicts with selector");
   const main: Record<string, unknown> = { name: "NR-Main", type: "select" };
   if (names.length) main.proxies = names;
   if (providers.length) main.use = providers;
-  const result: Record<string, unknown> = { ...policy, "proxy-groups": [main] };
+  const result: Record<string, unknown> = {
+    ...policy,
+    "proxy-groups": [
+      main,
+      ...selectors.map((g: any) => ({
+        ...g,
+        proxies: [...g.proxies, ...names],
+        ...(providers.length ? { use: providers } : {}),
+      })),
+    ],
+  };
   if (names.length) result.proxies = kept;
   if (providers.length) result["proxy-providers"] = sources;
   return result;
@@ -83,6 +98,7 @@ export function managed(
         ...filter.map((d) => "DOMAIN-SUFFIX," + d + ",REJECT"),
       );
   }
+  doc["proxy-groups"] = platformPolicy(doc, data.domestic, filter);
   const header = options.remote
     ? ""
     : (options.notice || "")
@@ -105,6 +121,7 @@ export function managed(
       ...doc,
       "proxy-groups": [
         { name: "NR-Main", type: "select", "include-all": true },
+        ...doc["proxy-groups"].map((g: any) => ({ ...g, "include-all": true })),
       ],
       "rule-providers": doc["rule-providers"] || {},
       hosts: {},
