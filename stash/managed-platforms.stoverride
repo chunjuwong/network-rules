@@ -1,4 +1,4 @@
-name: Network Rules · 业务版
+name: Network Rules · 业务版带平台
 icon: https://raw.githubusercontent.com/chunjuwong/network-rules/main/docs/stash/managed.png
 desc: 使用订阅节点，替换策略组、规则、DNS 和 hosts。请在 🌐 主代理 手选节点。REJECT 会拒绝连接。
 mode: rule

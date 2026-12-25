@@ -1,5 +1,5 @@
-name: Network Rules · 业务版带地区分组（指定代理集）
-icon: https://raw.githubusercontent.com/chunjuwong/network-rules/main/docs/stash/managed-regions.png
+name: Network Rules · 过滤版带平台和地区（指定代理集）
+icon: https://raw.githubusercontent.com/chunjuwong/network-rules/main/docs/stash/filtered-regions.png
 desc: 在本机填写 HTTPS Clash YAML 地址，更新代理集并手选节点。仅启用这一份。
 mode: rule
 rule-providers: #!replace
@@ -22,6 +22,11 @@ rule-providers: #!replace
     type: http
     behavior: ipcidr
     url: https://raw.githubusercontent.com/chunjuwong/network-rules/beta/rules/ipv6.yaml
+    interval: 86400
+  nr-filter:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/chunjuwong/network-rules/beta/rules/filter.yaml
     interval: 86400
 dns: #!replace
   follow-rule: true
@@ -53,6 +58,7 @@ rules: #!replace
   - IP-CIDR,119.29.29.29/32,DIRECT,no-resolve
   - IP-CIDR,1.1.1.1/32,🌐 主代理,no-resolve
   - IP-CIDR,1.0.0.1/32,🌐 主代理,no-resolve
+  - RULE-SET,nr-filter,REJECT
   - DOMAIN-SUFFIX,tiktokcdn-us.com.edgesuite.net,🎵 平台 | TikTok
   - DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net,🤖 平台 | OpenAI
   - DOMAIN-SUFFIX,northwestregisteredagent.com,🏢 平台 | Northwest Registered Agent
