@@ -1,0 +1,17 @@
+payload:
+  - +.1password.com
+  - +.1password.eu
+  - +.2fas.com
+  - +.auth0.com
+  - +.bitwarden.com
+  - +.canokeys.org
+  - +.challenges.cloudflare.com
+  - +.clerk.accounts.dev
+  - +.clerk.com
+  - +.firebaseapp.com
+  - +.hcaptcha.com
+  - +.okta.com
+  - +.oktacdn.com
+  - +.recaptcha.net
+  - +.token2.com
+  - +.yubico.com

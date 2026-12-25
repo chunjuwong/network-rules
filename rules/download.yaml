@@ -1,0 +1,12 @@
+payload:
+  - +.cdn-lfs.huggingface.co
+  - +.codeload.github.com
+  - +.dl.google.com
+  - +.download.docker.com
+  - +.download.windowsupdate.com
+  - +.objects.githubusercontent.com
+  - +.registry-1.docker.io
+  - +.release-assets.githubusercontent.com
+  - +.steamcontent.com
+  - +.swcdn.apple.com
+  - +.windowsupdate.com

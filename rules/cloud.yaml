@@ -1,0 +1,20 @@
+payload:
+  - +.aws.amazon.com
+  - +.cloudflare.com
+  - +.console.aws.amazon.com
+  - +.digitalocean.com
+  - +.hetzner.com
+  - +.linode.com
+  - +.mongodb.com
+  - +.mongodb.net
+  - +.neon.tech
+  - +.netlify.com
+  - +.oracle.com
+  - +.ovh.com
+  - +.railway.app
+  - +.railway.com
+  - +.render.com
+  - +.supabase.co
+  - +.supabase.com
+  - +.vercel.com
+  - +.vultr.com

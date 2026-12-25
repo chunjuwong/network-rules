@@ -1,0 +1,11 @@
+payload:
+  - +.account.apple.com
+  - +.apple-cloudkit.com
+  - +.appleid.apple.com
+  - +.apps.apple.com
+  - +.developer.apple.com
+  - +.icloud.com
+  - +.idmsa.apple.com
+  - +.me.com
+  - +.music.apple.com
+  - +.tv.apple.com

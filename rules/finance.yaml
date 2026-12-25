@@ -1,0 +1,20 @@
+payload:
+  - +.adyen.com
+  - +.airwallex.com
+  - +.brex.com
+  - +.checkout.com
+  - +.interactivebrokers.com
+  - +.mercury.com
+  - +.paddle.com
+  - +.payoneer.com
+  - +.paypal.com
+  - +.paypalobjects.com
+  - +.pingpongx.com
+  - +.relayfi.com
+  - +.revolut.com
+  - +.stripe.com
+  - +.stripe.network
+  - +.stripeassets.com
+  - +.tradingview.com
+  - +.wise.com
+  - +.worldfirst.com
