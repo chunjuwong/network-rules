@@ -65,7 +65,7 @@ $('traces').innerHTML=cases.map(([s,t],i)=>'<div><span>'+s+'</span><b>'+trace(i=
 function edit(){let n=$('prod').value;$('choice').length=0;groups[n].forEach(v=>opt('choice',v));$('choice').value=chosen[n];show()}
 function reset(){chosen=Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,v[0]]));$('mode').selectedIndex=0;$('prod').value=other;edit()}
 const products=rows.map(r=>r[0]).sort(new Intl.Collator('en',{numeric:true,sensitivity:'base',ignorePunctuation:true}).compare)
-const entries=[main,...Object.values(pol),...products,other,last]
+const entries=[main,...Object.values(pol),other,last,...products]
 entries.concat(Object.keys(groups).filter(n=>!entries.includes(n))).forEach(n=>opt('prod',n))
 $('prod').onchange=edit;$('choice').onchange=()=>{chosen[$('prod').value]=$('choice').value;show()}
 $('defaults').onclick=reset;$('mode').onchange=show

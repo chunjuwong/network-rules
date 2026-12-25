@@ -87,3 +87,56 @@ export function badge(name: string) {
     "</g></svg>";
   return "data:image/svg+xml;base64," + Buffer.from(svg).toString("base64");
 }
+
+// FlClash tabs and the popup menu display only the group name.
+const categorySymbols: Record<string, string> = {
+  综合生态: "🌐",
+  社交与通信: "💬",
+  邮箱与投递: "📧",
+  身份与安全: "🔐",
+  运营商与通信接口: "📡",
+  人工智能与自动化: "🤖",
+  开发与分发: "💻",
+  云计算与托管: "☁️",
+  域名与建站: "🌐",
+  电商与创作者: "🛒",
+  支付与金融: "💳",
+  企业与合规: "🏢",
+  物流与供应链: "📦",
+  营销与客户服务: "📢",
+  办公与文件: "📋",
+  影音: "🎬",
+  游戏: "🎮",
+  新闻与知识: "📚",
+  网络诊断: "🧪",
+  旅行与本地生活: "✈️",
+  自由职业与招聘: "💼",
+};
+const symbols: Record<string, string> = {
+  "1Password": "🔑",
+  Bitwarden: "🔑",
+  Google: "🔎",
+  Apple: "🍎",
+  Microsoft: "🪟",
+  Meta: "💬",
+  TikTok: "🎵",
+  Amazon: "🛒",
+  Telegram: "✈️",
+  GitHub: "🐙",
+  GitLab: "🦊",
+  Docker: "🐳",
+  Spotify: "🎧",
+  Tidal: "🎧",
+  SoundCloud: "🎧",
+  Airbnb: "🏠",
+  Airalo: "📡",
+  Airwallex: "💳",
+  Airtable: "📊",
+  Deno: "🦕",
+  Firefox: "🦊",
+};
+export function tabLabel(name: string, category: string) {
+  const symbol = symbols[name] ?? categorySymbols[category];
+  if (!symbol) throw Error("No symbol for " + name);
+  return symbol + " " + name;
+}

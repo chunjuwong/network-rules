@@ -3,6 +3,13 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { parse } from "yaml";
 import { platforms, strategies } from "../src/platforms.ts";
+const plain = (n: string) =>
+  n?.replace(/^\S+ (?=.+)/u, (prefix) =>
+    /^\p{Extended_Pictographic}/u.test(prefix) &&
+    Object.hasOwn(platforms, n.slice(prefix.length))
+      ? ""
+      : prefix,
+  );
 const read = (p: string) => readFileSync("dist/" + p, "utf8");
 const node = {
   name: "Demo",
@@ -20,9 +27,11 @@ for (const version of ["managed", "filtered"]) {
     expect(Object.keys(platforms).length).toBe(561);
     const selectors = doc["proxy-groups"];
     expect(selectors.length).toBe(585);
-    expect(selectors.map((g: any) => g.name)).toEqual([
+    expect(selectors.map((g: any) => plain(g.name))).toEqual([
       "🌐 主代理",
       ...strategies,
+      "🌍 其他海外服务",
+      "🐟 漏网之鱼",
       ...Object.keys(platforms).sort((a, b) =>
         a.localeCompare(b, "en", {
           numeric: true,
@@ -30,10 +39,8 @@ for (const version of ["managed", "filtered"]) {
           ignorePunctuation: true,
         }),
       ),
-      "🌍 其他海外服务",
-      "🐟 漏网之鱼",
     ]);
-    const names = selectors.slice(22, -2).map((g: any) => g.name);
+    const names = selectors.slice(24).map((g: any) => plain(g.name));
     expect(names.slice(0, 7)).toEqual([
       "1Password",
       "2degrees",
@@ -45,9 +52,13 @@ for (const version of ["managed", "filtered"]) {
     ]);
     expect(names.indexOf("GitHub")).toBeLessThan(names.indexOf("Google"));
     expect(names.indexOf("OpenAI")).toBeLessThan(names.indexOf("xAI"));
-    for (const group of selectors.filter((g: any) =>
-      Object.hasOwn(platforms, g.name),
-    )) {
+    expect(selectors.slice(24, 27).map((g: any) => g.name)).toEqual([
+      "🔑 1Password",
+      "📡 2degrees",
+      "🔐 2FAS",
+    ]);
+    for (const group of selectors.slice(24)) {
+      expect(group.name).toMatch(/^\p{Extended_Pictographic}\S* /u);
       expect(group.icon).toMatch(/^data:image\/svg\+xml;base64,/);
       const svg = Buffer.from(group.icon.split(",")[1], "base64").toString();
       expect(svg).toContain("<path");
@@ -55,10 +66,10 @@ for (const version of ["managed", "filtered"]) {
     }
     for (const [i, g] of selectors.entries()) {
       const s = stash["proxy-groups"][i];
-      expect(s.name).toBe(g.name);
+      expect(s.name).toBe(plain(g.name));
       expect(s["include-all"]).toBe(true);
       const path =
-        i === 0 ? [] : ["🌐 主代理", ...(platforms[g.name]?.via ?? [])];
+        i === 0 ? [] : ["🌐 主代理", ...(platforms[s.name]?.via ?? [])];
       expect(s.proxies ?? []).toEqual(path);
       expect(g.proxies).toEqual([...path, node.name]);
     }
@@ -69,7 +80,7 @@ for (const version of ["managed", "filtered"]) {
       true,
     );
     expect(() =>
-      runInNewContext(script, { node: { ...node, name: "Google" } }),
+      runInNewContext(script, { node: { ...node, name: "🔎 Google" } }),
     ).toThrow();
   });
   test(version + " longest suffix wins and all products reachable", () => {
@@ -81,12 +92,17 @@ for (const version of ["managed", "filtered"]) {
         ([, d]: string[]) => host === d || host.endsWith("." + d),
       )?.[2];
     for (const [name, p] of Object.entries(platforms))
-      for (const d of p.domains) expect(route(d)).toBe(name);
+      for (const d of p.domains)
+        expect(route(d)).toBe(
+          doc["proxy-groups"][
+            stash["proxy-groups"].findIndex((g: any) => g.name === name)
+          ].name,
+        );
     for (const d of ["gemini.google.com", "www.youtube.com", "gmail.com"])
-      expect(route(d)).toBe("Google");
-    expect(route("console.aws.amazon.com")).toBe("AWS");
-    expect(route("shop.amazon.com")).toBe("Amazon");
-    expect(route("notgoogle.com")).not.toBe("Google");
+      expect(route(d)).toBe("🔎 Google");
+    expect(route("console.aws.amazon.com")).toBe("☁️ AWS");
+    expect(route("shop.amazon.com")).toBe("🛒 Amazon");
+    expect(route("notgoogle.com")).not.toBe("🔎 Google");
     expect(route("global.cainiao.com")).not.toBe("Cainiao International");
   });
 }

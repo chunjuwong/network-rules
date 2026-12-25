@@ -6,7 +6,7 @@
 <rect width="1200" height="280" rx="22" fill="url(#bg)"/>
 <rect x="580" width="620" height="280" fill="url(#dot)"/>
 <g font-family="system-ui,sans-serif">
-<text x="60" y="67" font-size="16" font-weight="600" letter-spacing="4" fill="#6ce9d4">NETWORK LAB　 /　 BETA 06</text>
+<text x="60" y="67" font-size="16" font-weight="600" letter-spacing="4" fill="#6ce9d4">NETWORK LAB　 /　 BETA 07</text>
 <text x="56" y="156" font-weight="700" font-size="76" letter-spacing="-3" fill="#f5fafe">Network Rules</text>
 <text x="60" y="215" font-size="24" letter-spacing="2" fill="#b5d4e3">一个主出口，按需为每个平台选择节点</text>
 </g>
