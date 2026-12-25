@@ -1,0 +1,21 @@
+{
+  "name": "network-rules",
+  "private": true,
+  "version": "1.0.0-beta.1",
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "build": "node src/build.ts",
+    "test": "vitest run",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "prettier": "3.10.3",
+    "rolldown": "1.6.0",
+    "typescript": "7.1.2",
+    "valibot": "1.6.0",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  }
+}

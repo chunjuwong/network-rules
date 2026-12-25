@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Network Rules · 配置助手</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f3;color:#102e31;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:860px;margin:4vh auto;padding:20px}header{display:flex;align-items:center;gap:12px;font-weight:700}strong{letter-spacing:1px}header span{margin-left:auto;font-size:13px;color:#066c61}svg{width:36px}h1{margin:28px 0 0;font-size:clamp(26px,5vw,38px);letter-spacing:-1px}p{margin:6px 0 20px;color:#446163;font-size:14px}section{background:white;padding:clamp(16px,4vw,32px);border-radius:18px;border:1px solid #dbe6e4;margin:20px 0}.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:block;font-weight:600;font-size:14px}input:not([type=checkbox]),select,button{width:100%;padding:13px;border-radius:9px;border:1px solid #b4ccc8;background:white;color:inherit;font:inherit;margin:6px 0 16px}summary,button,select{cursor:pointer}summary{font-size:14px;font-weight:600;color:#086c61}details label{margin:12px 0}input{accent-color:#087864}button{background:#006a5c;color:white;font-weight:bold;border:0;margin:18px 0 0}button:hover{background:#004f47}#error{color:#a13316}#help{white-space:pre-line;margin:0}small{font-size:13px;color:#496868}a{color:#05665e;overflow-wrap:anywhere}[hidden]{display:none!important}@media(max-width:530px){.row{grid-template-columns:1fr;gap:0}main{margin:0 auto}}
+</style>
+<main><header><svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#006a5c"/><path stroke="#bcf3d7" stroke-width="3" d="M9 29V11l22 18V11"/><circle cx="9" cy="11" r="4" fill="white"/><circle cx="31" cy="29" r="4" fill="white"/></svg><strong>Network Rules</strong><span>Beta · 本地生成</span></header>
+<h1>为你的客户端生成配置</h1><p id="count"></p>
+<section><div class="row"><label>客户端<select id="client"><option value="stash">Stash</option><option value="flclash">FlClash</option></select></label>
+<label>接入方式<select id="mode"><option value="overlay">增强现有订阅</option><option value="profile">独立主配置</option></select></label></div>
+<div id="groupBox"><label>现有主出口策略组全名<input id="group" list="groups" placeholder="例如 🚀 节点选择" autocomplete="off" spellcheck="false"></label><datalist id="groups"></datalist></div>
+<label id="urlBox" hidden>节点订阅地址 · 仅限 HTTPS Clash YAML<input id="url" type="password" autocomplete="off" placeholder="https://…"></label>
+<p id="note"></p>
+<details><summary>可选设置 · 默认全部关闭</summary>
+<label id="advBox"><input id="advanced" type="checkbox"> AI、媒体、下载分组，默认跟随主出口</label>
+<label><input id="privacy" type="checkbox"> 拦截精选广告与遥测域名，可能影响营销统计</label>
+<label><input id="dns" type="checkbox"> Cloudflare DoH，节点与 .cn 使用国内 DNS</label>
+<small>需能直达上游，不保证 DNS 与业务同出口。启用后将更改原解析设置。</small>
+<label><input id="wifi" type="checkbox"> Wi-Fi Calling 实验项，3GPP 域名排除 Fake-IP</label>
+<label><input id="geo" type="checkbox"> 依赖本机 GeoIP 库，对已有中国 IP 直连</label>
+<label id="remoteBox"><input id="remote" type="checkbox"> 通过 GitHub 每日检查规则更新</label></details>
+<button id="save">下载配置</button><div id="error" role="alert"></div></section>
+<h3>安装与撤销</h3><p id="help"></p>
+<section><label>检查域名分流<input id="host" placeholder="例如 api.openai.com" spellcheck="false"></label><output id="result">只模拟内置域名规则，不含原订阅、IP 与实际网络。</output></section>
+<section><details><summary>从本地配置读取策略组 · 比较当前订阅与候选订阅</summary>
+<p>供更换节点供应商时使用。仅解析本地 Clash YAML，不访问订阅链接。读取后可回到上方输入框选择策略组。只统计静态节点，倍率按名称估算。</p>
+<label>当前订阅（本地 YAML）<input type="file" id="current" accept=".yaml,.yml"></label><p id="currentInfo"></p>
+<label>候选订阅（换供应商时可选）<input type="file" id="replacement" accept=".yaml,.yml"></label><p id="replacementInfo"></p>
+<output id="comparison"></output></details></section>
+<small>本页不发送或持久保存输入。请在可信设备打开，勿分享含订阅地址的文件。请先保留原配置，再切换测试。</small><div id="links"></div></main>
+<script>
+/*ENGINE*/
+const data=/*DATA*/,base=/*BASE*/,el=id=>document.getElementById(id),on=id=>el(id).checked
+const options=()=>({client:el("client").value,mode:el("mode").value,group:el("group").value,url:el("url").value.trim(),dns:on("dns"),privacy:on("privacy"),advanced:on("advanced"),wifi:on("wifi"),geo:on("geo"),remote:on("remote")?base:""})
+el("count").textContent=Object.values(data).flat().length+" 条域名记录，含可选项 · 可离线生成，无需上传订阅"
+function refresh(){
+ const o=options(),full=o.mode==="profile",stash=o.client==="stash"
+ el("urlBox").hidden=el("advBox").hidden=!full
+ el("groupBox").hidden=full
+ el("remoteBox").hidden=!base
+ el("note").textContent=full?"请使用提供 proxies 列表的订阅。文件含私人链接，请勿上传。未匹配流量走 NR-Main，国内未收录域名也可能走代理。":"请从客户端复制策略组名。新增规则优先于多数原有规则，未命中时沿用原配置。"
+ el("help").textContent=(full?"将 YAML 作为新本地配置导入，刷新 nodes，在 NR-Main 中选择节点。更换供应商时重新生成。":stash?"将 .stoverride 导入 Stash 覆写并启用，核对主出口参数。不要与同类覆写重复启用。":"在 FlClash 脚本管理中新建本地脚本，粘贴 main.js 全文，关联到原订阅并检查预览。保持规则模式。")+"\n先测国内站点、海外站点与局域网。异常时"+(full?"切回原配置。":"停用本次增强并重新加载订阅。")
+ el("save").textContent="下载 "+(full?o.client+".yaml":stash?"network.stoverride":"main.js")
+ el("error").textContent=""
+ const h=el("host").value.trim().toLowerCase().replace(/\.$/,"")
+ if(!h){el("result").textContent="仅模拟内置域名规则，不含原订阅、IP 与实际网络。";return}
+ const keys=["privacy","ai","media","download",...Object.keys(data)]
+ const k=keys.find(k=>(k!=="privacy"||o.privacy)&&data[k].some(d=>h===d||h.endsWith("."+d)))
+ el("result").textContent=!/^[a-z0-9.-]+$/.test(h)?"请只输入域名":h==="local"||h.endsWith(".local")||h==="localhost"||h.endsWith(".localhost")||h==="home.arpa"||h.endsWith(".home.arpa")?"局域网 · 直连":!k?full?"未收录 · NR-Main":"未收录 · 沿用原配置":k+" · "+(k==="privacy"?"拒绝":k==="domestic"?"直连":full&&o.advanced&&["ai","media","download"].includes(k)?"NR-"+k:"主出口")
+}
+document.addEventListener("input",refresh)
+el("save").onclick=()=>{try{const r=generate(data,options()),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([r.body],{type:"text/plain;charset=utf-8"}));a.download=r.file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);el("url").value="";el("error").textContent=""}catch(e){el("error").textContent=e.message}}
+if(base)for(const f of ["stash/network.stoverride","flclash/main.js","manifest.json"]){const a=document.createElement("a");a.href=base+"/"+f;a.textContent=f;el("links").append(a,document.createElement("br"))}
+refresh()
+</script></html>
