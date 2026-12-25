@@ -9,22 +9,26 @@ const main = "🌐 主代理";
 export const strategies = [
   ...new Set(Object.values(platforms).flatMap((x) => x.via)),
 ];
+// Display order only. Keep classification priority and default selections intact.
+const collator = new Intl.Collator("en", {
+  numeric: true,
+  sensitivity: "base",
+  ignorePunctuation: true,
+});
+export const productNames = Object.keys(platforms).sort(collator.compare);
 export function platformPolicy(
   doc: Record<string, any>,
   domestic: string[],
   filter: string[],
 ) {
   const owners = new Map<string, string>();
-  const groups = [
-    ...strategies,
-    ...Object.keys(platforms),
-    overseas,
-    unknown,
-  ].map((name) => ({
-    name,
-    type: "select",
-    proxies: [main, ...(platforms[name]?.via ?? [])],
-  }));
+  const groups = [...strategies, ...productNames, overseas, unknown].map(
+    (name) => ({
+      name,
+      type: "select",
+      proxies: [main, ...(platforms[name]?.via ?? [])],
+    }),
+  );
   if (new Set([main, ...groups.map((g) => g.name)]).size !== groups.length + 1)
     throw Error("Duplicate selector");
   for (const [product, { domains, via }] of Object.entries(platforms)) {

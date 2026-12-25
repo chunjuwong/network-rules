@@ -128,3 +128,24 @@ test("filter has no intersection with business domains", () => {
     ),
   );
 });
+
+test("FlClash README links decode to display labels and duplicate exactly the legacy scripts", () => {
+  const readme = readFileSync("README.md", "utf8");
+  for (const [name, label] of [
+    ["managed", "业务版"],
+    ["filtered", "过滤版"],
+  ]) {
+    const path = "flclash/Network Rules · " + label + ".js";
+    const url =
+      "https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/" +
+      encodeURIComponent(path.split("/")[1]);
+    expect(readme).toContain("(" + url + ")");
+    expect(
+      decodeURIComponent(new URL(url).pathname.split("/").at(-1)!).slice(0, -3),
+    ).toBe("Network Rules · " + label);
+    expect(read(path)).toEqual(read("flclash/" + name + ".js"));
+    expect(manifest.files[path]).toEqual(
+      manifest.files["flclash/" + name + ".js"],
+    );
+  }
+});

@@ -157,10 +157,16 @@ for (const client of ["stash", "flclash"] as const)
     const filename =
       (enabled ? "filtered" : "managed") +
       (client === "stash" ? ".stoverride" : ".js");
-    put(
-      client + "/" + filename,
-      managed(data, { ...opts, client }, filter, enabled),
-    );
+    const body = managed(data, { ...opts, client }, filter, enabled);
+    put(client + "/" + filename, body);
+    // FlClash uses the decoded URL filename as the initial script label.
+    if (client === "flclash")
+      put(
+        enabled
+          ? "flclash/Network Rules · 过滤版.js"
+          : "flclash/Network Rules · 业务版.js",
+        body,
+      );
   }
 for (const client of ["stash", "flclash"] as const)
   for (const mode of ["overlay", "profile"] as const) {

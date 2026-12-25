@@ -62,3 +62,7 @@ Beta 5 托管入口可对[已收录的平台](platforms.md)选节点或共享策
 ### 为什么没有官方 Logo 或国家组？
 
 FlClash 在可核实使用条件时采用官方图标，其他平台采用自绘徽标。详见[图标来源与适用范围](icons.md)。未引入外部字体或远程图标请求。Stash 继续显示平台名称。国家组保持独立，不包含在这两个入口中。固定标签 v0.0.1 仍保留旧组名和旧顺序。更新到 Beta 后请重新核对主组选项。
+
+### 为什么脚本仍叫 managed 或 filtered？
+
+FlClash 首次导入时读取 [URL 最后一段](https://github.com/concord-net/FlClash/blob/v0.9.7/lib/common/string.dart)，去掉 .js 后[生成本地名称](https://github.com/concord-net/FlClash/blob/v0.9.7/lib/views/config/scripts.dart)。刷新远程内容不会改写已保存名称。旧链接继续提供同样的脚本。要使用新名称，请从[安装表](../README.md#安装)重新导入对应的远程脚本，切换订阅扩展关联并应用。相同名称重复导入时客户端可能附加编号。
