@@ -1,5 +1,5 @@
 name: Network Rules · 托管
-desc: 使用订阅节点，替换策略组、规则、DNS 和 hosts。请检查 NR-Main 已选中有效节点。
+desc: 使用订阅节点，替换策略组、规则、DNS 和 hosts。请检查 🌐 主代理 已选中有效节点。
 mode: rule
 rule-providers: #!replace
   nr-global:
@@ -50,8 +50,8 @@ rules: #!replace
   - IP-CIDR6,ff00::/8,DIRECT,no-resolve
   - IP-CIDR,223.5.5.5/32,DIRECT,no-resolve
   - IP-CIDR,119.29.29.29/32,DIRECT,no-resolve
-  - IP-CIDR,1.1.1.1/32,NR-Main,no-resolve
-  - IP-CIDR,1.0.0.1/32,NR-Main,no-resolve
+  - IP-CIDR,1.1.1.1/32,🌐 主代理,no-resolve
+  - IP-CIDR,1.0.0.1/32,🌐 主代理,no-resolve
   - DOMAIN-SUFFIX,tiktokcdn-us.com.edgesuite.net,TikTok
   - DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net,OpenAI
   - DOMAIN-SUFFIX,northwestregisteredagent.com,Northwest Registered Agent
@@ -879,3311 +879,1325 @@ rules: #!replace
   - RULE-SET,nr-cn-ipv6,DIRECT,no-resolve
   - MATCH,🐟 漏网之鱼
 proxy-groups: #!replace
-  - name: NR-Main
+  - name: 🌐 主代理
     type: select
-    include-all: true
-  - name: 🌍 其他海外服务
-    type: select
-    proxies:
-      - NR-Main
-    include-all: true
-  - name: 🐟 漏网之鱼
-    type: select
-    proxies:
-      - NR-Main
     include-all: true
   - name: 🤖 人工智能
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
     include-all: true
   - name: 📧 邮件服务
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
     include-all: true
   - name: 📢 广告营销
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
     include-all: true
   - name: ☁️ 云计算
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
     include-all: true
   - name: 🎬 流媒体
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
     include-all: true
   - name: 📋 办公协作
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
     include-all: true
   - name: 📡 海外通信
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
     include-all: true
   - name: 💬 即时通信
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
     include-all: true
   - name: 💻 软件开发
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
     include-all: true
   - name: 🌍 域名建站
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
     include-all: true
   - name: 📚 新闻知识
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
     include-all: true
   - name: 📥 下载加速
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
     include-all: true
   - name: 🔐 身份安全
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
     include-all: true
   - name: 📱 社交平台
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
     include-all: true
   - name: ✈️ 旅行出行
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
     include-all: true
   - name: 💳 金融支付
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
     include-all: true
   - name: 🎮 游戏娱乐
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
     include-all: true
   - name: 🛒 跨境电商
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
     include-all: true
   - name: 🚚 物流供应链
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
     include-all: true
   - name: 🏢 企业服务
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
     include-all: true
   - name: 🧪 网络诊断
     type: select
     proxies:
-      - NR-Main
-    include-all: true
-  - name: Google
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 📧 邮件服务
-      - 📢 广告营销
-      - ☁️ 云计算
-      - 🎬 流媒体
-      - 📋 办公协作
-      - 📡 海外通信
-      - 💬 即时通信
-      - 💻 软件开发
-      - 🌍 域名建站
-      - 📚 新闻知识
-      - 📥 下载加速
-      - 🔐 身份安全
-      - 📱 社交平台
-      - ✈️ 旅行出行
-    include-all: true
-  - name: Apple
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 📧 邮件服务
-      - 🎬 流媒体
-      - 💬 即时通信
-      - 🤖 人工智能
-      - 💻 软件开发
-      - 📥 下载加速
-      - 🔐 身份安全
-      - 💳 金融支付
-    include-all: true
-  - name: Microsoft
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 📧 邮件服务
-      - ☁️ 云计算
-      - 🤖 人工智能
-      - 💻 软件开发
-      - 💬 即时通信
-      - 🎮 游戏娱乐
-      - 📥 下载加速
-      - 🔐 身份安全
-      - 🌍 域名建站
-      - 📚 新闻知识
-    include-all: true
-  - name: Meta
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-      - 💬 即时通信
-      - 📢 广告营销
-      - 🛒 跨境电商
-    include-all: true
-  - name: TikTok
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-      - 📢 广告营销
-      - 🛒 跨境电商
-      - 🎬 流媒体
-    include-all: true
-  - name: Amazon
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-      - 📢 广告营销
-      - 🎬 流媒体
-      - 📚 新闻知识
-      - 🚚 物流供应链
-      - 💳 金融支付
-    include-all: true
-  - name: X
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-      - 📢 广告营销
-    include-all: true
-  - name: Snapchat
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-      - 📢 广告营销
-      - 💬 即时通信
-    include-all: true
-  - name: Lemon8
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-    include-all: true
-  - name: Bluesky
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-    include-all: true
-  - name: Tumblr
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-    include-all: true
-  - name: Mastodon
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-    include-all: true
-  - name: CapCut
-    type: select
-    proxies:
-      - NR-Main
-      - 🎬 流媒体
-      - 📱 社交平台
-      - 📥 下载加速
-    include-all: true
-  - name: Reddit
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-      - 📚 新闻知识
-      - 📢 广告营销
-    include-all: true
-  - name: Quora
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-      - 📚 新闻知识
-    include-all: true
-  - name: Pinterest
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-      - 📢 广告营销
-    include-all: true
-  - name: LinkedIn
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-      - 📢 广告营销
-      - 🏢 企业服务
-    include-all: true
-  - name: Telegram
-    type: select
-    proxies:
-      - NR-Main
-      - 💬 即时通信
-      - 📱 社交平台
-    include-all: true
-  - name: Discord
-    type: select
-    proxies:
-      - NR-Main
-      - 💬 即时通信
-      - 📱 社交平台
-    include-all: true
-  - name: LINE
-    type: select
-    proxies:
-      - NR-Main
-      - 💬 即时通信
-      - 📱 社交平台
-    include-all: true
-  - name: KakaoTalk
-    type: select
-    proxies:
-      - NR-Main
-      - 💬 即时通信
-      - 📱 社交平台
-    include-all: true
-  - name: Viber
-    type: select
-    proxies:
-      - NR-Main
-      - 💬 即时通信
-    include-all: true
-  - name: Signal
-    type: select
-    proxies:
-      - NR-Main
-      - 💬 即时通信
-    include-all: true
-  - name: Zoom
-    type: select
-    proxies:
-      - NR-Main
-      - 💬 即时通信
-      - 📋 办公协作
-      - 🤖 人工智能
-    include-all: true
-  - name: Proton
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 📋 办公协作
-      - 🔐 身份安全
-    include-all: true
-  - name: Zoho
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 📋 办公协作
-      - 🏢 企业服务
-    include-all: true
-  - name: Yandex
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 📋 办公协作
-    include-all: true
-  - name: Tuta
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 🔐 身份安全
-    include-all: true
-  - name: Yahoo
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-    include-all: true
-  - name: AOL
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-    include-all: true
-  - name: Fastmail
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-    include-all: true
-  - name: GMX
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-    include-all: true
-  - name: Mail.com
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-    include-all: true
-  - name: Mailbox.org
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-    include-all: true
-  - name: Posteo
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-    include-all: true
-  - name: StartMail
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-    include-all: true
-  - name: Runbox
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-    include-all: true
-  - name: Disroot
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-    include-all: true
-  - name: Mailfence
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-    include-all: true
-  - name: Hushmail
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-    include-all: true
-  - name: HEY
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-    include-all: true
-  - name: Naver
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-    include-all: true
-  - name: Daum
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-    include-all: true
-  - name: Mail.ru
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-    include-all: true
-  - name: Rambler
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-    include-all: true
-  - name: Titan
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 🏢 企业服务
-    include-all: true
-  - name: Migadu
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 🏢 企业服务
-    include-all: true
-  - name: Purelymail
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 🏢 企业服务
-    include-all: true
-  - name: MXroute
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 🏢 企业服务
-    include-all: true
-  - name: SimpleLogin
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 🔐 身份安全
-    include-all: true
-  - name: Addy.io
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 🔐 身份安全
-    include-all: true
-  - name: Firefox Relay
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 🔐 身份安全
-    include-all: true
-  - name: DuckDuckGo Email
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 🔐 身份安全
-    include-all: true
-  - name: ImprovMX
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 💻 软件开发
-    include-all: true
-  - name: Forward Email
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 💻 软件开发
-    include-all: true
-  - name: Resend
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 💻 软件开发
-    include-all: true
-  - name: Postmark
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 💻 软件开发
-    include-all: true
-  - name: Mailgun
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 💻 软件开发
-    include-all: true
-  - name: Brevo
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 📢 广告营销
-      - 🛒 跨境电商
-    include-all: true
-  - name: Mailchimp
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 📢 广告营销
-      - 🛒 跨境电商
-    include-all: true
-  - name: Klaviyo
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 📢 广告营销
-      - 🛒 跨境电商
-    include-all: true
-  - name: Auth0
-    type: select
-    proxies:
-      - NR-Main
-      - 🔐 身份安全
-      - 💻 软件开发
-    include-all: true
-  - name: Okta
-    type: select
-    proxies:
-      - NR-Main
-      - 🔐 身份安全
-      - 💻 软件开发
-    include-all: true
-  - name: Clerk
-    type: select
-    proxies:
-      - NR-Main
-      - 🔐 身份安全
-      - 💻 软件开发
-    include-all: true
-  - name: hCaptcha
-    type: select
-    proxies:
-      - NR-Main
-      - 🔐 身份安全
-      - 💻 软件开发
-    include-all: true
-  - name: Bitwarden
-    type: select
-    proxies:
-      - NR-Main
-      - 🔐 身份安全
+      - 🌐 主代理
     include-all: true
   - name: 1Password
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 🔐 身份安全
+    include-all: true
+  - name: 2degrees
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📡 海外通信
     include-all: true
   - name: 2FAS
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 🔐 身份安全
     include-all: true
-  - name: Yubico
+  - name: 2K
     type: select
     proxies:
-      - NR-Main
-      - 🔐 身份安全
-    include-all: true
-  - name: Token2
-    type: select
-    proxies:
-      - NR-Main
-      - 🔐 身份安全
-    include-all: true
-  - name: CanoKey
-    type: select
-    proxies:
-      - NR-Main
-      - 🔐 身份安全
-    include-all: true
-  - name: One NZ
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: Tello
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: Skinny
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: Spark
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: CSL
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
+      - 🌐 主代理
+      - 🎮 游戏娱乐
+      - 📥 下载加速
     include-all: true
   - name: 3HK
     type: select
     proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: T-Mobile
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: AT&T
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: Verizon
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: Ultra Mobile
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: US Mobile
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: Saily
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: Airalo
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-      - ✈️ 旅行出行
-    include-all: true
-  - name: Ubigi
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: Nomad
-    type: select
-    proxies:
-      - NR-Main
+      - 🌐 主代理
       - 📡 海外通信
     include-all: true
   - name: 9eSIM
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 📡 海外通信
-    include-all: true
-  - name: Telnyx
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-      - 💻 软件开发
-    include-all: true
-  - name: Twilio
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-      - 💻 软件开发
-      - 📧 邮件服务
-    include-all: true
-  - name: OpenAI
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-    include-all: true
-  - name: Anthropic
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-    include-all: true
-  - name: xAI
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-    include-all: true
-  - name: Perplexity
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 📚 新闻知识
-    include-all: true
-  - name: Poe
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 📱 社交平台
-    include-all: true
-  - name: OpenRouter
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-    include-all: true
-  - name: Groq
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-    include-all: true
-  - name: Together AI
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-    include-all: true
-  - name: Replicate
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-    include-all: true
-  - name: Cursor
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-    include-all: true
-  - name: Windsurf
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-    include-all: true
-  - name: Stability AI
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-    include-all: true
-  - name: Dify
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-    include-all: true
-  - name: Hugging Face
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: Midjourney
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 🎬 流媒体
-    include-all: true
-  - name: Runway
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 🎬 流媒体
-    include-all: true
-  - name: ElevenLabs
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 🎬 流媒体
-    include-all: true
-  - name: Suno
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 🎬 流媒体
-    include-all: true
-  - name: Ollama
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: LM Studio
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: n8n
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 💻 软件开发
-      - 🤖 人工智能
-    include-all: true
-  - name: Zapier
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 💻 软件开发
-      - 🤖 人工智能
-    include-all: true
-  - name: Make
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 💻 软件开发
-      - 🤖 人工智能
-    include-all: true
-  - name: GitHub
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-      - 🤖 人工智能
-    include-all: true
-  - name: GitLab
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: Bitbucket
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: npm
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: pnpm
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: Yarn
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: Node.js
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: Bun
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: Deno
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: PyPI
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: Conda
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: Go Modules
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: Maven
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: Gradle
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: Homebrew
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: Kubernetes
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: JetBrains
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: Zed
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: Rust
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: Docker
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - ☁️ 云计算
-      - 📥 下载加速
-    include-all: true
-  - name: AWS
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-      - 🌍 域名建站
-      - 📧 邮件服务
-      - 🤖 人工智能
-    include-all: true
-  - name: Cloudflare
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-      - 🌍 域名建站
-      - 🔐 身份安全
-      - 📧 邮件服务
-      - 🤖 人工智能
-    include-all: true
-  - name: Oracle Cloud
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-    include-all: true
-  - name: DigitalOcean
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-    include-all: true
-  - name: Vultr
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-    include-all: true
-  - name: Hetzner
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-    include-all: true
-  - name: Linode
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-    include-all: true
-  - name: OVH
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-    include-all: true
-  - name: Railway
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-    include-all: true
-  - name: Render
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-    include-all: true
-  - name: Neon
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-    include-all: true
-  - name: MongoDB Atlas
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-    include-all: true
-  - name: Vercel
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-      - 🌍 域名建站
-      - 🤖 人工智能
-    include-all: true
-  - name: Netlify
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-      - 🌍 域名建站
-    include-all: true
-  - name: Supabase
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-      - 🔐 身份安全
-    include-all: true
-  - name: Namecheap
-    type: select
-    proxies:
-      - NR-Main
-      - 🌍 域名建站
-      - 📧 邮件服务
-    include-all: true
-  - name: GoDaddy
-    type: select
-    proxies:
-      - NR-Main
-      - 🌍 域名建站
-    include-all: true
-  - name: Dynadot
-    type: select
-    proxies:
-      - NR-Main
-      - 🌍 域名建站
-    include-all: true
-  - name: Porkbun
-    type: select
-    proxies:
-      - NR-Main
-      - 🌍 域名建站
-    include-all: true
-  - name: NameSilo
-    type: select
-    proxies:
-      - NR-Main
-      - 🌍 域名建站
-    include-all: true
-  - name: Spaceship
-    type: select
-    proxies:
-      - NR-Main
-      - 🌍 域名建站
-    include-all: true
-  - name: ICANN
-    type: select
-    proxies:
-      - NR-Main
-      - 🌍 域名建站
-    include-all: true
-  - name: Let's Encrypt
-    type: select
-    proxies:
-      - NR-Main
-      - 🌍 域名建站
-      - 🔐 身份安全
-      - 💻 软件开发
-    include-all: true
-  - name: ZeroSSL
-    type: select
-    proxies:
-      - NR-Main
-      - 🌍 域名建站
-      - 🔐 身份安全
-      - 💻 软件开发
-    include-all: true
-  - name: WordPress
-    type: select
-    proxies:
-      - NR-Main
-      - 🌍 域名建站
-      - 📋 办公协作
-    include-all: true
-  - name: Webflow
-    type: select
-    proxies:
-      - NR-Main
-      - 🌍 域名建站
-      - 📋 办公协作
-    include-all: true
-  - name: Framer
-    type: select
-    proxies:
-      - NR-Main
-      - 🌍 域名建站
-      - 📋 办公协作
-    include-all: true
-  - name: Wix
-    type: select
-    proxies:
-      - NR-Main
-      - 🌍 域名建站
-      - 📋 办公协作
-    include-all: true
-  - name: Shopify
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-      - 🌍 域名建站
-      - 💳 金融支付
-    include-all: true
-  - name: WooCommerce
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-      - 🌍 域名建站
-    include-all: true
-  - name: BigCommerce
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-      - 🌍 域名建站
-    include-all: true
-  - name: Shopline
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-      - 🌍 域名建站
-    include-all: true
-  - name: Shoplazza
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-      - 🌍 域名建站
-    include-all: true
-  - name: eBay
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-    include-all: true
-  - name: Etsy
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-    include-all: true
-  - name: Walmart
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-    include-all: true
-  - name: Temu
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-    include-all: true
-  - name: SHEIN
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-    include-all: true
-  - name: AliExpress
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-    include-all: true
-  - name: Shopee
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-    include-all: true
-  - name: Lazada
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-    include-all: true
-  - name: Alibaba
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-    include-all: true
-  - name: CJdropshipping
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-      - 🚚 物流供应链
-    include-all: true
-  - name: DSers
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-      - 🚚 物流供应链
-    include-all: true
-  - name: Spocket
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-      - 🚚 物流供应链
-    include-all: true
-  - name: Printful
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-      - 🚚 物流供应链
-    include-all: true
-  - name: Printify
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-      - 🚚 物流供应链
-    include-all: true
-  - name: Gumroad
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-      - 📱 社交平台
-    include-all: true
-  - name: Patreon
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-      - 📱 社交平台
-    include-all: true
-  - name: PayPal
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-      - 🛒 跨境电商
-    include-all: true
-  - name: Stripe
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-      - 🛒 跨境电商
-      - 🏢 企业服务
-      - 💻 软件开发
-    include-all: true
-  - name: Payoneer
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-      - 🛒 跨境电商
-      - 🏢 企业服务
-      - 💻 软件开发
-    include-all: true
-  - name: Airwallex
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-      - 🛒 跨境电商
-      - 🏢 企业服务
-      - 💻 软件开发
-    include-all: true
-  - name: Paddle
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-      - 🛒 跨境电商
-      - 🏢 企业服务
-      - 💻 软件开发
-    include-all: true
-  - name: Adyen
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-      - 🛒 跨境电商
-      - 🏢 企业服务
-      - 💻 软件开发
-    include-all: true
-  - name: Checkout.com
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-      - 🛒 跨境电商
-      - 🏢 企业服务
-      - 💻 软件开发
-    include-all: true
-  - name: WorldFirst
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-      - 🛒 跨境电商
-      - 🏢 企业服务
-      - 💻 软件开发
-    include-all: true
-  - name: PingPong
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-      - 🛒 跨境电商
-      - 🏢 企业服务
-      - 💻 软件开发
-    include-all: true
-  - name: Wise
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-    include-all: true
-  - name: Revolut
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-    include-all: true
-  - name: IBKR
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-    include-all: true
-  - name: TradingView
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-    include-all: true
-  - name: Mercury
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-      - 🏢 企业服务
-    include-all: true
-  - name: Relay
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-      - 🏢 企业服务
-    include-all: true
-  - name: Brex
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-      - 🏢 企业服务
-    include-all: true
-  - name: Northwest Registered Agent
-    type: select
-    proxies:
-      - NR-Main
-      - 🏢 企业服务
-    include-all: true
-  - name: Firstbase
-    type: select
-    proxies:
-      - NR-Main
-      - 🏢 企业服务
-    include-all: true
-  - name: Doola
-    type: select
-    proxies:
-      - NR-Main
-      - 🏢 企业服务
-    include-all: true
-  - name: LegalZoom
-    type: select
-    proxies:
-      - NR-Main
-      - 🏢 企业服务
-    include-all: true
-  - name: Bizee
-    type: select
-    proxies:
-      - NR-Main
-      - 🏢 企业服务
-    include-all: true
-  - name: IRS
-    type: select
-    proxies:
-      - NR-Main
-      - 🏢 企业服务
-    include-all: true
-  - name: QuickBooks
-    type: select
-    proxies:
-      - NR-Main
-      - 🏢 企业服务
-      - 💳 金融支付
-      - 📋 办公协作
-    include-all: true
-  - name: Xero
-    type: select
-    proxies:
-      - NR-Main
-      - 🏢 企业服务
-      - 💳 金融支付
-      - 📋 办公协作
-    include-all: true
-  - name: DocuSign
-    type: select
-    proxies:
-      - NR-Main
-      - 🏢 企业服务
-      - 📋 办公协作
-    include-all: true
-  - name: Adobe
-    type: select
-    proxies:
-      - NR-Main
-      - 🏢 企业服务
-      - 📋 办公协作
-      - 🤖 人工智能
-      - 📥 下载加速
-    include-all: true
-  - name: DHL
-    type: select
-    proxies:
-      - NR-Main
-      - 🚚 物流供应链
-    include-all: true
-  - name: FedEx
-    type: select
-    proxies:
-      - NR-Main
-      - 🚚 物流供应链
-    include-all: true
-  - name: UPS
-    type: select
-    proxies:
-      - NR-Main
-      - 🚚 物流供应链
-    include-all: true
-  - name: USPS
-    type: select
-    proxies:
-      - NR-Main
-      - 🚚 物流供应链
-    include-all: true
-  - name: Royal Mail
-    type: select
-    proxies:
-      - NR-Main
-      - 🚚 物流供应链
-    include-all: true
-  - name: Canada Post
-    type: select
-    proxies:
-      - NR-Main
-      - 🚚 物流供应链
-    include-all: true
-  - name: Australia Post
-    type: select
-    proxies:
-      - NR-Main
-      - 🚚 物流供应链
     include-all: true
   - name: 17TRACK
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 🚚 物流供应链
+    include-all: true
+  - name: Abema
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎬 流媒体
+    include-all: true
+  - name: Addy.io
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 🔐 身份安全
+    include-all: true
+  - name: Adjust
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📢 广告营销
+    include-all: true
+  - name: Adobe
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🏢 企业服务
+      - 📋 办公协作
+      - 🤖 人工智能
+      - 📥 下载加速
+    include-all: true
+  - name: Adyen
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+      - 🛒 跨境电商
+      - 🏢 企业服务
+      - 💻 软件开发
+    include-all: true
+  - name: Afterpay
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+      - 🛒 跨境电商
     include-all: true
   - name: AfterShip
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 🚚 物流供应链
       - 🛒 跨境电商
     include-all: true
-  - name: ShipStation
+  - name: Agoda
     type: select
     proxies:
-      - NR-Main
-      - 🚚 物流供应链
-      - 🛒 跨境电商
-    include-all: true
-  - name: Shippo
-    type: select
-    proxies:
-      - NR-Main
-      - 🚚 物流供应链
-      - 🛒 跨境电商
-    include-all: true
-  - name: Easyship
-    type: select
-    proxies:
-      - NR-Main
-      - 🚚 物流供应链
-      - 🛒 跨境电商
-    include-all: true
-  - name: ShipBob
-    type: select
-    proxies:
-      - NR-Main
-      - 🚚 物流供应链
-      - 🛒 跨境电商
-    include-all: true
-  - name: Flexport
-    type: select
-    proxies:
-      - NR-Main
-      - 🚚 物流供应链
-      - 🛒 跨境电商
-    include-all: true
-  - name: Mixpanel
-    type: select
-    proxies:
-      - NR-Main
-      - 📢 广告营销
-      - 💻 软件开发
-    include-all: true
-  - name: Amplitude
-    type: select
-    proxies:
-      - NR-Main
-      - 📢 广告营销
-      - 💻 软件开发
+      - 🌐 主代理
+      - ✈️ 旅行出行
     include-all: true
   - name: Ahrefs
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 📢 广告营销
       - 🌍 域名建站
     include-all: true
-  - name: Semrush
+  - name: Airalo
     type: select
     proxies:
-      - NR-Main
-      - 📢 广告营销
-      - 🌍 域名建站
+      - 🌐 主代理
+      - 📡 海外通信
+      - ✈️ 旅行出行
     include-all: true
-  - name: Similarweb
+  - name: Airbnb
     type: select
     proxies:
-      - NR-Main
-      - 📢 广告营销
-      - 🌍 域名建站
-    include-all: true
-  - name: HubSpot
-    type: select
-    proxies:
-      - NR-Main
-      - 📢 广告营销
-      - 🏢 企业服务
-      - 📋 办公协作
-    include-all: true
-  - name: Zendesk
-    type: select
-    proxies:
-      - NR-Main
-      - 📢 广告营销
-      - 🏢 企业服务
-      - 📋 办公协作
-    include-all: true
-  - name: Intercom
-    type: select
-    proxies:
-      - NR-Main
-      - 📢 广告营销
-      - 🏢 企业服务
-      - 📋 办公协作
-    include-all: true
-  - name: Crisp
-    type: select
-    proxies:
-      - NR-Main
-      - 📢 广告营销
-      - 🏢 企业服务
-      - 📋 办公协作
-    include-all: true
-  - name: Buffer
-    type: select
-    proxies:
-      - NR-Main
-      - 📢 广告营销
-      - 📱 社交平台
-    include-all: true
-  - name: Hootsuite
-    type: select
-    proxies:
-      - NR-Main
-      - 📢 广告营销
-      - 📱 社交平台
-    include-all: true
-  - name: Notion
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 🤖 人工智能
-      - 📧 邮件服务
-    include-all: true
-  - name: Slack
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 💬 即时通信
-    include-all: true
-  - name: Figma
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 💬 即时通信
-      - 🤖 人工智能
-    include-all: true
-  - name: Canva
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 💬 即时通信
-      - 🤖 人工智能
-    include-all: true
-  - name: Miro
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 💬 即时通信
-    include-all: true
-  - name: Trello
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 💬 即时通信
-    include-all: true
-  - name: Asana
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 💬 即时通信
-    include-all: true
-  - name: Monday
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 💬 即时通信
-    include-all: true
-  - name: ClickUp
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 💬 即时通信
+      - 🌐 主代理
+      - ✈️ 旅行出行
     include-all: true
   - name: Airtable
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 📋 办公协作
       - 💬 即时通信
     include-all: true
-  - name: Obsidian
+  - name: Airwallex
     type: select
     proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 💬 即时通信
-    include-all: true
-  - name: Evernote
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 💬 即时通信
-    include-all: true
-  - name: Linear
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 💻 软件开发
-    include-all: true
-  - name: Jira
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 💻 软件开发
-    include-all: true
-  - name: Confluence
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 💻 软件开发
-    include-all: true
-  - name: Dropbox
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 📥 下载加速
-    include-all: true
-  - name: Box
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 📥 下载加速
-    include-all: true
-  - name: MEGA
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 📥 下载加速
-    include-all: true
-  - name: pCloud
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 📥 下载加速
-    include-all: true
-  - name: Netflix
-    type: select
-    proxies:
-      - NR-Main
-      - 🎬 流媒体
-      - 🎮 游戏娱乐
-    include-all: true
-  - name: Disney+
-    type: select
-    proxies:
-      - NR-Main
-      - 🎬 流媒体
-    include-all: true
-  - name: Hulu
-    type: select
-    proxies:
-      - NR-Main
-      - 🎬 流媒体
-    include-all: true
-  - name: HBO Max
-    type: select
-    proxies:
-      - NR-Main
-      - 🎬 流媒体
-    include-all: true
-  - name: Paramount+
-    type: select
-    proxies:
-      - NR-Main
-      - 🎬 流媒体
-    include-all: true
-  - name: Peacock
-    type: select
-    proxies:
-      - NR-Main
-      - 🎬 流媒体
-    include-all: true
-  - name: Crunchyroll
-    type: select
-    proxies:
-      - NR-Main
-      - 🎬 流媒体
-    include-all: true
-  - name: Spotify
-    type: select
-    proxies:
-      - NR-Main
-      - 🎬 流媒体
-    include-all: true
-  - name: Tidal
-    type: select
-    proxies:
-      - NR-Main
-      - 🎬 流媒体
-    include-all: true
-  - name: Deezer
-    type: select
-    proxies:
-      - NR-Main
-      - 🎬 流媒体
-    include-all: true
-  - name: SoundCloud
-    type: select
-    proxies:
-      - NR-Main
-      - 🎬 流媒体
-    include-all: true
-  - name: Vimeo
-    type: select
-    proxies:
-      - NR-Main
-      - 🎬 流媒体
-    include-all: true
-  - name: Plex
-    type: select
-    proxies:
-      - NR-Main
-      - 🎬 流媒体
-    include-all: true
-  - name: Twitch
-    type: select
-    proxies:
-      - NR-Main
-      - 🎬 流媒体
-      - 🎮 游戏娱乐
-      - 📱 社交平台
-    include-all: true
-  - name: Kick
-    type: select
-    proxies:
-      - NR-Main
-      - 🎬 流媒体
-      - 🎮 游戏娱乐
-      - 📱 社交平台
-    include-all: true
-  - name: Steam
-    type: select
-    proxies:
-      - NR-Main
-      - 🎮 游戏娱乐
-      - 📥 下载加速
-    include-all: true
-  - name: Epic Games
-    type: select
-    proxies:
-      - NR-Main
-      - 🎮 游戏娱乐
-      - 📥 下载加速
-      - 💻 软件开发
-    include-all: true
-  - name: GOG
-    type: select
-    proxies:
-      - NR-Main
-      - 🎮 游戏娱乐
-      - 📥 下载加速
-    include-all: true
-  - name: Battle.net
-    type: select
-    proxies:
-      - NR-Main
-      - 🎮 游戏娱乐
-      - 📥 下载加速
-    include-all: true
-  - name: EA
-    type: select
-    proxies:
-      - NR-Main
-      - 🎮 游戏娱乐
-      - 📥 下载加速
-    include-all: true
-  - name: Ubisoft
-    type: select
-    proxies:
-      - NR-Main
-      - 🎮 游戏娱乐
-      - 📥 下载加速
-    include-all: true
-  - name: PlayStation
-    type: select
-    proxies:
-      - NR-Main
-      - 🎮 游戏娱乐
-      - 📥 下载加速
-    include-all: true
-  - name: Nintendo
-    type: select
-    proxies:
-      - NR-Main
-      - 🎮 游戏娱乐
-      - 📥 下载加速
-    include-all: true
-  - name: Riot Games
-    type: select
-    proxies:
-      - NR-Main
-      - 🎮 游戏娱乐
-      - 📥 下载加速
-    include-all: true
-  - name: Roblox
-    type: select
-    proxies:
-      - NR-Main
-      - 🎮 游戏娱乐
-      - 📥 下载加速
-    include-all: true
-  - name: Wikipedia
-    type: select
-    proxies:
-      - NR-Main
-      - 📚 新闻知识
-    include-all: true
-  - name: BBC
-    type: select
-    proxies:
-      - NR-Main
-      - 📚 新闻知识
-      - 🎬 流媒体
-    include-all: true
-  - name: Reuters
-    type: select
-    proxies:
-      - NR-Main
-      - 📚 新闻知识
-    include-all: true
-  - name: Bloomberg
-    type: select
-    proxies:
-      - NR-Main
-      - 📚 新闻知识
-    include-all: true
-  - name: Financial Times
-    type: select
-    proxies:
-      - NR-Main
-      - 📚 新闻知识
-    include-all: true
-  - name: The New York Times
-    type: select
-    proxies:
-      - NR-Main
-      - 📚 新闻知识
-    include-all: true
-  - name: Coursera
-    type: select
-    proxies:
-      - NR-Main
-      - 📚 新闻知识
-    include-all: true
-  - name: Udemy
-    type: select
-    proxies:
-      - NR-Main
-      - 📚 新闻知识
-    include-all: true
-  - name: edX
-    type: select
-    proxies:
-      - NR-Main
-      - 📚 新闻知识
-    include-all: true
-  - name: arXiv
-    type: select
-    proxies:
-      - NR-Main
-      - 📚 新闻知识
-    include-all: true
-  - name: Medium
-    type: select
-    proxies:
-      - NR-Main
-      - 📚 新闻知识
-      - 📱 社交平台
-    include-all: true
-  - name: Substack
-    type: select
-    proxies:
-      - NR-Main
-      - 📚 新闻知识
-      - 📱 社交平台
-    include-all: true
-  - name: Internet Archive
-    type: select
-    proxies:
-      - NR-Main
-      - 📚 新闻知识
-      - 📥 下载加速
-    include-all: true
-  - name: ipify
-    type: select
-    proxies:
-      - NR-Main
-      - 🧪 网络诊断
-    include-all: true
-  - name: BrowserLeaks
-    type: select
-    proxies:
-      - NR-Main
-      - 🧪 网络诊断
-    include-all: true
-  - name: DNSLeakTest
-    type: select
-    proxies:
-      - NR-Main
-      - 🧪 网络诊断
-    include-all: true
-  - name: test-ipv6
-    type: select
-    proxies:
-      - NR-Main
-      - 🧪 网络诊断
-    include-all: true
-  - name: Mistral AI
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-    include-all: true
-  - name: Cohere
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-    include-all: true
-  - name: DeepInfra
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-    include-all: true
-  - name: Fireworks AI
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-    include-all: true
-  - name: Cerebras
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-    include-all: true
-  - name: fal
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-    include-all: true
-  - name: Modal
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-    include-all: true
-  - name: OpenCode
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-    include-all: true
-  - name: Manus
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 📋 办公协作
-    include-all: true
-  - name: Genspark
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 📋 办公协作
-    include-all: true
-  - name: Gamma
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 📋 办公协作
-    include-all: true
-  - name: Granola
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 📋 办公协作
-    include-all: true
-  - name: Otter.ai
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 📋 办公协作
-    include-all: true
-  - name: Grammarly
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 📋 办公协作
-    include-all: true
-  - name: DeepL
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 📋 办公协作
-    include-all: true
-  - name: Lovable
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-      - 🌍 域名建站
-    include-all: true
-  - name: Replit
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-      - 🌍 域名建站
-    include-all: true
-  - name: Base44
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-      - 🌍 域名建站
-    include-all: true
-  - name: Bolt.new
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 💻 软件开发
-      - 🌍 域名建站
-    include-all: true
-  - name: HeyGen
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 🎬 流媒体
-    include-all: true
-  - name: Higgsfield
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 🎬 流媒体
-    include-all: true
-  - name: Luma AI
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 🎬 流媒体
-    include-all: true
-  - name: Pika
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 🎬 流媒体
-    include-all: true
-  - name: Descript
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 🎬 流媒体
-    include-all: true
-  - name: Synthesia
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 🎬 流媒体
-    include-all: true
-  - name: Photoroom
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 📋 办公协作
-      - 📢 广告营销
-    include-all: true
-  - name: Freepik
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 📋 办公协作
-      - 📢 广告营销
-    include-all: true
-  - name: Leonardo.Ai
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 📋 办公协作
-      - 📢 广告营销
-    include-all: true
-  - name: Ideogram
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 📋 办公协作
-      - 📢 广告营销
-    include-all: true
-  - name: Character.AI
-    type: select
-    proxies:
-      - NR-Main
-      - 🤖 人工智能
-      - 📱 社交平台
-    include-all: true
-  - name: Kwai
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-      - 🎬 流媒体
-    include-all: true
-  - name: BIGO LIVE
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-      - 🎬 流媒体
-    include-all: true
-  - name: Zalo
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-      - 💬 即时通信
-    include-all: true
-  - name: imo
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-      - 💬 即时通信
-    include-all: true
-  - name: Threema
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-      - 💬 即时通信
-    include-all: true
-  - name: Element
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-      - 💬 即时通信
-    include-all: true
-  - name: BeReal
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-    include-all: true
-  - name: Nextdoor
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-    include-all: true
-  - name: Tinder
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-    include-all: true
-  - name: Bumble
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-    include-all: true
-  - name: Hinge
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-    include-all: true
-  - name: Pixiv
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-    include-all: true
-  - name: Weverse
-    type: select
-    proxies:
-      - NR-Main
-      - 📱 社交平台
-    include-all: true
-  - name: Mailjet
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 💻 软件开发
-    include-all: true
-  - name: Mailtrap
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 💻 软件开发
-    include-all: true
-  - name: MailerSend
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 💻 软件开发
-    include-all: true
-  - name: Kit
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 📢 广告营销
-    include-all: true
-  - name: MailerLite
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 📢 广告营销
-    include-all: true
-  - name: beehiiv
-    type: select
-    proxies:
-      - NR-Main
-      - 📧 邮件服务
-      - 📢 广告营销
-    include-all: true
-  - name: Dashlane
-    type: select
-    proxies:
-      - NR-Main
-      - 🔐 身份安全
-    include-all: true
-  - name: Keeper
-    type: select
-    proxies:
-      - NR-Main
-      - 🔐 身份安全
-    include-all: true
-  - name: NordPass
-    type: select
-    proxies:
-      - NR-Main
-      - 🔐 身份安全
-    include-all: true
-  - name: Enpass
-    type: select
-    proxies:
-      - NR-Main
-      - 🔐 身份安全
-    include-all: true
-  - name: Duo Security
-    type: select
-    proxies:
-      - NR-Main
-      - 🔐 身份安全
-    include-all: true
-  - name: Stytch
-    type: select
-    proxies:
-      - NR-Main
-      - 🔐 身份安全
-      - 💻 软件开发
-    include-all: true
-  - name: WorkOS
-    type: select
-    proxies:
-      - NR-Main
-      - 🔐 身份安全
-      - 💻 软件开发
-    include-all: true
-  - name: Mint Mobile
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: Visible
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: Cricket Wireless
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: Vodafone UK
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: EE
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: O2 UK
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: giffgaff
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: Lyca Mobile UK
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: 2degrees
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: Holafly
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: aloSIM
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: Roamless
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: Firsty
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-    include-all: true
-  - name: Vonage
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-      - 💻 软件开发
-    include-all: true
-  - name: Sinch
-    type: select
-    proxies:
-      - NR-Main
-      - 📡 海外通信
-      - 💻 软件开发
-    include-all: true
-  - name: Stack Overflow
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📚 新闻知识
-    include-all: true
-  - name: DEV Community
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📚 新闻知识
-    include-all: true
-  - name: Hashnode
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📚 新闻知识
-    include-all: true
-  - name: Postman
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-    include-all: true
-  - name: Insomnia
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-    include-all: true
-  - name: CodePen
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-    include-all: true
-  - name: CodeSandbox
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-    include-all: true
-  - name: Sourcegraph
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-    include-all: true
-  - name: Sentry
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-    include-all: true
-  - name: CircleCI
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-    include-all: true
-  - name: SonarQube Cloud
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-    include-all: true
-  - name: RubyGems
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: Packagist
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: Flathub
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: Chocolatey
-    type: select
-    proxies:
-      - NR-Main
-      - 💻 软件开发
-      - 📥 下载加速
-    include-all: true
-  - name: Fly.io
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-    include-all: true
-  - name: Heroku
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-    include-all: true
-  - name: Scaleway
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-    include-all: true
-  - name: Upstash
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-    include-all: true
-  - name: PlanetScale
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-    include-all: true
-  - name: Redis Cloud
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-    include-all: true
-  - name: Datadog
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-    include-all: true
-  - name: Grafana Cloud
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-    include-all: true
-  - name: Elastic Cloud
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-    include-all: true
-  - name: Backblaze
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-    include-all: true
-  - name: Wasabi
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
-      - 💻 软件开发
-    include-all: true
-  - name: Fastly
-    type: select
-    proxies:
-      - NR-Main
-      - ☁️ 云计算
+      - 🌐 主代理
+      - 💳 金融支付
+      - 🛒 跨境电商
+      - 🏢 企业服务
       - 💻 软件开发
     include-all: true
   - name: Akamai
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - ☁️ 云计算
       - 💻 软件开发
     include-all: true
-  - name: RunPod
+  - name: Alibaba
     type: select
     proxies:
-      - NR-Main
-      - ☁️ 云计算
+      - 🌐 主代理
+      - 🛒 跨境电商
+    include-all: true
+  - name: AliExpress
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+    include-all: true
+  - name: Al Jazeera
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📚 新闻知识
+    include-all: true
+  - name: aloSIM
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📡 海外通信
+    include-all: true
+  - name: Amazon
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+      - 📢 广告营销
+      - 🎬 流媒体
+      - 📚 新闻知识
+      - 🚚 物流供应链
+      - 💳 金融支付
+    include-all: true
+  - name: Amplitude
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📢 广告营销
+      - 💻 软件开发
+    include-all: true
+  - name: Anthropic
+    type: select
+    proxies:
+      - 🌐 主代理
       - 🤖 人工智能
       - 💻 软件开发
     include-all: true
-  - name: Lambda Cloud
+  - name: AOL
     type: select
     proxies:
-      - NR-Main
-      - ☁️ 云计算
+      - 🌐 主代理
+      - 📧 邮件服务
+    include-all: true
+  - name: Apple
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+      - 📧 邮件服务
+      - 🎬 流媒体
+      - 💬 即时通信
       - 🤖 人工智能
       - 💻 软件开发
+      - 📥 下载加速
+      - 🔐 身份安全
+      - 💳 金融支付
     include-all: true
-  - name: Cloudways
+  - name: AppsFlyer
     type: select
     proxies:
-      - NR-Main
-      - 🌍 域名建站
-    include-all: true
-  - name: Hostinger
-    type: select
-    proxies:
-      - NR-Main
-      - 🌍 域名建站
-    include-all: true
-  - name: Bluehost
-    type: select
-    proxies:
-      - NR-Main
-      - 🌍 域名建站
-    include-all: true
-  - name: Squarespace
-    type: select
-    proxies:
-      - NR-Main
-      - 🌍 域名建站
-    include-all: true
-  - name: Gandi
-    type: select
-    proxies:
-      - NR-Main
-      - 🌍 域名建站
-    include-all: true
-  - name: Hover
-    type: select
-    proxies:
-      - NR-Main
-      - 🌍 域名建站
-    include-all: true
-  - name: Carrd
-    type: select
-    proxies:
-      - NR-Main
-      - 🌍 域名建站
+      - 🌐 主代理
       - 📢 广告营销
     include-all: true
-  - name: Linktree
+  - name: Aramex
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
+      - 🚚 物流供应链
+    include-all: true
+  - name: arXiv
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📚 新闻知识
+    include-all: true
+  - name: Asana
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+      - 💬 即时通信
+    include-all: true
+  - name: Associated Press
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📚 新闻知识
+    include-all: true
+  - name: AT&T
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📡 海外通信
+    include-all: true
+  - name: Australia Post
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🚚 物流供应链
+    include-all: true
+  - name: Auth0
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🔐 身份安全
+      - 💻 软件开发
+    include-all: true
+  - name: AWS
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
       - 🌍 域名建站
-      - 📢 广告营销
+      - 📧 邮件服务
+      - 🤖 人工智能
+    include-all: true
+  - name: Backblaze
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: BambooHR
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Bandai Namco
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Base44
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+      - 🌍 域名建站
+    include-all: true
+  - name: Basecamp
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+    include-all: true
+  - name: Battle.net
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: BBC
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📚 新闻知识
+      - 🎬 流媒体
     include-all: true
   - name: Beacons
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 🌍 域名建站
       - 📢 广告营销
     include-all: true
-  - name: Mercado Libre
+  - name: beehiiv
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 📢 广告营销
+    include-all: true
+  - name: BeReal
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📱 社交平台
+    include-all: true
+  - name: Best Buy
+    type: select
+    proxies:
+      - 🌐 主代理
       - 🛒 跨境电商
     include-all: true
-  - name: Rakuten
+  - name: BigCommerce
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
+      - 🛒 跨境电商
+      - 🌍 域名建站
+    include-all: true
+  - name: BIGO LIVE
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📱 社交平台
+      - 🎬 流媒体
+    include-all: true
+  - name: Bilibili 国际版
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎬 流媒体
+    include-all: true
+  - name: Binance
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+    include-all: true
+  - name: Bitbucket
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Bitwarden
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🔐 身份安全
+    include-all: true
+  - name: Bizee
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🏢 企业服务
+    include-all: true
+  - name: Bloomberg
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📚 新闻知识
+    include-all: true
+  - name: Bluehost
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🌍 域名建站
+    include-all: true
+  - name: Bluesky
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📱 社交平台
+    include-all: true
+  - name: Bolt.new
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+      - 🌍 域名建站
+    include-all: true
+  - name: Bolt 出行
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Booking.com
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Box
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+      - 📥 下载加速
+    include-all: true
+  - name: Branch
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📢 广告营销
+    include-all: true
+  - name: Brevo
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 📢 广告营销
+      - 🛒 跨境电商
+    include-all: true
+  - name: Brex
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+      - 🏢 企业服务
+    include-all: true
+  - name: BrowserLeaks
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🧪 网络诊断
+    include-all: true
+  - name: Buffer
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📢 广告营销
+      - 📱 社交平台
+    include-all: true
+  - name: Bumble
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📱 社交平台
+    include-all: true
+  - name: Bun
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Buy Me a Coffee
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+      - 📱 社交平台
+    include-all: true
+  - name: Calendly
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+    include-all: true
+  - name: Canada Post
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🚚 物流供应链
+    include-all: true
+  - name: CanoKey
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🔐 身份安全
+    include-all: true
+  - name: Canva
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+      - 💬 即时通信
+      - 🤖 人工智能
+    include-all: true
+  - name: Capcom
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: CapCut
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎬 流媒体
+      - 📱 社交平台
+      - 📥 下载加速
+    include-all: true
+  - name: Carrd
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🌍 域名建站
+      - 📢 广告营销
+    include-all: true
+  - name: Cash App
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+    include-all: true
+  - name: Cerebras
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Character.AI
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 📱 社交平台
+    include-all: true
+  - name: Charles Schwab
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+    include-all: true
+  - name: Checkout.com
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+      - 🛒 跨境电商
+      - 🏢 企业服务
+      - 💻 软件开发
+    include-all: true
+  - name: Chime
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+    include-all: true
+  - name: Chocolatey
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: CircleCI
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+    include-all: true
+  - name: CJdropshipping
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+      - 🚚 物流供应链
+    include-all: true
+  - name: Clerk
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🔐 身份安全
+      - 💻 软件开发
+    include-all: true
+  - name: Clerky
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🏢 企业服务
+    include-all: true
+  - name: ClickUp
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+      - 💬 即时通信
+    include-all: true
+  - name: Cloudflare
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+      - 🌍 域名建站
+      - 🔐 身份安全
+      - 📧 邮件服务
+      - 🤖 人工智能
+    include-all: true
+  - name: Cloudways
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🌍 域名建站
+    include-all: true
+  - name: CNN
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📚 新闻知识
+    include-all: true
+  - name: Coda
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+    include-all: true
+  - name: CodePen
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+    include-all: true
+  - name: CodeSandbox
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+    include-all: true
+  - name: Cohere
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Coinbase
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+    include-all: true
+  - name: Conda
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Confluence
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+      - 💻 软件开发
+    include-all: true
+  - name: Costco
+    type: select
+    proxies:
+      - 🌐 主代理
       - 🛒 跨境电商
     include-all: true
   - name: Coupang
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 🛒 跨境电商
     include-all: true
-  - name: Tokopedia
+  - name: Coursera
     type: select
     proxies:
-      - NR-Main
-      - 🛒 跨境电商
+      - 🌐 主代理
+      - 📚 新闻知识
     include-all: true
-  - name: Target
+  - name: Cricket Wireless
     type: select
     proxies:
-      - NR-Main
-      - 🛒 跨境电商
+      - 🌐 主代理
+      - 📡 海外通信
     include-all: true
-  - name: Best Buy
+  - name: Crisp
     type: select
     proxies:
-      - NR-Main
-      - 🛒 跨境电商
-    include-all: true
-  - name: Costco
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-    include-all: true
-  - name: Newegg
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-    include-all: true
-  - name: iHerb
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-    include-all: true
-  - name: Wayfair
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-    include-all: true
-  - name: Zalando
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-    include-all: true
-  - name: Vinted
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-    include-all: true
-  - name: Depop
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-    include-all: true
-  - name: Whatnot
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-    include-all: true
-  - name: Faire
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-      - 🚚 物流供应链
-    include-all: true
-  - name: ShipMonk
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-      - 🚚 物流供应链
-    include-all: true
-  - name: Ko-fi
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-      - 📱 社交平台
-    include-all: true
-  - name: Buy Me a Coffee
-    type: select
-    proxies:
-      - NR-Main
-      - 🛒 跨境电商
-      - 📱 社交平台
-    include-all: true
-  - name: Square
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-      - 🛒 跨境电商
-    include-all: true
-  - name: Klarna
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-      - 🛒 跨境电商
-    include-all: true
-  - name: Afterpay
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-      - 🛒 跨境电商
-    include-all: true
-  - name: Lemon Squeezy
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-      - 🛒 跨境电商
-    include-all: true
-  - name: Polar
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-      - 🛒 跨境电商
-    include-all: true
-  - name: Cash App
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-    include-all: true
-  - name: Venmo
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-    include-all: true
-  - name: Zelle
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-    include-all: true
-  - name: Monzo
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-    include-all: true
-  - name: N26
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-    include-all: true
-  - name: Chime
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-    include-all: true
-  - name: Charles Schwab
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-    include-all: true
-  - name: Fidelity
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-    include-all: true
-  - name: Robinhood
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-    include-all: true
-  - name: Webull
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-    include-all: true
-  - name: Coinbase
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-    include-all: true
-  - name: Kraken
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-    include-all: true
-  - name: Binance
-    type: select
-    proxies:
-      - NR-Main
-      - 💳 金融支付
-    include-all: true
-  - name: Salesforce
-    type: select
-    proxies:
-      - NR-Main
+      - 🌐 主代理
+      - 📢 广告营销
       - 🏢 企业服务
       - 📋 办公协作
     include-all: true
-  - name: Workday
+  - name: Crunchyroll
     type: select
     proxies:
-      - NR-Main
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 🌐 主代理
+      - 🎬 流媒体
     include-all: true
-  - name: Rippling
+  - name: CSL
     type: select
     proxies:
-      - NR-Main
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 🌐 主代理
+      - 📡 海外通信
+    include-all: true
+  - name: CurseForge
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Cursor
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Dashlane
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🔐 身份安全
+    include-all: true
+  - name: Datadog
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Daum
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+    include-all: true
+  - name: DAZN
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎬 流媒体
     include-all: true
   - name: Deel
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 🏢 企业服务
       - 📋 办公协作
     include-all: true
-  - name: Remote
+  - name: DeepInfra
     type: select
     proxies:
-      - NR-Main
-      - 🏢 企业服务
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: DeepL
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
       - 📋 办公协作
     include-all: true
-  - name: Gusto
+  - name: Deezer
     type: select
     proxies:
-      - NR-Main
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 🌐 主代理
+      - 🎬 流媒体
     include-all: true
-  - name: BambooHR
+  - name: Deliveroo
     type: select
     proxies:
-      - NR-Main
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 🌐 主代理
+      - ✈️ 旅行出行
     include-all: true
-  - name: FreshBooks
+  - name: Deno
     type: select
     proxies:
-      - NR-Main
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📥 下载加速
     include-all: true
-  - name: Clerky
+  - name: Depop
     type: select
     proxies:
-      - NR-Main
-      - 🏢 企业服务
+      - 🌐 主代理
+      - 🛒 跨境电商
     include-all: true
-  - name: Harbor Compliance
+  - name: Descript
     type: select
     proxies:
-      - NR-Main
-      - 🏢 企业服务
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 🎬 流媒体
     include-all: true
-  - name: YunExpress
+  - name: DEV Community
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📚 新闻知识
+    include-all: true
+  - name: DHL
+    type: select
+    proxies:
+      - 🌐 主代理
       - 🚚 物流供应链
+    include-all: true
+  - name: Dify
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: DigitalOcean
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Discord
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💬 即时通信
+      - 📱 社交平台
+    include-all: true
+  - name: Discovery+
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎬 流媒体
+    include-all: true
+  - name: Disney+
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎬 流媒体
+    include-all: true
+  - name: Disroot
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+    include-all: true
+  - name: DNSLeakTest
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🧪 网络诊断
+    include-all: true
+  - name: Docker
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+      - ☁️ 云计算
+      - 📥 下载加速
+    include-all: true
+  - name: DocuSign
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Doola
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🏢 企业服务
+    include-all: true
+  - name: DoorDash
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ✈️ 旅行出行
     include-all: true
   - name: DPD
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 🚚 物流供应链
+    include-all: true
+  - name: Dropbox
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+      - 📥 下载加速
+    include-all: true
+  - name: DSers
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+      - 🚚 物流供应链
+    include-all: true
+  - name: DuckDuckGo Email
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 🔐 身份安全
+    include-all: true
+  - name: Duolingo
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📚 新闻知识
+    include-all: true
+  - name: Duo Security
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🔐 身份安全
+    include-all: true
+  - name: Dynadot
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🌍 域名建站
+    include-all: true
+  - name: EA
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Easyship
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🚚 物流供应链
+      - 🛒 跨境电商
+    include-all: true
+  - name: eBay
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+    include-all: true
+  - name: edX
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📚 新闻知识
+    include-all: true
+  - name: EE
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📡 海外通信
+    include-all: true
+  - name: Elastic Cloud
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Element
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📱 社交平台
+      - 💬 即时通信
+    include-all: true
+  - name: ElevenLabs
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 🎬 流媒体
+    include-all: true
+  - name: Enpass
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🔐 身份安全
+    include-all: true
+  - name: Epic Games
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+      - 💻 软件开发
+    include-all: true
+  - name: ESPN+
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎬 流媒体
+    include-all: true
+  - name: Etsy
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+    include-all: true
+  - name: Evernote
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+      - 💬 即时通信
     include-all: true
   - name: Evri
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 🚚 物流供应链
     include-all: true
-  - name: GLS
+  - name: Excalidraw
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
+      - 📋 办公协作
+    include-all: true
+  - name: Expedia
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Faire
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
       - 🚚 物流供应链
     include-all: true
-  - name: Aramex
+  - name: fal
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Fastly
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Fastmail
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+    include-all: true
+  - name: FedEx
+    type: select
+    proxies:
+      - 🌐 主代理
       - 🚚 物流供应链
     include-all: true
-  - name: Japan Post
+  - name: Fidelity
     type: select
     proxies:
-      - NR-Main
-      - 🚚 物流供应链
+      - 🌐 主代理
+      - 💳 金融支付
     include-all: true
-  - name: NZ Post
+  - name: Figma
     type: select
     proxies:
-      - NR-Main
-      - 🚚 物流供应链
+      - 🌐 主代理
+      - 📋 办公协作
+      - 💬 即时通信
+      - 🤖 人工智能
     include-all: true
-  - name: ShipHero
+  - name: Financial Times
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
+      - 📚 新闻知识
+    include-all: true
+  - name: Firefox Relay
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 🔐 身份安全
+    include-all: true
+  - name: Fireworks AI
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Firstbase
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🏢 企业服务
+    include-all: true
+  - name: Firsty
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📡 海外通信
+    include-all: true
+  - name: Fiverr
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Flathub
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Flexport
+    type: select
+    proxies:
+      - 🌐 主代理
       - 🚚 物流供应链
       - 🛒 跨境电商
     include-all: true
-  - name: Shiprocket
+  - name: Fly.io
     type: select
     proxies:
-      - NR-Main
-      - 🚚 物流供应链
-      - 🛒 跨境电商
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
     include-all: true
-  - name: Hotjar
+  - name: foodpanda
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Forward Email
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 💻 软件开发
+    include-all: true
+  - name: Framer
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🌍 域名建站
+      - 📋 办公协作
+    include-all: true
+  - name: Freelancer.com
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Freepik
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 📋 办公协作
       - 📢 广告营销
     include-all: true
-  - name: Matomo Cloud
+  - name: FreshBooks
     type: select
     proxies:
-      - NR-Main
-      - 📢 广告营销
-    include-all: true
-  - name: FullStory
-    type: select
-    proxies:
-      - NR-Main
-      - 📢 广告营销
-    include-all: true
-  - name: Adjust
-    type: select
-    proxies:
-      - NR-Main
-      - 📢 广告营销
-    include-all: true
-  - name: AppsFlyer
-    type: select
-    proxies:
-      - NR-Main
-      - 📢 广告营销
-    include-all: true
-  - name: Branch
-    type: select
-    proxies:
-      - NR-Main
-      - 📢 广告营销
+      - 🌐 主代理
+      - 🏢 企业服务
+      - 📋 办公协作
     include-all: true
   - name: Freshdesk
     type: select
     proxies:
-      - NR-Main
-      - 📢 广告营销
-      - 🏢 企业服务
-      - 📋 办公协作
-    include-all: true
-  - name: Gorgias
-    type: select
-    proxies:
-      - NR-Main
+      - 🌐 主代理
       - 📢 广告营销
       - 🏢 企业服务
       - 📋 办公协作
@@ -4191,598 +2205,2584 @@ proxy-groups: #!replace
   - name: Front
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 📢 广告营销
       - 🏢 企业服务
       - 📋 办公协作
     include-all: true
-  - name: Sprout Social
+  - name: Fubo
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
+      - 🎬 流媒体
+    include-all: true
+  - name: FullStory
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📢 广告营销
+    include-all: true
+  - name: Gamma
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 📋 办公协作
+    include-all: true
+  - name: Gandi
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🌍 域名建站
+    include-all: true
+  - name: Genspark
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 📋 办公协作
+    include-all: true
+  - name: giffgaff
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📡 海外通信
+    include-all: true
+  - name: GitHub
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📥 下载加速
+      - 🤖 人工智能
+    include-all: true
+  - name: GitLab
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Glassdoor
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: GLS
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🚚 物流供应链
+    include-all: true
+  - name: GMX
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+    include-all: true
+  - name: GoDaddy
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🌍 域名建站
+    include-all: true
+  - name: GOG
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Go Modules
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Google
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 📧 邮件服务
+      - 📢 广告营销
+      - ☁️ 云计算
+      - 🎬 流媒体
+      - 📋 办公协作
+      - 📡 海外通信
+      - 💬 即时通信
+      - 💻 软件开发
+      - 🌍 域名建站
+      - 📚 新闻知识
+      - 📥 下载加速
+      - 🔐 身份安全
+      - 📱 社交平台
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Gorgias
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📢 广告营销
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Grab
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Gradle
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Grafana Cloud
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Grammarly
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 📋 办公协作
+    include-all: true
+  - name: Granola
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 📋 办公协作
+    include-all: true
+  - name: Groq
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Gumroad
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+      - 📱 社交平台
+    include-all: true
+  - name: Gusto
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Harbor Compliance
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🏢 企业服务
+    include-all: true
+  - name: Hashnode
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📚 新闻知识
+    include-all: true
+  - name: HBO Max
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎬 流媒体
+    include-all: true
+  - name: hCaptcha
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🔐 身份安全
+      - 💻 软件开发
+    include-all: true
+  - name: Heroku
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Hetzner
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: HEY
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+    include-all: true
+  - name: HeyGen
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 🎬 流媒体
+    include-all: true
+  - name: Higgsfield
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 🎬 流媒体
+    include-all: true
+  - name: Hinge
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📱 社交平台
+    include-all: true
+  - name: Holafly
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📡 海外通信
+    include-all: true
+  - name: Homebrew
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Hootsuite
+    type: select
+    proxies:
+      - 🌐 主代理
       - 📢 广告营销
       - 📱 社交平台
+    include-all: true
+  - name: Hostinger
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🌍 域名建站
+    include-all: true
+  - name: Hotels.com
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Hotjar
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📢 广告营销
+    include-all: true
+  - name: Hover
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🌍 域名建站
+    include-all: true
+  - name: HoYoverse 国际服
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: HubSpot
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📢 广告营销
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Hugging Face
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Hulu
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎬 流媒体
+    include-all: true
+  - name: Hushmail
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+    include-all: true
+  - name: IBKR
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+    include-all: true
+  - name: ICANN
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🌍 域名建站
+    include-all: true
+  - name: Ideogram
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 📋 办公协作
+      - 📢 广告营销
+    include-all: true
+  - name: iHerb
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+    include-all: true
+  - name: imo
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📱 社交平台
+      - 💬 即时通信
+    include-all: true
+  - name: ImprovMX
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 💻 软件开发
+    include-all: true
+  - name: Indeed
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Insomnia
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+    include-all: true
+  - name: Instacart
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Intercom
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📢 广告营销
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Internet Archive
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📚 新闻知识
+      - 📥 下载加速
+    include-all: true
+  - name: ipify
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🧪 网络诊断
+    include-all: true
+  - name: IPinfo
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🧪 网络诊断
+    include-all: true
+  - name: ipleak.net
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🧪 网络诊断
+    include-all: true
+  - name: IPWhois
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🧪 网络诊断
+    include-all: true
+  - name: iQIYI 国际版
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎬 流媒体
+    include-all: true
+  - name: IRS
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🏢 企业服务
+    include-all: true
+  - name: itch.io
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Japan Post
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🚚 物流供应链
+    include-all: true
+  - name: JetBrains
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Jira
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+      - 💻 软件开发
+    include-all: true
+  - name: JSTOR
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📚 新闻知识
+    include-all: true
+  - name: KakaoTalk
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💬 即时通信
+      - 📱 社交平台
+    include-all: true
+  - name: KAYAK
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Keeper
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🔐 身份安全
+    include-all: true
+  - name: Khan Academy
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📚 新闻知识
+    include-all: true
+  - name: Kick
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎬 流媒体
+      - 🎮 游戏娱乐
+      - 📱 社交平台
+    include-all: true
+  - name: Kit
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 📢 广告营销
+    include-all: true
+  - name: Klarna
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+      - 🛒 跨境电商
+    include-all: true
+  - name: Klaviyo
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 📢 广告营销
+      - 🛒 跨境电商
+    include-all: true
+  - name: Klook
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Ko-fi
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+      - 📱 社交平台
+    include-all: true
+  - name: Kraken
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+    include-all: true
+  - name: Kubernetes
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Kwai
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📱 社交平台
+      - 🎬 流媒体
+    include-all: true
+  - name: Lambda Cloud
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 🤖 人工智能
+      - 💻 软件开发
     include-all: true
   - name: Later
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 📢 广告营销
       - 📱 社交平台
     include-all: true
-  - name: Calendly
+  - name: Lazada
     type: select
     proxies:
-      - NR-Main
-      - 📋 办公协作
+      - 🌐 主代理
+      - 🛒 跨境电商
     include-all: true
-  - name: Todoist
+  - name: LegalZoom
     type: select
     proxies:
-      - NR-Main
-      - 📋 办公协作
+      - 🌐 主代理
+      - 🏢 企业服务
     include-all: true
-  - name: TickTick 国际版
+  - name: Lemon8
     type: select
     proxies:
-      - NR-Main
-      - 📋 办公协作
+      - 🌐 主代理
+      - 📱 社交平台
     include-all: true
-  - name: Coda
+  - name: Lemon Squeezy
     type: select
     proxies:
-      - NR-Main
-      - 📋 办公协作
+      - 🌐 主代理
+      - 💳 金融支付
+      - 🛒 跨境电商
     include-all: true
-  - name: Basecamp
+  - name: Leonardo.Ai
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
+      - 🤖 人工智能
       - 📋 办公协作
+      - 📢 广告营销
     include-all: true
-  - name: Smartsheet
+  - name: Let's Encrypt
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
+      - 🌍 域名建站
+      - 🔐 身份安全
+      - 💻 软件开发
+    include-all: true
+  - name: LINE
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💬 即时通信
+      - 📱 社交平台
+    include-all: true
+  - name: Linear
+    type: select
+    proxies:
+      - 🌐 主代理
       - 📋 办公协作
+      - 💻 软件开发
+    include-all: true
+  - name: LinkedIn
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📱 社交平台
+      - 📢 广告营销
+      - 🏢 企业服务
+    include-all: true
+  - name: Linktree
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🌍 域名建站
+      - 📢 广告营销
+    include-all: true
+  - name: Linode
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: LM Studio
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Lovable
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+      - 🌍 域名建站
     include-all: true
   - name: Lucidchart
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 📋 办公协作
     include-all: true
-  - name: Whimsical
+  - name: Luma AI
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 🎬 流媒体
+    include-all: true
+  - name: Lyca Mobile UK
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📡 海外通信
+    include-all: true
+  - name: Lyft
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Mailbox.org
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+    include-all: true
+  - name: Mailchimp
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 📢 广告营销
+      - 🛒 跨境电商
+    include-all: true
+  - name: Mail.com
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+    include-all: true
+  - name: MailerLite
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 📢 广告营销
+    include-all: true
+  - name: MailerSend
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 💻 软件开发
+    include-all: true
+  - name: Mailfence
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+    include-all: true
+  - name: Mailgun
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 💻 软件开发
+    include-all: true
+  - name: Mailjet
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 💻 软件开发
+    include-all: true
+  - name: Mail.ru
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+    include-all: true
+  - name: Mailtrap
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 💻 软件开发
+    include-all: true
+  - name: Make
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+      - 💻 软件开发
+      - 🤖 人工智能
+    include-all: true
+  - name: Manus
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
       - 📋 办公协作
     include-all: true
-  - name: Excalidraw
+  - name: Mastodon
     type: select
     proxies:
-      - NR-Main
-      - 📋 办公协作
+      - 🌐 主代理
+      - 📱 社交平台
     include-all: true
-  - name: Typeform
+  - name: Matomo Cloud
     type: select
     proxies:
-      - NR-Main
-      - 📋 办公协作
+      - 🌐 主代理
+      - 📢 广告营销
     include-all: true
-  - name: SurveyMonkey
+  - name: Maven
     type: select
     proxies:
-      - NR-Main
-      - 📋 办公协作
-    include-all: true
-  - name: WeTransfer
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
-      - 📥 下载加速
-    include-all: true
-  - name: Sync.com
-    type: select
-    proxies:
-      - NR-Main
-      - 📋 办公协作
+      - 🌐 主代理
+      - 💻 软件开发
       - 📥 下载加速
     include-all: true
   - name: MediaFire
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 📋 办公协作
       - 📥 下载加速
     include-all: true
-  - name: DAZN
+  - name: Medium
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
+      - 📚 新闻知识
+      - 📱 社交平台
+    include-all: true
+  - name: MEGA
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+      - 📥 下载加速
+    include-all: true
+  - name: Mercado Libre
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+    include-all: true
+  - name: Mercury
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+      - 🏢 企业服务
+    include-all: true
+  - name: Meta
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📱 社交平台
+      - 💬 即时通信
+      - 📢 广告营销
+      - 🛒 跨境电商
+    include-all: true
+  - name: Microsoft
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+      - 📧 邮件服务
+      - ☁️ 云计算
+      - 🤖 人工智能
+      - 💻 软件开发
+      - 💬 即时通信
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+      - 🔐 身份安全
+      - 🌍 域名建站
+      - 📚 新闻知识
+    include-all: true
+  - name: Midjourney
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
       - 🎬 流媒体
     include-all: true
-  - name: ESPN+
+  - name: Migadu
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 🏢 企业服务
+    include-all: true
+  - name: Mint Mobile
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📡 海外通信
+    include-all: true
+  - name: Miro
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+      - 💬 即时通信
+    include-all: true
+  - name: Mistral AI
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Mixpanel
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📢 广告营销
+      - 💻 软件开发
+    include-all: true
+  - name: Modal
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Modrinth
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Monday
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+      - 💬 即时通信
+    include-all: true
+  - name: MongoDB Atlas
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Monzo
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+    include-all: true
+  - name: MXroute
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 🏢 企业服务
+    include-all: true
+  - name: n8n
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+      - 💻 软件开发
+      - 🤖 人工智能
+    include-all: true
+  - name: N26
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+    include-all: true
+  - name: Namecheap
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🌍 域名建站
+      - 📧 邮件服务
+    include-all: true
+  - name: NameSilo
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🌍 域名建站
+    include-all: true
+  - name: Naver
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+    include-all: true
+  - name: Neon
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Netflix
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎬 流媒体
+      - 🎮 游戏娱乐
+    include-all: true
+  - name: Netlify
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+      - 🌍 域名建站
+    include-all: true
+  - name: Newegg
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+    include-all: true
+  - name: Nextdoor
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📱 社交平台
+    include-all: true
+  - name: Nexus Mods
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Nikkei Asia
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📚 新闻知识
+    include-all: true
+  - name: Nintendo
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Node.js
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Nomad
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📡 海外通信
+    include-all: true
+  - name: NordPass
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🔐 身份安全
+    include-all: true
+  - name: Northwest Registered Agent
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🏢 企业服务
+    include-all: true
+  - name: Notion
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+      - 🤖 人工智能
+      - 📧 邮件服务
+    include-all: true
+  - name: npm
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: NVIDIA GeForce NOW
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: NZ Post
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🚚 物流供应链
+    include-all: true
+  - name: O2 UK
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📡 海外通信
+    include-all: true
+  - name: Obsidian
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+      - 💬 即时通信
+    include-all: true
+  - name: Okta
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🔐 身份安全
+      - 💻 软件开发
+    include-all: true
+  - name: Ollama
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: One NZ
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📡 海外通信
+    include-all: true
+  - name: OpenAI
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: OpenCode
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: OpenRouter
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Oracle Cloud
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Otter.ai
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 📋 办公协作
+    include-all: true
+  - name: OVH
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Packagist
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Paddle
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+      - 🛒 跨境电商
+      - 🏢 企业服务
+      - 💻 软件开发
+    include-all: true
+  - name: Pandora
+    type: select
+    proxies:
+      - 🌐 主代理
       - 🎬 流媒体
     include-all: true
-  - name: Fubo
+  - name: Paramount+
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 🎬 流媒体
     include-all: true
-  - name: Tubi
+  - name: Patreon
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
+      - 🛒 跨境电商
+      - 📱 社交平台
+    include-all: true
+  - name: Payoneer
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+      - 🛒 跨境电商
+      - 🏢 企业服务
+      - 💻 软件开发
+    include-all: true
+  - name: PayPal
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+      - 🛒 跨境电商
+    include-all: true
+  - name: pCloud
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+      - 📥 下载加速
+    include-all: true
+  - name: Peacock
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎬 流媒体
+    include-all: true
+  - name: Perplexity
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 📚 新闻知识
+    include-all: true
+  - name: Photoroom
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 📋 办公协作
+      - 📢 广告营销
+    include-all: true
+  - name: Pika
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 🎬 流媒体
+    include-all: true
+  - name: PingPong
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+      - 🛒 跨境电商
+      - 🏢 企业服务
+      - 💻 软件开发
+    include-all: true
+  - name: Pinterest
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📱 社交平台
+      - 📢 广告营销
+    include-all: true
+  - name: Pixiv
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📱 社交平台
+    include-all: true
+  - name: PlanetScale
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: PlayStation
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Plex
+    type: select
+    proxies:
+      - 🌐 主代理
       - 🎬 流媒体
     include-all: true
   - name: Pluto TV
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 🎬 流媒体
     include-all: true
-  - name: Discovery+
+  - name: pnpm
     type: select
     proxies:
-      - NR-Main
-      - 🎬 流媒体
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📥 下载加速
     include-all: true
-  - name: TVNZ+
+  - name: Poe
     type: select
     proxies:
-      - NR-Main
-      - 🎬 流媒体
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 📱 社交平台
     include-all: true
-  - name: Stan
+  - name: Polar
     type: select
     proxies:
-      - NR-Main
-      - 🎬 流媒体
+      - 🌐 主代理
+      - 💳 金融支付
+      - 🛒 跨境电商
     include-all: true
-  - name: Abema
+  - name: Porkbun
     type: select
     proxies:
-      - NR-Main
-      - 🎬 流媒体
+      - 🌐 主代理
+      - 🌍 域名建站
     include-all: true
-  - name: U-NEXT
+  - name: Posteo
     type: select
     proxies:
-      - NR-Main
-      - 🎬 流媒体
+      - 🌐 主代理
+      - 📧 邮件服务
     include-all: true
-  - name: TVING
+  - name: Postman
     type: select
     proxies:
-      - NR-Main
-      - 🎬 流媒体
+      - 🌐 主代理
+      - 💻 软件开发
     include-all: true
-  - name: Viki
+  - name: Postmark
     type: select
     proxies:
-      - NR-Main
-      - 🎬 流媒体
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 💻 软件开发
     include-all: true
-  - name: iQIYI 国际版
+  - name: Printful
     type: select
     proxies:
-      - NR-Main
-      - 🎬 流媒体
+      - 🌐 主代理
+      - 🛒 跨境电商
+      - 🚚 物流供应链
     include-all: true
-  - name: WeTV
+  - name: Printify
     type: select
     proxies:
-      - NR-Main
-      - 🎬 流媒体
+      - 🌐 主代理
+      - 🛒 跨境电商
+      - 🚚 物流供应链
     include-all: true
-  - name: Viu
+  - name: Proton
     type: select
     proxies:
-      - NR-Main
-      - 🎬 流媒体
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 📋 办公协作
+      - 🔐 身份安全
     include-all: true
-  - name: Bilibili 国际版
+  - name: PubMed
     type: select
     proxies:
-      - NR-Main
-      - 🎬 流媒体
+      - 🌐 主代理
+      - 📚 新闻知识
     include-all: true
-  - name: Pandora
+  - name: Purelymail
     type: select
     proxies:
-      - NR-Main
-      - 🎬 流媒体
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 🏢 企业服务
+    include-all: true
+  - name: PyPI
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📥 下载加速
     include-all: true
   - name: Qobuz
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 🎬 流媒体
     include-all: true
-  - name: NVIDIA GeForce NOW
+  - name: QuickBooks
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
+      - 🏢 企业服务
+      - 💳 金融支付
+      - 📋 办公协作
+    include-all: true
+  - name: Quizlet
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📚 新闻知识
+    include-all: true
+  - name: Quora
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📱 社交平台
+      - 📚 新闻知识
+    include-all: true
+  - name: Railway
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Rakuten
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+    include-all: true
+  - name: Rambler
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+    include-all: true
+  - name: Reddit
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📱 社交平台
+      - 📚 新闻知识
+      - 📢 广告营销
+    include-all: true
+  - name: Redis Cloud
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Relay
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+      - 🏢 企业服务
+    include-all: true
+  - name: Remote
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Render
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Replicate
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Replit
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+      - 🌍 域名建站
+    include-all: true
+  - name: ResearchGate
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📚 新闻知识
+    include-all: true
+  - name: Resend
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 💻 软件开发
+    include-all: true
+  - name: Reuters
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📚 新闻知识
+    include-all: true
+  - name: Revolut
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+    include-all: true
+  - name: Riot Games
+    type: select
+    proxies:
+      - 🌐 主代理
       - 🎮 游戏娱乐
       - 📥 下载加速
     include-all: true
-  - name: HoYoverse 国际服
+  - name: Rippling
     type: select
     proxies:
-      - NR-Main
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🌐 主代理
+      - 🏢 企业服务
+      - 📋 办公协作
     include-all: true
-  - name: Supercell
+  - name: Roamless
     type: select
     proxies:
-      - NR-Main
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🌐 主代理
+      - 📡 海外通信
     include-all: true
-  - name: Wargaming
+  - name: Robinhood
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
+      - 💳 金融支付
+    include-all: true
+  - name: Roblox
+    type: select
+    proxies:
+      - 🌐 主代理
       - 🎮 游戏娱乐
       - 📥 下载加速
     include-all: true
   - name: Rockstar Games
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 🎮 游戏娱乐
       - 📥 下载加速
     include-all: true
-  - name: 2K
+  - name: Royal Mail
     type: select
     proxies:
-      - NR-Main
-      - 🎮 游戏娱乐
+      - 🌐 主代理
+      - 🚚 物流供应链
+    include-all: true
+  - name: RubyGems
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
       - 📥 下载加速
+    include-all: true
+  - name: Runbox
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+    include-all: true
+  - name: RunPod
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Runway
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 🎬 流媒体
+    include-all: true
+  - name: Rust
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Saily
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📡 海外通信
+    include-all: true
+  - name: Salesforce
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: Scaleway
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: ScienceDirect
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📚 新闻知识
+    include-all: true
+  - name: Semrush
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📢 广告营销
+      - 🌍 域名建站
+    include-all: true
+  - name: Sentry
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+    include-all: true
+  - name: SHEIN
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+    include-all: true
+  - name: ShipBob
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🚚 物流供应链
+      - 🛒 跨境电商
+    include-all: true
+  - name: ShipHero
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🚚 物流供应链
+      - 🛒 跨境电商
+    include-all: true
+  - name: ShipMonk
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+      - 🚚 物流供应链
+    include-all: true
+  - name: Shippo
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🚚 物流供应链
+      - 🛒 跨境电商
+    include-all: true
+  - name: Shiprocket
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🚚 物流供应链
+      - 🛒 跨境电商
+    include-all: true
+  - name: ShipStation
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🚚 物流供应链
+      - 🛒 跨境电商
+    include-all: true
+  - name: Shopee
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+    include-all: true
+  - name: Shopify
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+      - 🌍 域名建站
+      - 💳 金融支付
+    include-all: true
+  - name: Shoplazza
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+      - 🌍 域名建站
+    include-all: true
+  - name: Shopline
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+      - 🌍 域名建站
+    include-all: true
+  - name: Signal
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💬 即时通信
+    include-all: true
+  - name: Similarweb
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📢 广告营销
+      - 🌍 域名建站
+    include-all: true
+  - name: SimpleLogin
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 🔐 身份安全
+    include-all: true
+  - name: Sinch
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📡 海外通信
+      - 💻 软件开发
+    include-all: true
+  - name: Skillshare
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📚 新闻知识
+    include-all: true
+  - name: Skinny
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📡 海外通信
+    include-all: true
+  - name: Skyscanner
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ✈️ 旅行出行
+    include-all: true
+  - name: Slack
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+      - 💬 即时通信
+    include-all: true
+  - name: Smartsheet
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+    include-all: true
+  - name: Snapchat
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📱 社交平台
+      - 📢 广告营销
+      - 💬 即时通信
+    include-all: true
+  - name: SonarQube Cloud
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+    include-all: true
+  - name: SoundCloud
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎬 流媒体
+    include-all: true
+  - name: Sourcegraph
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+    include-all: true
+  - name: Spaceship
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🌍 域名建站
+    include-all: true
+  - name: Spark
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📡 海外通信
+    include-all: true
+  - name: Speedtest by Ookla
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🧪 网络诊断
+    include-all: true
+  - name: Spocket
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+      - 🚚 物流供应链
+    include-all: true
+  - name: Spotify
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎬 流媒体
+    include-all: true
+  - name: Springer Nature
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📚 新闻知识
+    include-all: true
+  - name: Sprout Social
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📢 广告营销
+      - 📱 社交平台
+    include-all: true
+  - name: Square
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+      - 🛒 跨境电商
     include-all: true
   - name: Square Enix
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 🎮 游戏娱乐
       - 📥 下载加速
     include-all: true
-  - name: Bandai Namco
+  - name: Squarespace
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
+      - 🌍 域名建站
+    include-all: true
+  - name: Stability AI
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Stack Overflow
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📚 新闻知识
+    include-all: true
+  - name: Stan
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎬 流媒体
+    include-all: true
+  - name: StartMail
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+    include-all: true
+  - name: Steam
+    type: select
+    proxies:
+      - 🌐 主代理
       - 🎮 游戏娱乐
       - 📥 下载加速
     include-all: true
-  - name: Capcom
+  - name: Stripe
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
+      - 💳 金融支付
+      - 🛒 跨境电商
+      - 🏢 企业服务
+      - 💻 软件开发
+    include-all: true
+  - name: Stytch
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🔐 身份安全
+      - 💻 软件开发
+    include-all: true
+  - name: Substack
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📚 新闻知识
+      - 📱 社交平台
+    include-all: true
+  - name: Suno
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 🎬 流媒体
+    include-all: true
+  - name: Supabase
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+      - 🔐 身份安全
+    include-all: true
+  - name: Supercell
+    type: select
+    proxies:
+      - 🌐 主代理
       - 🎮 游戏娱乐
       - 📥 下载加速
     include-all: true
-  - name: itch.io
+  - name: SurveyMonkey
     type: select
     proxies:
-      - NR-Main
-      - 🎮 游戏娱乐
+      - 🌐 主代理
+      - 📋 办公协作
+    include-all: true
+  - name: Sync.com
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
       - 📥 下载加速
     include-all: true
-  - name: Modrinth
+  - name: Synthesia
     type: select
     proxies:
-      - NR-Main
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 🎬 流媒体
     include-all: true
-  - name: CurseForge
+  - name: Target
     type: select
     proxies:
-      - NR-Main
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🌐 主代理
+      - 🛒 跨境电商
     include-all: true
-  - name: Nexus Mods
+  - name: Telegram
     type: select
     proxies:
-      - NR-Main
-      - 🎮 游戏娱乐
-      - 📥 下载加速
+      - 🌐 主代理
+      - 💬 即时通信
+      - 📱 社交平台
     include-all: true
-  - name: CNN
+  - name: Tello
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
+      - 📡 海外通信
+    include-all: true
+  - name: Telnyx
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📡 海外通信
+      - 💻 软件开发
+    include-all: true
+  - name: Temu
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+    include-all: true
+  - name: test-ipv6
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🧪 网络诊断
+    include-all: true
+  - name: The Economist
+    type: select
+    proxies:
+      - 🌐 主代理
       - 📚 新闻知识
     include-all: true
   - name: The Guardian
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
+      - 📚 新闻知识
+    include-all: true
+  - name: The New York Times
+    type: select
+    proxies:
+      - 🌐 主代理
       - 📚 新闻知识
     include-all: true
   - name: The Wall Street Journal
     type: select
     proxies:
-      - NR-Main
-      - 📚 新闻知识
-    include-all: true
-  - name: The Economist
-    type: select
-    proxies:
-      - NR-Main
-      - 📚 新闻知识
-    include-all: true
-  - name: Associated Press
-    type: select
-    proxies:
-      - NR-Main
-      - 📚 新闻知识
-    include-all: true
-  - name: Al Jazeera
-    type: select
-    proxies:
-      - NR-Main
-      - 📚 新闻知识
-    include-all: true
-  - name: Nikkei Asia
-    type: select
-    proxies:
-      - NR-Main
+      - 🌐 主代理
       - 📚 新闻知识
     include-all: true
   - name: The Washington Post
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 📚 新闻知识
     include-all: true
-  - name: Duolingo
+  - name: Threema
     type: select
     proxies:
-      - NR-Main
-      - 📚 新闻知识
+      - 🌐 主代理
+      - 📱 社交平台
+      - 💬 即时通信
     include-all: true
-  - name: Khan Academy
+  - name: TickTick 国际版
     type: select
     proxies:
-      - NR-Main
-      - 📚 新闻知识
+      - 🌐 主代理
+      - 📋 办公协作
     include-all: true
-  - name: Skillshare
+  - name: Tidal
     type: select
     proxies:
-      - NR-Main
-      - 📚 新闻知识
+      - 🌐 主代理
+      - 🎬 流媒体
     include-all: true
-  - name: Quizlet
+  - name: TikTok
     type: select
     proxies:
-      - NR-Main
-      - 📚 新闻知识
+      - 🌐 主代理
+      - 📱 社交平台
+      - 📢 广告营销
+      - 🛒 跨境电商
+      - 🎬 流媒体
     include-all: true
-  - name: ResearchGate
+  - name: Tinder
     type: select
     proxies:
-      - NR-Main
-      - 📚 新闻知识
+      - 🌐 主代理
+      - 📱 社交平台
     include-all: true
-  - name: JSTOR
+  - name: Titan
     type: select
     proxies:
-      - NR-Main
-      - 📚 新闻知识
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 🏢 企业服务
     include-all: true
-  - name: PubMed
+  - name: T-Mobile
     type: select
     proxies:
-      - NR-Main
-      - 📚 新闻知识
+      - 🌐 主代理
+      - 📡 海外通信
     include-all: true
-  - name: ScienceDirect
+  - name: Todoist
     type: select
     proxies:
-      - NR-Main
-      - 📚 新闻知识
+      - 🌐 主代理
+      - 📋 办公协作
     include-all: true
-  - name: Springer Nature
+  - name: Together AI
     type: select
     proxies:
-      - NR-Main
-      - 📚 新闻知识
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
     include-all: true
-  - name: Speedtest by Ookla
+  - name: Token2
     type: select
     proxies:
-      - NR-Main
-      - 🧪 网络诊断
+      - 🌐 主代理
+      - 🔐 身份安全
     include-all: true
-  - name: IPinfo
+  - name: Tokopedia
     type: select
     proxies:
-      - NR-Main
-      - 🧪 网络诊断
+      - 🌐 主代理
+      - 🛒 跨境电商
     include-all: true
-  - name: IPWhois
+  - name: Toptal
     type: select
     proxies:
-      - NR-Main
-      - 🧪 网络诊断
+      - 🌐 主代理
+      - 🏢 企业服务
+      - 📋 办公协作
     include-all: true
-  - name: WhatIsMyIP
+  - name: TradingView
     type: select
     proxies:
-      - NR-Main
-      - 🧪 网络诊断
+      - 🌐 主代理
+      - 💳 金融支付
     include-all: true
-  - name: ipleak.net
+  - name: Trello
     type: select
     proxies:
-      - NR-Main
-      - 🧪 网络诊断
+      - 🌐 主代理
+      - 📋 办公协作
+      - 💬 即时通信
     include-all: true
-  - name: Booking.com
+  - name: Tripadvisor
     type: select
     proxies:
-      - NR-Main
-      - ✈️ 旅行出行
-    include-all: true
-  - name: Airbnb
-    type: select
-    proxies:
-      - NR-Main
-      - ✈️ 旅行出行
-    include-all: true
-  - name: Agoda
-    type: select
-    proxies:
-      - NR-Main
-      - ✈️ 旅行出行
-    include-all: true
-  - name: Expedia
-    type: select
-    proxies:
-      - NR-Main
-      - ✈️ 旅行出行
-    include-all: true
-  - name: Hotels.com
-    type: select
-    proxies:
-      - NR-Main
+      - 🌐 主代理
       - ✈️ 旅行出行
     include-all: true
   - name: Trip.com 国际版
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - ✈️ 旅行出行
     include-all: true
-  - name: Skyscanner
+  - name: Tubi
     type: select
     proxies:
-      - NR-Main
-      - ✈️ 旅行出行
+      - 🌐 主代理
+      - 🎬 流媒体
     include-all: true
-  - name: KAYAK
+  - name: Tumblr
     type: select
     proxies:
-      - NR-Main
-      - ✈️ 旅行出行
+      - 🌐 主代理
+      - 📱 社交平台
     include-all: true
-  - name: Tripadvisor
+  - name: Tuta
     type: select
     proxies:
-      - NR-Main
-      - ✈️ 旅行出行
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 🔐 身份安全
     include-all: true
-  - name: Klook
+  - name: TVING
     type: select
     proxies:
-      - NR-Main
-      - ✈️ 旅行出行
+      - 🌐 主代理
+      - 🎬 流媒体
+    include-all: true
+  - name: TVNZ+
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎬 流媒体
+    include-all: true
+  - name: Twilio
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📡 海外通信
+      - 💻 软件开发
+      - 📧 邮件服务
+    include-all: true
+  - name: Twitch
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎬 流媒体
+      - 🎮 游戏娱乐
+      - 📱 社交平台
+    include-all: true
+  - name: Typeform
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
     include-all: true
   - name: Uber
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - ✈️ 旅行出行
     include-all: true
-  - name: Lyft
+  - name: Ubigi
     type: select
     proxies:
-      - NR-Main
-      - ✈️ 旅行出行
+      - 🌐 主代理
+      - 📡 海外通信
     include-all: true
-  - name: Grab
+  - name: Ubisoft
     type: select
     proxies:
-      - NR-Main
-      - ✈️ 旅行出行
+      - 🌐 主代理
+      - 🎮 游戏娱乐
+      - 📥 下载加速
     include-all: true
-  - name: Bolt 出行
+  - name: Udemy
     type: select
     proxies:
-      - NR-Main
-      - ✈️ 旅行出行
+      - 🌐 主代理
+      - 📚 新闻知识
     include-all: true
-  - name: DoorDash
+  - name: Ultra Mobile
     type: select
     proxies:
-      - NR-Main
-      - ✈️ 旅行出行
+      - 🌐 主代理
+      - 📡 海外通信
     include-all: true
-  - name: Deliveroo
+  - name: U-NEXT
     type: select
     proxies:
-      - NR-Main
-      - ✈️ 旅行出行
+      - 🌐 主代理
+      - 🎬 流媒体
     include-all: true
-  - name: foodpanda
+  - name: UPS
     type: select
     proxies:
-      - NR-Main
-      - ✈️ 旅行出行
+      - 🌐 主代理
+      - 🚚 物流供应链
     include-all: true
-  - name: Instacart
+  - name: Upstash
     type: select
     proxies:
-      - NR-Main
-      - ✈️ 旅行出行
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
     include-all: true
   - name: Upwork
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 🏢 企业服务
       - 📋 办公协作
     include-all: true
-  - name: Fiverr
+  - name: US Mobile
     type: select
     proxies:
-      - NR-Main
-      - 🏢 企业服务
+      - 🌐 主代理
+      - 📡 海外通信
+    include-all: true
+  - name: USPS
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🚚 物流供应链
+    include-all: true
+  - name: Venmo
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+    include-all: true
+  - name: Vercel
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+      - 🌍 域名建站
+      - 🤖 人工智能
+    include-all: true
+  - name: Verizon
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📡 海外通信
+    include-all: true
+  - name: Viber
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💬 即时通信
+    include-all: true
+  - name: Viki
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎬 流媒体
+    include-all: true
+  - name: Vimeo
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎬 流媒体
+    include-all: true
+  - name: Vinted
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+    include-all: true
+  - name: Visible
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📡 海外通信
+    include-all: true
+  - name: Viu
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎬 流媒体
+    include-all: true
+  - name: Vodafone UK
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📡 海外通信
+    include-all: true
+  - name: Vonage
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📡 海外通信
+      - 💻 软件开发
+    include-all: true
+  - name: Vultr
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Walmart
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+    include-all: true
+  - name: Wargaming
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎮 游戏娱乐
+      - 📥 下载加速
+    include-all: true
+  - name: Wasabi
+    type: select
+    proxies:
+      - 🌐 主代理
+      - ☁️ 云计算
+      - 💻 软件开发
+    include-all: true
+  - name: Wayfair
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+    include-all: true
+  - name: Webflow
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🌍 域名建站
       - 📋 办公协作
     include-all: true
-  - name: Freelancer.com
+  - name: Webull
     type: select
     proxies:
-      - NR-Main
-      - 🏢 企业服务
-      - 📋 办公协作
-    include-all: true
-  - name: Toptal
-    type: select
-    proxies:
-      - NR-Main
-      - 🏢 企业服务
-      - 📋 办公协作
-    include-all: true
-  - name: Indeed
-    type: select
-    proxies:
-      - NR-Main
-      - 🏢 企业服务
-      - 📋 办公协作
-    include-all: true
-  - name: Glassdoor
-    type: select
-    proxies:
-      - NR-Main
-      - 🏢 企业服务
-      - 📋 办公协作
+      - 🌐 主代理
+      - 💳 金融支付
     include-all: true
   - name: Wellfound
     type: select
     proxies:
-      - NR-Main
+      - 🌐 主代理
       - 🏢 企业服务
       - 📋 办公协作
+    include-all: true
+  - name: WeTransfer
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+      - 📥 下载加速
+    include-all: true
+  - name: WeTV
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🎬 流媒体
+    include-all: true
+  - name: Weverse
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📱 社交平台
+    include-all: true
+  - name: WhatIsMyIP
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🧪 网络诊断
+    include-all: true
+  - name: Whatnot
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+    include-all: true
+  - name: Whimsical
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+    include-all: true
+  - name: Wikipedia
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📚 新闻知识
+    include-all: true
+  - name: Windsurf
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Wise
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+    include-all: true
+  - name: Wix
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🌍 域名建站
+      - 📋 办公协作
+    include-all: true
+  - name: WooCommerce
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+      - 🌍 域名建站
+    include-all: true
+  - name: WordPress
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🌍 域名建站
+      - 📋 办公协作
+    include-all: true
+  - name: Workday
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: WorkOS
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🔐 身份安全
+      - 💻 软件开发
+    include-all: true
+  - name: WorldFirst
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+      - 🛒 跨境电商
+      - 🏢 企业服务
+      - 💻 软件开发
+    include-all: true
+  - name: X
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📱 社交平台
+      - 📢 广告营销
+    include-all: true
+  - name: xAI
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🤖 人工智能
+      - 💻 软件开发
+    include-all: true
+  - name: Xero
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🏢 企业服务
+      - 💳 金融支付
+      - 📋 办公协作
+    include-all: true
+  - name: Yahoo
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+    include-all: true
+  - name: Yandex
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 📋 办公协作
+    include-all: true
+  - name: Yarn
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Yubico
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🔐 身份安全
+    include-all: true
+  - name: YunExpress
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🚚 物流供应链
+    include-all: true
+  - name: Zalando
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🛒 跨境电商
+    include-all: true
+  - name: Zalo
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📱 社交平台
+      - 💬 即时通信
+    include-all: true
+  - name: Zapier
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📋 办公协作
+      - 💻 软件开发
+      - 🤖 人工智能
+    include-all: true
+  - name: Zed
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💻 软件开发
+      - 📥 下载加速
+    include-all: true
+  - name: Zelle
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💳 金融支付
+    include-all: true
+  - name: Zendesk
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📢 广告营销
+      - 🏢 企业服务
+      - 📋 办公协作
+    include-all: true
+  - name: ZeroSSL
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 🌍 域名建站
+      - 🔐 身份安全
+      - 💻 软件开发
+    include-all: true
+  - name: Zoho
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 📧 邮件服务
+      - 📋 办公协作
+      - 🏢 企业服务
+    include-all: true
+  - name: Zoom
+    type: select
+    proxies:
+      - 🌐 主代理
+      - 💬 即时通信
+      - 📋 办公协作
+      - 🤖 人工智能
+    include-all: true
+  - name: 🌍 其他海外服务
+    type: select
+    proxies:
+      - 🌐 主代理
+    include-all: true
+  - name: 🐟 漏网之鱼
+    type: select
+    proxies:
+      - 🌐 主代理
     include-all: true
 hosts: {} #!replace
