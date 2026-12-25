@@ -58,12 +58,17 @@ try {
           count++;
         }
       }
-  for (const file of ["managed", "filtered"]) {
+  for (const file of [
+    "managed",
+    "filtered",
+    "Network Rules · 业务版带地区分组",
+    "Network Rules · 过滤版带地区分组",
+  ]) {
     const script = readFileSync("dist/flclash/" + file + ".js", "utf8");
     for (const c of [
       {
         proxies: [
-          { name: "Example", type: "socks5", server: "127.0.0.1", port: 1081 },
+          { name: "香港 01", type: "socks5", server: "127.0.0.1", port: 1081 },
         ],
         rules: ["MATCH,REJECT"],
       },

@@ -12,6 +12,8 @@ const disk = dest && dest !== "local";
 async function check() {
   async function get(path: string) {
     if (
+      path !== "flclash/Network Rules · 业务版带地区分组.js" &&
+      path !== "flclash/Network Rules · 过滤版带地区分组.js" &&
       path !== "flclash/Network Rules · 业务版.js" &&
       path !== "flclash/Network Rules · 过滤版.js" &&
       !/^[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)?\.(?:yaml|js|html|stoverride|json)$/.test(
