@@ -13,3 +13,7 @@
 ## 托管过滤版
 
 同一 V2Fly 提交的 category-ads、category-telemetry 由 node scripts/filter.ts 路径提取。仅接受域名后缀及符合标签的引用，跳过正则、关键字和精确主机条目。排除与海外业务目录重合的父子域及部分推送、支付、广告平台和验证服务。构建时再校验冲突和数量。此表仅供 filtered 入口使用，与早期 privacy 小表独立。规则库不依赖第三方动态脚本。每次上游更新须在人工查看差异后重新构建。
+
+## 托管产品映射
+
+src/platforms.json 为手工整理的候选域名，平台选题参考 [a16z](https://a16z.com/100-gen-ai-apps-7/) 和 [Radar](https://blog.cloudflare.com/radar-2025-year-in-review-internet-services/)。排名不作为域名归属证明。过滤版可能优先拒绝平台下的遥测子域，业务版不附加此拦截。

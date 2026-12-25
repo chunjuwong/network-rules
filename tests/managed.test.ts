@@ -34,8 +34,8 @@ for (const name of ["managed", "filtered"]) {
     expect(x.rules.some((r: string) => r.includes("google.com,REJECT"))).toBe(
       false,
     );
-    expect(x.rules.at(-1)).toBe("MATCH,NR-Main");
-    expect(x["proxy-groups"]).toEqual([
+    expect(x.rules.at(-1)).toBe("MATCH,🐟 漏网之鱼");
+    expect(x["proxy-groups"].slice(0, 1)).toEqual([
       { name: "NR-Main", type: "select", proxies: ["A"] },
     ]);
     expect(apply(name, x)).toEqual(x);
