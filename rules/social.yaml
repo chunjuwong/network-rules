@@ -1,3 +1,46 @@
+# MIT License
+# 
+# Copyright (c) 2018-2019 V2Ray
+# 
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+# 
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+# 
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+# 
+# MIT License
+# 
+# Copyright (c) 2017 Yifan Gao
+# 
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+# 
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+# 
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
 payload:
   - +.bitmoji.com
   - +.bsky.app
@@ -10,14 +53,18 @@ payload:
   - +.fbcdn.net
   - +.fbsbx.com
   - +.ig.me
+  - +.igcdn.com
+  - +.igtv.com
   - +.instagram.com
   - +.lemon8-app.com
   - +.licdn.com
   - +.linkedin.com
+  - +.lnkd.in
   - +.mastodon.social
   - +.messenger.com
   - +.meta.com
   - +.muscdn.com
+  - +.musical.ly
   - +.oculus.com
   - +.pinimg.com
   - +.pinterest.com
@@ -32,12 +79,42 @@ payload:
   - +.t.co
   - +.threads.com
   - +.threads.net
+  - +.tik-tokapi.com
+  - +.tiktok-minis.com
+  - +.tiktok-row.net
   - +.tiktok.com
+  - +.tiktokcdn-eu.com
   - +.tiktokcdn-us.com
+  - +.tiktokcdn-us.com.edgesuite.net
   - +.tiktokcdn.com
+  - +.tiktokcdn.com.akamaized.net
+  - +.tiktokcdn.com.edgesuite.net
+  - +.tiktokd.net
+  - +.tiktokd.org
+  - +.tiktokeu-cdn.com
+  - +.tiktokglobalshopv.com
+  - +.tiktokminis.us
+  - +.tiktokrow-cdn.com
   - +.tiktokshop.com
+  - +.tiktokstaticb.com
   - +.tiktokv.com
+  - +.tiktokv.com.edgekey.net
+  - +.tiktokv.com.edgesuite.net
+  - +.tiktokv.eu
+  - +.tiktokv.us
+  - +.tiktokvapp.com
+  - +.tiktokw.eu
+  - +.tiktokw.us
+  - +.ttcdn-us.com
+  - +.ttlivecdn.com
+  - +.ttoverseaus.net
+  - +.ttwstatic.com
   - +.tumblr.com
+  - +.tweetdeck.com
   - +.twimg.com
   - +.twitter.com
+  - +.twittercommunity.com
+  - +.twitteroauth.com
+  - +.twtrdns.net
+  - +.twvid.com
   - +.x.com

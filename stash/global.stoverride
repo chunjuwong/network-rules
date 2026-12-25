@@ -1,3 +1,46 @@
+# MIT License
+# 
+# Copyright (c) 2018-2019 V2Ray
+# 
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+# 
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+# 
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+# 
+# MIT License
+# 
+# Copyright (c) 2017 Yifan Gao
+# 
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+# 
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+# 
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
 name: Network Rules global
 arguments-version: 1
 arguments:
@@ -17,14 +60,18 @@ rules:
   - DOMAIN-SUFFIX,fbcdn.net,${args.exit}
   - DOMAIN-SUFFIX,fbsbx.com,${args.exit}
   - DOMAIN-SUFFIX,ig.me,${args.exit}
+  - DOMAIN-SUFFIX,igcdn.com,${args.exit}
+  - DOMAIN-SUFFIX,igtv.com,${args.exit}
   - DOMAIN-SUFFIX,instagram.com,${args.exit}
   - DOMAIN-SUFFIX,lemon8-app.com,${args.exit}
   - DOMAIN-SUFFIX,licdn.com,${args.exit}
   - DOMAIN-SUFFIX,linkedin.com,${args.exit}
+  - DOMAIN-SUFFIX,lnkd.in,${args.exit}
   - DOMAIN-SUFFIX,mastodon.social,${args.exit}
   - DOMAIN-SUFFIX,messenger.com,${args.exit}
   - DOMAIN-SUFFIX,meta.com,${args.exit}
   - DOMAIN-SUFFIX,muscdn.com,${args.exit}
+  - DOMAIN-SUFFIX,musical.ly,${args.exit}
   - DOMAIN-SUFFIX,oculus.com,${args.exit}
   - DOMAIN-SUFFIX,pinimg.com,${args.exit}
   - DOMAIN-SUFFIX,pinterest.com,${args.exit}
@@ -39,32 +86,79 @@ rules:
   - DOMAIN-SUFFIX,t.co,${args.exit}
   - DOMAIN-SUFFIX,threads.com,${args.exit}
   - DOMAIN-SUFFIX,threads.net,${args.exit}
+  - DOMAIN-SUFFIX,tik-tokapi.com,${args.exit}
+  - DOMAIN-SUFFIX,tiktok-minis.com,${args.exit}
+  - DOMAIN-SUFFIX,tiktok-row.net,${args.exit}
   - DOMAIN-SUFFIX,tiktok.com,${args.exit}
+  - DOMAIN-SUFFIX,tiktokcdn-eu.com,${args.exit}
   - DOMAIN-SUFFIX,tiktokcdn-us.com,${args.exit}
+  - DOMAIN-SUFFIX,tiktokcdn-us.com.edgesuite.net,${args.exit}
   - DOMAIN-SUFFIX,tiktokcdn.com,${args.exit}
+  - DOMAIN-SUFFIX,tiktokcdn.com.akamaized.net,${args.exit}
+  - DOMAIN-SUFFIX,tiktokcdn.com.edgesuite.net,${args.exit}
+  - DOMAIN-SUFFIX,tiktokd.net,${args.exit}
+  - DOMAIN-SUFFIX,tiktokd.org,${args.exit}
+  - DOMAIN-SUFFIX,tiktokeu-cdn.com,${args.exit}
+  - DOMAIN-SUFFIX,tiktokglobalshopv.com,${args.exit}
+  - DOMAIN-SUFFIX,tiktokminis.us,${args.exit}
+  - DOMAIN-SUFFIX,tiktokrow-cdn.com,${args.exit}
   - DOMAIN-SUFFIX,tiktokshop.com,${args.exit}
+  - DOMAIN-SUFFIX,tiktokstaticb.com,${args.exit}
   - DOMAIN-SUFFIX,tiktokv.com,${args.exit}
+  - DOMAIN-SUFFIX,tiktokv.com.edgekey.net,${args.exit}
+  - DOMAIN-SUFFIX,tiktokv.com.edgesuite.net,${args.exit}
+  - DOMAIN-SUFFIX,tiktokv.eu,${args.exit}
+  - DOMAIN-SUFFIX,tiktokv.us,${args.exit}
+  - DOMAIN-SUFFIX,tiktokvapp.com,${args.exit}
+  - DOMAIN-SUFFIX,tiktokw.eu,${args.exit}
+  - DOMAIN-SUFFIX,tiktokw.us,${args.exit}
+  - DOMAIN-SUFFIX,ttcdn-us.com,${args.exit}
+  - DOMAIN-SUFFIX,ttlivecdn.com,${args.exit}
+  - DOMAIN-SUFFIX,ttoverseaus.net,${args.exit}
+  - DOMAIN-SUFFIX,ttwstatic.com,${args.exit}
   - DOMAIN-SUFFIX,tumblr.com,${args.exit}
+  - DOMAIN-SUFFIX,tweetdeck.com,${args.exit}
   - DOMAIN-SUFFIX,twimg.com,${args.exit}
   - DOMAIN-SUFFIX,twitter.com,${args.exit}
+  - DOMAIN-SUFFIX,twittercommunity.com,${args.exit}
+  - DOMAIN-SUFFIX,twitteroauth.com,${args.exit}
+  - DOMAIN-SUFFIX,twtrdns.net,${args.exit}
+  - DOMAIN-SUFFIX,twvid.com,${args.exit}
   - DOMAIN-SUFFIX,x.com,${args.exit}
+  - DOMAIN-SUFFIX,cdn-telegram.org,${args.exit}
+  - DOMAIN-SUFFIX,dis.gd,${args.exit}
   - DOMAIN-SUFFIX,discord.com,${args.exit}
+  - DOMAIN-SUFFIX,discord.dev,${args.exit}
   - DOMAIN-SUFFIX,discord.gg,${args.exit}
+  - DOMAIN-SUFFIX,discord.media,${args.exit}
+  - DOMAIN-SUFFIX,discordactivities.com,${args.exit}
   - DOMAIN-SUFFIX,discordapp.com,${args.exit}
   - DOMAIN-SUFFIX,discordapp.net,${args.exit}
+  - DOMAIN-SUFFIX,discordstatus.com,${args.exit}
   - DOMAIN-SUFFIX,kakao.com,${args.exit}
   - DOMAIN-SUFFIX,line-apps.com,${args.exit}
   - DOMAIN-SUFFIX,line.me,${args.exit}
+  - DOMAIN-SUFFIX,signal.art,${args.exit}
+  - DOMAIN-SUFFIX,signal.group,${args.exit}
+  - DOMAIN-SUFFIX,signal.link,${args.exit}
+  - DOMAIN-SUFFIX,signal.me,${args.exit}
   - DOMAIN-SUFFIX,signal.org,${args.exit}
+  - DOMAIN-SUFFIX,signal.tube,${args.exit}
   - DOMAIN-SUFFIX,t.me,${args.exit}
+  - DOMAIN-SUFFIX,tdesktop.com,${args.exit}
   - DOMAIN-SUFFIX,telegra.ph,${args.exit}
   - DOMAIN-SUFFIX,telegram-cdn.org,${args.exit}
+  - DOMAIN-SUFFIX,telegram.dog,${args.exit}
   - DOMAIN-SUFFIX,telegram.me,${args.exit}
   - DOMAIN-SUFFIX,telegram.org,${args.exit}
+  - DOMAIN-SUFFIX,telesco.pe,${args.exit}
+  - DOMAIN-SUFFIX,tg.dev,${args.exit}
+  - DOMAIN-SUFFIX,tx.me,${args.exit}
   - DOMAIN-SUFFIX,viber.com,${args.exit}
   - DOMAIN-SUFFIX,wa.me,${args.exit}
   - DOMAIN-SUFFIX,whatsapp.com,${args.exit}
   - DOMAIN-SUFFIX,whatsapp.net,${args.exit}
+  - DOMAIN-SUFFIX,whispersystems.org,${args.exit}
   - DOMAIN-SUFFIX,zoom.com,${args.exit}
   - DOMAIN-SUFFIX,zoom.us,${args.exit}
   - DOMAIN-SUFFIX,addy.io,${args.exit}
@@ -98,6 +192,7 @@ rules:
   - DOMAIN-SUFFIX,mxroute.com,${args.exit}
   - DOMAIN-SUFFIX,naver.com,${args.exit}
   - DOMAIN-SUFFIX,outlook.com,${args.exit}
+  - DOMAIN-SUFFIX,pm-bounces.ch,${args.exit}
   - DOMAIN-SUFFIX,pm.me,${args.exit}
   - DOMAIN-SUFFIX,posteo.de,${args.exit}
   - DOMAIN-SUFFIX,postmarkapp.com,${args.exit}
@@ -106,8 +201,11 @@ rules:
   - DOMAIN-SUFFIX,proton.me,${args.exit}
   - DOMAIN-SUFFIX,protonmail.ch,${args.exit}
   - DOMAIN-SUFFIX,protonmail.com,${args.exit}
+  - DOMAIN-SUFFIX,protonmail.net,${args.exit}
   - DOMAIN-SUFFIX,protonstatus.com,${args.exit}
+  - DOMAIN-SUFFIX,protonusercontent.com,${args.exit}
   - DOMAIN-SUFFIX,protonvpn.com,${args.exit}
+  - DOMAIN-SUFFIX,protonvpn.net,${args.exit}
   - DOMAIN-SUFFIX,purelymail.com,${args.exit}
   - DOMAIN-SUFFIX,rambler.ru,${args.exit}
   - DOMAIN-SUFFIX,relay.firefox.com,${args.exit}
@@ -130,11 +228,15 @@ rules:
   - DOMAIN-SUFFIX,yastatic.net,${args.exit}
   - DOMAIN-SUFFIX,yimg.com,${args.exit}
   - DOMAIN-SUFFIX,zoho.com,${args.exit}
+  - DOMAIN-SUFFIX,zoho.com.au,${args.exit}
   - DOMAIN-SUFFIX,zoho.eu,${args.exit}
+  - DOMAIN-SUFFIX,zoho.in,${args.exit}
   - DOMAIN-SUFFIX,zohocdn.com,${args.exit}
   - DOMAIN-SUFFIX,zohomail.com,${args.exit}
   - DOMAIN-SUFFIX,zohopublic.com,${args.exit}
   - DOMAIN-SUFFIX,zohostatic.com,${args.exit}
+  - DOMAIN-SUFFIX,zohostatic.in,${args.exit}
+  - DOMAIN-SUFFIX,zohowebstatic.com,${args.exit}
   - DOMAIN-SUFFIX,1password.com,${args.exit}
   - DOMAIN-SUFFIX,1password.eu,${args.exit}
   - DOMAIN-SUFFIX,2fas.com,${args.exit}
@@ -209,9 +311,19 @@ rules:
   - DOMAIN-SUFFIX,onedrive.com,${args.exit}
   - DOMAIN-SUFFIX,aistudio.google.com,${args.exit}
   - DOMAIN-SUFFIX,anthropic.com,${args.exit}
+  - DOMAIN-SUFFIX,chat.com,${args.exit}
   - DOMAIN-SUFFIX,chatgpt.com,${args.exit}
+  - DOMAIN-SUFFIX,chatgpt.livekit.cloud,${args.exit}
   - DOMAIN-SUFFIX,claude.ai,${args.exit}
+  - DOMAIN-SUFFIX,claude.app,${args.exit}
   - DOMAIN-SUFFIX,claude.com,${args.exit}
+  - DOMAIN-SUFFIX,claude.dev,${args.exit}
+  - DOMAIN-SUFFIX,claude.new,${args.exit}
+  - DOMAIN-SUFFIX,claude.site,${args.exit}
+  - DOMAIN-SUFFIX,claudemcpclient.com,${args.exit}
+  - DOMAIN-SUFFIX,claudemcpcontent.com,${args.exit}
+  - DOMAIN-SUFFIX,claudepages.dev,${args.exit}
+  - DOMAIN-SUFFIX,claudeusercontent.com,${args.exit}
   - DOMAIN-SUFFIX,cursor.com,${args.exit}
   - DOMAIN-SUFFIX,cursor.sh,${args.exit}
   - DOMAIN-SUFFIX,dify.ai,${args.exit}
@@ -229,20 +341,24 @@ rules:
   - DOMAIN-SUFFIX,n8n.io,${args.exit}
   - DOMAIN-SUFFIX,notebooklm.google.com,${args.exit}
   - DOMAIN-SUFFIX,oaistatic.com,${args.exit}
+  - DOMAIN-SUFFIX,oaistatsig.com,${args.exit}
   - DOMAIN-SUFFIX,oaiusercontent.com,${args.exit}
   - DOMAIN-SUFFIX,ollama.com,${args.exit}
   - DOMAIN-SUFFIX,openai.com,${args.exit}
+  - DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net,${args.exit}
   - DOMAIN-SUFFIX,openrouter.ai,${args.exit}
   - DOMAIN-SUFFIX,perplexity.ai,${args.exit}
   - DOMAIN-SUFFIX,poe.com,${args.exit}
   - DOMAIN-SUFFIX,replicate.com,${args.exit}
   - DOMAIN-SUFFIX,runwayml.com,${args.exit}
+  - DOMAIN-SUFFIX,searchgpt.com,${args.exit}
   - DOMAIN-SUFFIX,sora.com,${args.exit}
   - DOMAIN-SUFFIX,stability.ai,${args.exit}
   - DOMAIN-SUFFIX,suno.com,${args.exit}
   - DOMAIN-SUFFIX,together.ai,${args.exit}
   - DOMAIN-SUFFIX,windsurf.com,${args.exit}
   - DOMAIN-SUFFIX,x.ai,${args.exit}
+  - DOMAIN-SUFFIX,z.ai,${args.exit}
   - DOMAIN-SUFFIX,zapier.com,${args.exit}
   - DOMAIN-SUFFIX,anaconda.com,${args.exit}
   - DOMAIN-SUFFIX,anaconda.org,${args.exit}
@@ -252,13 +368,22 @@ rules:
   - DOMAIN-SUFFIX,crates.io,${args.exit}
   - DOMAIN-SUFFIX,deno.com,${args.exit}
   - DOMAIN-SUFFIX,deno.land,${args.exit}
+  - DOMAIN-SUFFIX,dependabot.com,${args.exit}
   - DOMAIN-SUFFIX,docker.com,${args.exit}
   - DOMAIN-SUFFIX,docker.io,${args.exit}
   - DOMAIN-SUFFIX,ghcr.io,${args.exit}
+  - DOMAIN-SUFFIX,git.io,${args.exit}
+  - DOMAIN-SUFFIX,github.blog,${args.exit}
   - DOMAIN-SUFFIX,github.com,${args.exit}
+  - DOMAIN-SUFFIX,github.community,${args.exit}
   - DOMAIN-SUFFIX,github.dev,${args.exit}
   - DOMAIN-SUFFIX,github.io,${args.exit}
+  - DOMAIN-SUFFIX,githubapp.com,${args.exit}
   - DOMAIN-SUFFIX,githubassets.com,${args.exit}
+  - DOMAIN-SUFFIX,githubnext.com,${args.exit}
+  - DOMAIN-SUFFIX,githubpreview.dev,${args.exit}
+  - DOMAIN-SUFFIX,githubstatus.com,${args.exit}
+  - DOMAIN-SUFFIX,githubsupport.com,${args.exit}
   - DOMAIN-SUFFIX,githubusercontent.com,${args.exit}
   - DOMAIN-SUFFIX,gitlab.com,${args.exit}
   - DOMAIN-SUFFIX,go.dev,${args.exit}
@@ -331,9 +456,14 @@ rules:
   - DOMAIN-SUFFIX,printful.com,${args.exit}
   - DOMAIN-SUFFIX,printify.com,${args.exit}
   - DOMAIN-SUFFIX,shein.com,${args.exit}
+  - DOMAIN-SUFFIX,shop.app,${args.exit}
   - DOMAIN-SUFFIX,shopee.com,${args.exit}
   - DOMAIN-SUFFIX,shopify.com,${args.exit}
+  - DOMAIN-SUFFIX,shopify.dev,${args.exit}
   - DOMAIN-SUFFIX,shopifycdn.com,${args.exit}
+  - DOMAIN-SUFFIX,shopifycloud.com,${args.exit}
+  - DOMAIN-SUFFIX,shopifystatus.com,${args.exit}
+  - DOMAIN-SUFFIX,shopifysvc.com,${args.exit}
   - DOMAIN-SUFFIX,shoplazza.com,${args.exit}
   - DOMAIN-SUFFIX,shopline.com,${args.exit}
   - DOMAIN-SUFFIX,spocket.co,${args.exit}
@@ -354,8 +484,11 @@ rules:
   - DOMAIN-SUFFIX,relayfi.com,${args.exit}
   - DOMAIN-SUFFIX,revolut.com,${args.exit}
   - DOMAIN-SUFFIX,stripe.com,${args.exit}
+  - DOMAIN-SUFFIX,stripe.events,${args.exit}
+  - DOMAIN-SUFFIX,stripe.global,${args.exit}
   - DOMAIN-SUFFIX,stripe.network,${args.exit}
   - DOMAIN-SUFFIX,stripeassets.com,${args.exit}
+  - DOMAIN-SUFFIX,stripecdn.com,${args.exit}
   - DOMAIN-SUFFIX,tradingview.com,${args.exit}
   - DOMAIN-SUFFIX,wise.com,${args.exit}
   - DOMAIN-SUFFIX,worldfirst.com,${args.exit}
@@ -438,8 +571,11 @@ rules:
   - DOMAIN-SUFFIX,kick.com,${args.exit}
   - DOMAIN-SUFFIX,max.com,${args.exit}
   - DOMAIN-SUFFIX,netflix.com,${args.exit}
+  - DOMAIN-SUFFIX,netflix.net,${args.exit}
   - DOMAIN-SUFFIX,nflxext.com,${args.exit}
+  - DOMAIN-SUFFIX,nflximg.com,${args.exit}
   - DOMAIN-SUFFIX,nflximg.net,${args.exit}
+  - DOMAIN-SUFFIX,nflxsearch.net,${args.exit}
   - DOMAIN-SUFFIX,nflxso.net,${args.exit}
   - DOMAIN-SUFFIX,nflxvideo.net,${args.exit}
   - DOMAIN-SUFFIX,paramountplus.com,${args.exit}
@@ -454,8 +590,10 @@ rules:
   - DOMAIN-SUFFIX,ttvnw.net,${args.exit}
   - DOMAIN-SUFFIX,twitch.tv,${args.exit}
   - DOMAIN-SUFFIX,vimeo.com,${args.exit}
+  - DOMAIN-SUFFIX,wide-youtube.l.google.com,${args.exit}
   - DOMAIN-SUFFIX,youtu.be,${args.exit}
   - DOMAIN-SUFFIX,youtube-nocookie.com,${args.exit}
+  - DOMAIN-SUFFIX,youtube-ui.l.google.com,${args.exit}
   - DOMAIN-SUFFIX,youtube.com,${args.exit}
   - DOMAIN-SUFFIX,ytimg.com,${args.exit}
   - DOMAIN-SUFFIX,battle.net,${args.exit}
@@ -500,3 +638,10 @@ rules:
   - DOMAIN-SUFFIX,udemy.com,${args.exit}
   - DOMAIN-SUFFIX,wikimedia.org,${args.exit}
   - DOMAIN-SUFFIX,wikipedia.org,${args.exit}
+  - DOMAIN-SUFFIX,api.ipify.org,${args.exit}
+  - DOMAIN-SUFFIX,api6.ipify.org,${args.exit}
+  - DOMAIN-SUFFIX,api64.ipify.org,${args.exit}
+  - DOMAIN-SUFFIX,browserleaks.com,${args.exit}
+  - DOMAIN-SUFFIX,dnsleaktest.com,${args.exit}
+  - DOMAIN-SUFFIX,stun.l.google.com,${args.exit}
+  - DOMAIN-SUFFIX,test-ipv6.com,${args.exit}

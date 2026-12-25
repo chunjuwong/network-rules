@@ -1,3 +1,46 @@
+# MIT License
+# 
+# Copyright (c) 2018-2019 V2Ray
+# 
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+# 
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+# 
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+# 
+# MIT License
+# 
+# Copyright (c) 2017 Yifan Gao
+# 
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+# 
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+# 
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
 payload:
   - +.bitmoji.com
   - +.bsky.app
@@ -10,14 +53,18 @@ payload:
   - +.fbcdn.net
   - +.fbsbx.com
   - +.ig.me
+  - +.igcdn.com
+  - +.igtv.com
   - +.instagram.com
   - +.lemon8-app.com
   - +.licdn.com
   - +.linkedin.com
+  - +.lnkd.in
   - +.mastodon.social
   - +.messenger.com
   - +.meta.com
   - +.muscdn.com
+  - +.musical.ly
   - +.oculus.com
   - +.pinimg.com
   - +.pinterest.com
@@ -32,32 +79,79 @@ payload:
   - +.t.co
   - +.threads.com
   - +.threads.net
+  - +.tik-tokapi.com
+  - +.tiktok-minis.com
+  - +.tiktok-row.net
   - +.tiktok.com
+  - +.tiktokcdn-eu.com
   - +.tiktokcdn-us.com
+  - +.tiktokcdn-us.com.edgesuite.net
   - +.tiktokcdn.com
+  - +.tiktokcdn.com.akamaized.net
+  - +.tiktokcdn.com.edgesuite.net
+  - +.tiktokd.net
+  - +.tiktokd.org
+  - +.tiktokeu-cdn.com
+  - +.tiktokglobalshopv.com
+  - +.tiktokminis.us
+  - +.tiktokrow-cdn.com
   - +.tiktokshop.com
+  - +.tiktokstaticb.com
   - +.tiktokv.com
+  - +.tiktokv.com.edgekey.net
+  - +.tiktokv.com.edgesuite.net
+  - +.tiktokv.eu
+  - +.tiktokv.us
+  - +.tiktokvapp.com
+  - +.tiktokw.eu
+  - +.tiktokw.us
+  - +.ttcdn-us.com
+  - +.ttlivecdn.com
+  - +.ttoverseaus.net
+  - +.ttwstatic.com
   - +.tumblr.com
+  - +.tweetdeck.com
   - +.twimg.com
   - +.twitter.com
+  - +.twittercommunity.com
+  - +.twitteroauth.com
+  - +.twtrdns.net
+  - +.twvid.com
   - +.x.com
+  - +.cdn-telegram.org
+  - +.dis.gd
   - +.discord.com
+  - +.discord.dev
   - +.discord.gg
+  - +.discord.media
+  - +.discordactivities.com
   - +.discordapp.com
   - +.discordapp.net
+  - +.discordstatus.com
   - +.kakao.com
   - +.line-apps.com
   - +.line.me
+  - +.signal.art
+  - +.signal.group
+  - +.signal.link
+  - +.signal.me
   - +.signal.org
+  - +.signal.tube
   - +.t.me
+  - +.tdesktop.com
   - +.telegra.ph
   - +.telegram-cdn.org
+  - +.telegram.dog
   - +.telegram.me
   - +.telegram.org
+  - +.telesco.pe
+  - +.tg.dev
+  - +.tx.me
   - +.viber.com
   - +.wa.me
   - +.whatsapp.com
   - +.whatsapp.net
+  - +.whispersystems.org
   - +.zoom.com
   - +.zoom.us
   - +.addy.io
@@ -91,6 +185,7 @@ payload:
   - +.mxroute.com
   - +.naver.com
   - +.outlook.com
+  - +.pm-bounces.ch
   - +.pm.me
   - +.posteo.de
   - +.postmarkapp.com
@@ -99,8 +194,11 @@ payload:
   - +.proton.me
   - +.protonmail.ch
   - +.protonmail.com
+  - +.protonmail.net
   - +.protonstatus.com
+  - +.protonusercontent.com
   - +.protonvpn.com
+  - +.protonvpn.net
   - +.purelymail.com
   - +.rambler.ru
   - +.relay.firefox.com
@@ -123,11 +221,15 @@ payload:
   - +.yastatic.net
   - +.yimg.com
   - +.zoho.com
+  - +.zoho.com.au
   - +.zoho.eu
+  - +.zoho.in
   - +.zohocdn.com
   - +.zohomail.com
   - +.zohopublic.com
   - +.zohostatic.com
+  - +.zohostatic.in
+  - +.zohowebstatic.com
   - +.1password.com
   - +.1password.eu
   - +.2fas.com
@@ -202,9 +304,19 @@ payload:
   - +.onedrive.com
   - +.aistudio.google.com
   - +.anthropic.com
+  - +.chat.com
   - +.chatgpt.com
+  - +.chatgpt.livekit.cloud
   - +.claude.ai
+  - +.claude.app
   - +.claude.com
+  - +.claude.dev
+  - +.claude.new
+  - +.claude.site
+  - +.claudemcpclient.com
+  - +.claudemcpcontent.com
+  - +.claudepages.dev
+  - +.claudeusercontent.com
   - +.cursor.com
   - +.cursor.sh
   - +.dify.ai
@@ -222,20 +334,24 @@ payload:
   - +.n8n.io
   - +.notebooklm.google.com
   - +.oaistatic.com
+  - +.oaistatsig.com
   - +.oaiusercontent.com
   - +.ollama.com
   - +.openai.com
+  - +.openai.com.cdn.cloudflare.net
   - +.openrouter.ai
   - +.perplexity.ai
   - +.poe.com
   - +.replicate.com
   - +.runwayml.com
+  - +.searchgpt.com
   - +.sora.com
   - +.stability.ai
   - +.suno.com
   - +.together.ai
   - +.windsurf.com
   - +.x.ai
+  - +.z.ai
   - +.zapier.com
   - +.anaconda.com
   - +.anaconda.org
@@ -245,13 +361,22 @@ payload:
   - +.crates.io
   - +.deno.com
   - +.deno.land
+  - +.dependabot.com
   - +.docker.com
   - +.docker.io
   - +.ghcr.io
+  - +.git.io
+  - +.github.blog
   - +.github.com
+  - +.github.community
   - +.github.dev
   - +.github.io
+  - +.githubapp.com
   - +.githubassets.com
+  - +.githubnext.com
+  - +.githubpreview.dev
+  - +.githubstatus.com
+  - +.githubsupport.com
   - +.githubusercontent.com
   - +.gitlab.com
   - +.go.dev
@@ -324,9 +449,14 @@ payload:
   - +.printful.com
   - +.printify.com
   - +.shein.com
+  - +.shop.app
   - +.shopee.com
   - +.shopify.com
+  - +.shopify.dev
   - +.shopifycdn.com
+  - +.shopifycloud.com
+  - +.shopifystatus.com
+  - +.shopifysvc.com
   - +.shoplazza.com
   - +.shopline.com
   - +.spocket.co
@@ -347,8 +477,11 @@ payload:
   - +.relayfi.com
   - +.revolut.com
   - +.stripe.com
+  - +.stripe.events
+  - +.stripe.global
   - +.stripe.network
   - +.stripeassets.com
+  - +.stripecdn.com
   - +.tradingview.com
   - +.wise.com
   - +.worldfirst.com
@@ -431,8 +564,11 @@ payload:
   - +.kick.com
   - +.max.com
   - +.netflix.com
+  - +.netflix.net
   - +.nflxext.com
+  - +.nflximg.com
   - +.nflximg.net
+  - +.nflxsearch.net
   - +.nflxso.net
   - +.nflxvideo.net
   - +.paramountplus.com
@@ -447,8 +583,10 @@ payload:
   - +.ttvnw.net
   - +.twitch.tv
   - +.vimeo.com
+  - +.wide-youtube.l.google.com
   - +.youtu.be
   - +.youtube-nocookie.com
+  - +.youtube-ui.l.google.com
   - +.youtube.com
   - +.ytimg.com
   - +.battle.net
@@ -493,3 +631,10 @@ payload:
   - +.udemy.com
   - +.wikimedia.org
   - +.wikipedia.org
+  - +.api.ipify.org
+  - +.api6.ipify.org
+  - +.api64.ipify.org
+  - +.browserleaks.com
+  - +.dnsleaktest.com
+  - +.stun.l.google.com
+  - +.test-ipv6.com

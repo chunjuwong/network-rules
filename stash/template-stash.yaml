@@ -1,7 +1,8 @@
 mode: "rule"
 proxy-providers: {"nodes":{"url":"https://example.invalid/nodes","interval":86400}}
 proxy-groups: [{"name":"NR-Main","type":"select","use":["nodes"]}]
-rule-providers: {"nr-global":{"type":"http","behavior":"domain","url":"https://raw.githubusercontent.com/chunjuwong/network-rules/beta/rules/global.yaml","interval":86400},"nr-direct":{"type":"http","behavior":"domain","url":"https://raw.githubusercontent.com/chunjuwong/network-rules/beta/rules/direct.yaml","interval":86400}}
+rule-providers: {"nr-global":{"type":"http","behavior":"domain","url":"https://raw.githubusercontent.com/chunjuwong/network-rules/beta/rules/global.yaml","interval":86400},"nr-direct":{"type":"http","behavior":"domain","url":"https://raw.githubusercontent.com/chunjuwong/network-rules/beta/rules/direct.yaml","interval":86400},"nr-cn-ipv4":{"type":"http","behavior":"ipcidr","url":"https://raw.githubusercontent.com/chunjuwong/network-rules/beta/rules/ipv4.yaml","interval":86400},"nr-cn-ipv6":{"type":"http","behavior":"ipcidr","url":"https://raw.githubusercontent.com/chunjuwong/network-rules/beta/rules/ipv6.yaml","interval":86400}}
+dns: {"follow-rule":true,"nameserver":["https://1.1.1.1/dns-query","https://1.0.0.1/dns-query"],"proxy-server-nameserver":["223.5.5.5","119.29.29.29"],"nameserver-policy":{"rule-set:nr-direct":["223.5.5.5","119.29.29.29"]}}
 rules:
   - "DOMAIN-SUFFIX,local,DIRECT"
   - "DOMAIN-SUFFIX,localhost,DIRECT"
@@ -16,6 +17,12 @@ rules:
   - "IP-CIDR6,fc00::/7,DIRECT,no-resolve"
   - "IP-CIDR6,fe80::/10,DIRECT,no-resolve"
   - "IP-CIDR6,ff00::/8,DIRECT,no-resolve"
+  - "IP-CIDR,223.5.5.5/32,DIRECT,no-resolve"
+  - "IP-CIDR,119.29.29.29/32,DIRECT,no-resolve"
+  - "IP-CIDR,1.1.1.1/32,NR-Main,no-resolve"
+  - "IP-CIDR,1.0.0.1/32,NR-Main,no-resolve"
   - "RULE-SET,nr-global,NR-Main"
   - "RULE-SET,nr-direct,DIRECT"
+  - "RULE-SET,nr-cn-ipv4,DIRECT,no-resolve"
+  - "RULE-SET,nr-cn-ipv6,DIRECT,no-resolve"
   - "MATCH,NR-Main"

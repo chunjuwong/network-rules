@@ -1,9 +1,62 @@
+# MIT License
+# 
+# Copyright (c) 2018-2019 V2Ray
+# 
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+# 
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+# 
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+# 
+# MIT License
+# 
+# Copyright (c) 2017 Yifan Gao
+# 
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+# 
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+# 
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
 payload:
   - +.aistudio.google.com
   - +.anthropic.com
+  - +.chat.com
   - +.chatgpt.com
+  - +.chatgpt.livekit.cloud
   - +.claude.ai
+  - +.claude.app
   - +.claude.com
+  - +.claude.dev
+  - +.claude.new
+  - +.claude.site
+  - +.claudemcpclient.com
+  - +.claudemcpcontent.com
+  - +.claudepages.dev
+  - +.claudeusercontent.com
   - +.cursor.com
   - +.cursor.sh
   - +.dify.ai
@@ -21,18 +74,22 @@ payload:
   - +.n8n.io
   - +.notebooklm.google.com
   - +.oaistatic.com
+  - +.oaistatsig.com
   - +.oaiusercontent.com
   - +.ollama.com
   - +.openai.com
+  - +.openai.com.cdn.cloudflare.net
   - +.openrouter.ai
   - +.perplexity.ai
   - +.poe.com
   - +.replicate.com
   - +.runwayml.com
+  - +.searchgpt.com
   - +.sora.com
   - +.stability.ai
   - +.suno.com
   - +.together.ai
   - +.windsurf.com
   - +.x.ai
+  - +.z.ai
   - +.zapier.com
