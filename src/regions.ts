@@ -65,7 +65,7 @@ export const regions = hints.map((row) => {
   if (!["LA", "NO", "IN", "AT", "ID", "IT", "BE"].includes(code))
     latin.push(code);
   return {
-    name: "🌐 地区｜" + flag + " " + title,
+    name: "🌐 地区 | " + flag + " " + title,
     pattern:
       flag +
       "|" +
@@ -112,20 +112,13 @@ function attachRegions(config: Record<string, any>, regions: Region[]) {
   });
   const labels = out.map((x) => x.name);
   // Preserve the original default and all explicit node choices.
-  const nodes = new Set(directNames);
   for (const g of groups) {
     const choices = g.proxies ?? [];
-    const index = choices.findIndex((p: string) => nodes.has(p));
-    const pos =
-      g === groups[0]
-        ? Math.min(1, choices.length)
-        : index < 0
-          ? choices.length
-          : index;
+    const pos = Math.min(1, choices.length);
     if (labels.length)
       g.proxies = [...choices.slice(0, pos), ...labels, ...choices.slice(pos)];
   }
-  groups.push(...out);
+  groups.splice(1, 0, ...out);
   return { ...config, "proxy-groups": groups };
 }
 
@@ -151,10 +144,12 @@ export const stashMembers = {
 export function addStashRegions(groups: Record<string, any>[]) {
   const labels = regions.map((r) => r.name);
   for (const g of groups) {
-    g.proxies = [...g.proxies, ...labels];
+    g.proxies = [g.proxies[0], ...labels, ...g.proxies.slice(1)];
   }
-  for (const r of regions)
-    groups.push({
+  groups.splice(
+    1,
+    0,
+    ...regions.map((r) => ({
       name: r.name,
       type: "select",
       proxies: ["REJECT"],
@@ -163,7 +158,8 @@ export function addStashRegions(groups: Record<string, any>[]) {
       ...(r.name.endsWith(" 印度")
         ? { "exclude-filter": "印度尼西[亚亞]" }
         : {}),
-    });
+    })),
+  );
   return groups;
 }
 export function stashRegions(script: string) {

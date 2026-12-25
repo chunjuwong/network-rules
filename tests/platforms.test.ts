@@ -4,12 +4,7 @@ import { runInNewContext } from "node:vm";
 import { parse } from "yaml";
 import { platforms, strategies } from "../src/platforms.ts";
 const plain = (n: string) =>
-  n?.replace(/^\S+ (?=.+)/u, (prefix) =>
-    /^\p{Extended_Pictographic}/u.test(prefix) &&
-    Object.hasOwn(platforms, n.slice(prefix.length))
-      ? ""
-      : prefix,
-  );
+  n.replace(/^\S+ 平台 \| /u, "").replace(" 策略 | ", " ");
 const read = (p: string) => readFileSync("dist/" + p, "utf8");
 const node = {
   name: "Demo",
@@ -40,6 +35,10 @@ for (const version of ["managed", "filtered"]) {
         }),
       ),
     ]);
+    expect(selectors.some((g: any) => g.name === "🍎 平台 | Apple")).toBe(true);
+    expect(selectors.some((g: any) => g.name === "🤖 策略 | 人工智能")).toBe(
+      true,
+    );
     const names = selectors.slice(24).map((g: any) => plain(g.name));
     expect(names.slice(0, 7)).toEqual([
       "1Password",
@@ -53,9 +52,9 @@ for (const version of ["managed", "filtered"]) {
     expect(names.indexOf("GitHub")).toBeLessThan(names.indexOf("Google"));
     expect(names.indexOf("OpenAI")).toBeLessThan(names.indexOf("xAI"));
     expect(selectors.slice(24, 27).map((g: any) => g.name)).toEqual([
-      "🔑 1Password",
-      "📡 2degrees",
-      "🔐 2FAS",
+      "🔑 平台 | 1Password",
+      "📡 平台 | 2degrees",
+      "🔐 平台 | 2FAS",
     ]);
     for (const group of selectors.slice(24)) {
       expect(group.name).toMatch(/^\p{Extended_Pictographic}\S* /u);
@@ -66,22 +65,29 @@ for (const version of ["managed", "filtered"]) {
     }
     for (const [i, g] of selectors.entries()) {
       const s = stash["proxy-groups"][i];
-      expect(s.name).toBe(plain(g.name));
+      expect(s.name).toBe(g.name);
       expect(s["include-all-proxies"]).toBe(true);
       expect(s["include-all-providers"]).toBe(true);
       const path =
-        i === 0 ? [] : ["🌐 主代理", ...(platforms[s.name]?.via ?? [])];
+        i === 0
+          ? []
+          : [
+              "🌐 主代理",
+              ...(platforms[plain(s.name)]?.via.map((n) =>
+                n.replace(" ", " 策略 | "),
+              ) ?? []),
+            ];
       expect(s.proxies).toEqual(i === 0 ? ["REJECT"] : path);
       expect(g.proxies).toEqual([...path, node.name]);
     }
     for (const rule of doc.rules)
-      expect(strategies).not.toContain(rule.split(",")[2]);
+      expect(strategies).not.toContain(plain(rule.split(",")[2] ?? ""));
     expect(doc.rules.at(-1)).toBe("MATCH,🐟 漏网之鱼");
     expect(doc.rules.some((r: string) => r.endsWith(",🌍 其他海外服务"))).toBe(
       true,
     );
     expect(() =>
-      runInNewContext(script, { node: { ...node, name: "🔎 Google" } }),
+      runInNewContext(script, { node: { ...node, name: "🔎 平台 | Google" } }),
     ).toThrow();
   });
   test(version + " longest suffix wins and all products reachable", () => {
@@ -96,14 +102,14 @@ for (const version of ["managed", "filtered"]) {
       for (const d of p.domains)
         expect(route(d)).toBe(
           doc["proxy-groups"][
-            stash["proxy-groups"].findIndex((g: any) => g.name === name)
+            stash["proxy-groups"].findIndex((g: any) => plain(g.name) === name)
           ].name,
         );
     for (const d of ["gemini.google.com", "www.youtube.com", "gmail.com"])
-      expect(route(d)).toBe("🔎 Google");
-    expect(route("console.aws.amazon.com")).toBe("☁️ AWS");
-    expect(route("shop.amazon.com")).toBe("🛒 Amazon");
-    expect(route("notgoogle.com")).not.toBe("🔎 Google");
+      expect(route(d)).toBe("🔎 平台 | Google");
+    expect(route("console.aws.amazon.com")).toBe("☁️ 平台 | AWS");
+    expect(route("shop.amazon.com")).toBe("🛒 平台 | Amazon");
+    expect(route("notgoogle.com")).not.toBe("🔎 平台 | Google");
     expect(route("global.cainiao.com")).not.toBe("Cainiao International");
   });
 }

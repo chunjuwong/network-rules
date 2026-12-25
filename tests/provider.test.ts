@@ -32,6 +32,6 @@ for (const key of [
       }),
     );
     if (key.includes("regions"))
-      expect(config["proxy-groups"][0].proxies).toContain("🌐 地区｜🇺🇸 美国");
+      expect(config["proxy-groups"][0].proxies).toContain("🌐 地区 | 🇺🇸 美国");
   });
 }

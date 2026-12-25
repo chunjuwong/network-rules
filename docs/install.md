@@ -15,6 +15,8 @@
 
 [Stash 从上到下应用多份覆写](https://stash.wiki/configuration/override)。本项目单独使用一份即可。若有其他覆写同时改写分组，先停用以排除冲突。覆写列表图标由客户端从本仓库获取，加载图片失败不影响分流。
 
+带地区版依次显示主代理、地区、共享策略、其他海外服务、漏网之鱼和按名称排序的平台。共享策略例如 **🤖 策略 | 人工智能**，产品例如 **🍎 平台 | Apple**。升级后原有手动选择可能重置。
+
 ### 主代理无法展开或只能看到 REJECT
 
 1. 停用项目覆写，确认当前订阅本身可选节点。检查代理集是否下载成功。
@@ -31,7 +33,7 @@
 
 [业务版](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-provider.stoverride) · [业务版带地区分组](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-regions-provider.stoverride) · [过滤版](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-provider.stoverride) · [过滤版带地区分组](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-regions-provider.stoverride)
 
-更新 nr-user-nodes，展开主代理检查是否出现真实节点。地区组名例如 **🌐 地区｜🇺🇸 美国**，组内节点例如 **🇺🇸 美国家宽 02**。首次启用先在地区内选择实际节点，再设置主代理。若代理集下载失败或只出现 DIRECT 或 REJECT，请停用覆写并恢复原配置。不要分享展开参数后的配置。
+更新 nr-user-nodes，展开主代理检查是否出现真实节点。地区组名例如 **🌐 地区 | 🇺🇸 美国**，组内节点例如 **🇺🇸 美国家宽 02**。首次启用先在地区内选择实际节点，再设置主代理。若代理集下载失败或只出现 DIRECT 或 REJECT，请停用覆写并恢复原配置。不要分享展开参数后的配置。
 
 ## FlClash
 

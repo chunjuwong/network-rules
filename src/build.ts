@@ -83,7 +83,9 @@ function put(path: string, s: string) {
       s,
     )
   )
-    throw Error("unsafe file " + path);
+    throw Error(
+      "unsafe file " + path + " (" + Buffer.byteLength(s) + " bytes)",
+    );
   if (/\.(yaml|stoverride)$/.test(path)) parse(s);
   mkdirSync(dirname("dist/" + path), { recursive: true });
   writeFileSync("dist/" + path, s);

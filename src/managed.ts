@@ -1,7 +1,7 @@
 import { addStashRegions, stashMembers } from "./regions.ts";
 import { badge, tabLabel } from "./badges.ts";
-import { platformPolicy, platforms } from "./platforms.ts";
-import { parse, stringify } from "yaml";
+import { platformPolicy, platforms, strategies } from "./platforms.ts";
+import { Document, isSeq, parse } from "yaml";
 import { generate, type Catalog, type Options } from "./engine.ts";
 
 // The remote script is a pure transformation. No URL fetches, logging or eval.
@@ -103,15 +103,19 @@ export function managed(
       );
   }
   doc["proxy-groups"] = platformPolicy(doc, data.domestic, filter);
-  if (!stash) {
+  {
     const names = new Map<string, string>();
     for (const g of doc["proxy-groups"]) {
-      if (!Object.hasOwn(platforms, g.name)) continue;
       const key = g.name;
-      g.icon = badge(key);
-      g.name = tabLabel(key, platforms[key].category);
+      if (strategies.includes(key)) g.name = key.replace(" ", " 策略 | ");
+      else if (Object.hasOwn(platforms, key)) {
+        if (!stash) g.icon = badge(key);
+        g.name = tabLabel(key, platforms[key].category);
+      } else continue;
       names.set(key, g.name);
     }
+    for (const g of doc["proxy-groups"])
+      g.proxies = g.proxies.map((n: string) => names.get(n) ?? n);
     doc.rules = doc.rules.map((rule: string) => {
       const parts = rule.split(",");
       const target = names.get(parts[2]);
@@ -145,39 +149,47 @@ export function managed(
       delete group["include-all-providers"];
       group.use = ["nr-user-nodes"];
     }
-  const content = stringify(
-    {
-      name:
-        "Network Rules · " +
-        (enabled ? "过滤版" : "业务版") +
-        (regional ? "带地区分组" : "") +
-        (explicitProvider ? "（指定代理集）" : ""),
-      desc: explicitProvider
-        ? "在本机填写 HTTPS Clash YAML 地址，更新代理集并手选节点。仅启用这一份。"
-        : "使用订阅节点，替换策略组、规则、DNS 和 hosts。请在 🌐 主代理 手选节点。REJECT 会拒绝连接。",
-      ...doc,
-      ...(explicitProvider
-        ? {
-            "arguments-version": 1,
-            arguments: {
-              subscription: {
-                type: "input",
-                title: "HTTPS Clash YAML 订阅地址",
-                required: true,
-                "max-length": 4096,
-              },
+  const output = new Document({
+    name:
+      "Network Rules · " +
+      (enabled ? "过滤版" : "业务版") +
+      (regional ? "带地区分组" : "") +
+      (explicitProvider ? "（指定代理集）" : ""),
+    desc: explicitProvider
+      ? "在本机填写 HTTPS Clash YAML 地址，更新代理集并手选节点。仅启用这一份。"
+      : "使用订阅节点，替换策略组、规则、DNS 和 hosts。请在 🌐 主代理 手选节点。REJECT 会拒绝连接。",
+    ...doc,
+    ...(explicitProvider
+      ? {
+          "arguments-version": 1,
+          arguments: {
+            subscription: {
+              type: "input",
+              title: "HTTPS Clash YAML 订阅地址",
+              required: true,
+              "max-length": 4096,
             },
-            "proxy-providers": {
-              "nr-user-nodes": { url: "${args.subscription}", interval: 86400 },
-            },
-          }
-        : {}),
-      "proxy-groups": groups,
-      "rule-providers": doc["rule-providers"] || {},
-      hosts: {},
-    },
-    { lineWidth: 0 },
-  );
+          },
+          "proxy-providers": {
+            "nr-user-nodes": { url: "${args.subscription}", interval: 86400 },
+          },
+        }
+      : {}),
+    "proxy-groups": groups,
+    "rule-providers": doc["rule-providers"] || {},
+    hosts: {},
+  });
+  // A region list is repeated across hundreds of groups. Keep it on one line.
+  if (regional)
+    for (let i = 0; i < groups.length; i++) {
+      const members = output.getIn(["proxy-groups", i, "proxies"], true);
+      if (isSeq(members)) members.flow = true;
+    }
+  const content = output.toString({
+    lineWidth: 0,
+    flowCollectionPadding: false,
+    indentSeq: !regional || !!options.remote,
+  });
   return (
     header +
     content.replace(
