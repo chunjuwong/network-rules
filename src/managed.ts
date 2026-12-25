@@ -1,3 +1,4 @@
+import { addStashRegions, stashMembers } from "./regions.ts";
 import { badge, tabLabel } from "./badges.ts";
 import { platformPolicy, platforms } from "./platforms.ts";
 import { parse, stringify } from "yaml";
@@ -62,6 +63,7 @@ export function managed(
   options: Options,
   filter: string[],
   enabled: boolean,
+  regional = false,
 ) {
   const stash = options.client === "stash";
   const doc = parse(
@@ -131,15 +133,19 @@ export function managed(
       JSON.stringify(doc) +
       ");\n}\n"
     );
+  const groups = [
+    { name: "🌐 主代理", type: "select", proxies: ["REJECT"], ...stashMembers },
+    ...doc["proxy-groups"].map((g: any) => ({ ...g, ...stashMembers })),
+  ];
   const content = stringify(
     {
-      name: enabled ? "Network Rules · 托管过滤" : "Network Rules · 托管",
-      desc: "使用订阅节点，替换策略组、规则、DNS 和 hosts。请检查 🌐 主代理 已选中有效节点。",
+      name:
+        "Network Rules · " +
+        (enabled ? "过滤版" : "业务版") +
+        (regional ? "带地区分组" : ""),
+      desc: "使用订阅节点，替换策略组、规则、DNS 和 hosts。请在 🌐 主代理 手选节点。REJECT 会拒绝连接。",
       ...doc,
-      "proxy-groups": [
-        { name: "🌐 主代理", type: "select", "include-all": true },
-        ...doc["proxy-groups"].map((g: any) => ({ ...g, "include-all": true })),
-      ],
+      "proxy-groups": regional ? addStashRegions(groups) : groups,
       "rule-providers": doc["rule-providers"] || {},
       hosts: {},
     },
