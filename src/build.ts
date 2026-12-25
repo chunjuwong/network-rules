@@ -1,3 +1,4 @@
+import { composeRegions, stashRegions } from "./regions.ts";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { isIP } from "node:net";
@@ -159,6 +160,15 @@ for (const client of ["stash", "flclash"] as const)
       (client === "stash" ? ".stoverride" : ".js");
     const body = managed(data, { ...opts, client }, filter, enabled);
     put(client + "/" + filename, body);
+    if (client === "stash" && !enabled)
+      put("stash/regions.stoverride", stashRegions(body));
+    if (client === "flclash")
+      put(
+        enabled
+          ? "flclash/Network Rules · 过滤版带地区分组.js"
+          : "flclash/Network Rules · 业务版带地区分组.js",
+        composeRegions(body),
+      );
     // FlClash uses the decoded URL filename as the initial script label.
     if (client === "flclash")
       put(

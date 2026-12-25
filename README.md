@@ -23,18 +23,23 @@
 | --- | --- | --- |
 | **业务版 · 默认** | [一键安装业务版](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed.stoverride) · [备用 URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed.stoverride) | [Network Rules · 业务版](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E4%B8%9A%E5%8A%A1%E7%89%88.js) |
 | **过滤版 · 可选** | [一键安装过滤版](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered.stoverride) · [备用 URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered.stoverride) | [Network Rules · 过滤版](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88.js) |
+| **业务版带地区分组** | 业务版 + [地区覆写](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/regions.stoverride) | [Network Rules · 业务版带地区分组](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E4%B8%9A%E5%8A%A1%E7%89%88%E5%B8%A6%E5%9C%B0%E5%8C%BA%E5%88%86%E7%BB%84.js) |
+| **过滤版带地区分组** | 过滤版 + [地区覆写](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/regions.stoverride) | [Network Rules · 过滤版带地区分组](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88%E5%B8%A6%E5%9C%B0%E5%8C%BA%E5%88%86%E7%BB%84.js) |
+
+[所有安装地址与地区清单](docs/install.md) · FlClash 四选一。Stash 在基础版下方按需添加地区覆写。保留原分组请单独使用增强版。
 
 **业务版**适合日常使用、广告投放和交易。广告请求按正常规则分流。**过滤版**额外拒绝部分广告与遥测域名，可能影响归因、登录或支付回传。两版均不解密 HTTPS。
 
 ### Stash
 
 1. 在安装了 Stash 的设备上点击上表按钮，核对来源后确认添加并启用。若浏览器未唤起应用，复制备用 URL，在覆写中通过 URL 添加。
-2. 切换到规则模式，打开 `🌐 主代理` 手选有效节点。**若为空组，立即停用覆写**，空组可能导致流量直连。
-3. 保持远程资源更新开启，首次手动刷新核对更新时间。[官方安装链接说明](https://stash.wiki/en/faq/url-schema)
+2. 如需地区，在业务版或过滤版下方启用地区覆写。先在目标地区中选择节点，再将主代理切到该地区。初始的 REJECT 会拒绝连接。
+3. 切换到规则模式，打开 `🌐 主代理` 确认已选择有效节点或已配置的地区。**若为空组，立即停用覆写**，空组可能导致流量直连。
+4. 保持远程资源更新开启，首次手动刷新核对更新时间。[官方安装链接说明](https://stash.wiki/en/faq/url-schema)
 
 ### FlClash
 
-新导入时脚本按链接文件名显示为「Network Rules · 业务版」或「Network Rules · 过滤版」。旧链接继续更新。若想替换已保存的旧名称，可从上表重新导入，再把订阅关联切到同一版本的新脚本。
+新导入时脚本按链接文件名显示为「Network Rules · 业务版」或「Network Rules · 过滤版」，含地区的脚本会标明「带地区分组」。旧链接继续更新。若想替换已保存的旧名称，可从上表重新导入，再把订阅关联切到同一版本的新脚本。
 
 1. 长按或右键复制上表脚本链接。在「脚本 → 添加 → 通过 URL 导入」粘贴并保存。不要把 JS 填入节点订阅框。
 2. 打开当前订阅的扩展，选择刚添加的脚本并应用。切到规则模式，在 `🌐 主代理` 选择节点。更换订阅后重新关联即可。
@@ -82,7 +87,7 @@ Network Rules 把这件事分成三个独立的决定。
     └── 其余平台     → 各自的可选策略见平台目录
 ```
 
-FlClash 产品入口优先使用[有明确使用依据的官方图标](docs/icons.md)，其余使用自绘字母徽标。图标内嵌在脚本中，不请求外部图标服务。FlClash 顶部标签与下拉菜单仅显示组名，因此使用名称中的 Emoji，例如 🔑 1Password。查看内嵌图片请在代理页右上角选择「风格 → 列表」，再选「图标样式 → 色块 / 纯图标」。升级后请核对曾单独指定的出口，平台改名可能重置这些选择。国家地区模块独立，不随业务版或过滤版加载。
+FlClash 产品入口优先使用[有明确使用依据的官方图标](docs/icons.md)，其余使用自绘字母徽标。图标内嵌在脚本中，不请求外部图标服务。FlClash 顶部标签与下拉菜单仅显示组名，因此使用名称中的 Emoji，例如 🔑 1Password。查看内嵌图片请在代理页右上角选择「风格 → 列表」，再选「图标样式 → 色块 / 纯图标」。升级后请核对曾单独指定的出口，平台改名可能重置这些选择。普通入口不加载地区分组。
 
 平台按名称自然排序，不区分大小写，忽略标点。先列数字开头的产品，再从 A 排到 Z。上图按职责举例，客户端内每个入口都是手选组。每次只选一项。产品可以跳过共享策略直接指定节点。共享策略不能互相引用，也不能指回产品，避免循环。
 
@@ -177,7 +182,7 @@ flowchart LR
 | 普通海外站点走新加坡 | 其他海外服务 → 新加坡 01 | 未单列但命中海外域名库的站点 |
 | 未识别请求保持默认 | 漏网之鱼 → 主代理 | 随主代理继续走香港 01 |
 
-[下载交互规划模拟器](https://raw.githubusercontent.com/chunjuwong/network-rules/main/docs/simulator.html) · 保存为 HTML 后离线打开。模拟器使用虚拟节点，额外展示规划中的地区模块和 3 个尚未启用的平台。当前托管版可手选节点，不生成国家或地区组。
+[下载交互规划模拟器](https://raw.githubusercontent.com/chunjuwong/network-rules/main/docs/simulator.html) · 保存为 HTML 后离线打开。模拟器使用虚拟节点，展示地区模块和 3 个尚未启用的平台。
 
 ## 为什么分开更新
 
