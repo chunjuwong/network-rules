@@ -1,4 +1,4 @@
-import { badge } from "./badges.ts";
+import { badge, tabLabel } from "./badges.ts";
 import { platformPolicy, platforms } from "./platforms.ts";
 import { parse, stringify } from "yaml";
 import { generate, type Catalog, type Options } from "./engine.ts";
@@ -100,9 +100,22 @@ export function managed(
       );
   }
   doc["proxy-groups"] = platformPolicy(doc, data.domestic, filter);
-  if (!stash)
-    for (const g of doc["proxy-groups"])
-      if (Object.hasOwn(platforms, g.name)) g.icon = badge(g.name);
+  if (!stash) {
+    const names = new Map<string, string>();
+    for (const g of doc["proxy-groups"]) {
+      if (!Object.hasOwn(platforms, g.name)) continue;
+      const key = g.name;
+      g.icon = badge(key);
+      g.name = tabLabel(key, platforms[key].category);
+      names.set(key, g.name);
+    }
+    doc.rules = doc.rules.map((rule: string) => {
+      const parts = rule.split(",");
+      const target = names.get(parts[2]);
+      if (target) parts[2] = target;
+      return parts.join(",");
+    });
+  }
   const header = options.remote
     ? ""
     : (options.notice || "")

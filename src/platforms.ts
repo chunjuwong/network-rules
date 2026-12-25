@@ -22,7 +22,7 @@ export function platformPolicy(
   filter: string[],
 ) {
   const owners = new Map<string, string>();
-  const groups = [...strategies, ...productNames, overseas, unknown].map(
+  const groups = [...strategies, overseas, unknown, ...productNames].map(
     (name) => ({
       name,
       type: "select",

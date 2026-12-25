@@ -89,11 +89,19 @@ try {
         const r = JSON.parse(
           execFileSync(
             process.env.CONCORD || "concord",
-            ["-t", "-c", path, ...flags],
-            { encoding: "utf8" },
+            ["-t", "-c", path, "--document", ...flags],
+            { encoding: "utf8", maxBuffer: 8 * 1024 * 1024 },
           ),
         );
-        if (r.warnings.length) throw Error(JSON.stringify(r));
+        if (r.warnings.length) throw Error(JSON.stringify(r.warnings));
+        const groups = parse(r.document)["proxy-groups"];
+        for (const [i, g] of built["proxy-groups"].entries()) {
+          if (
+            groups[i]?.name !== g.name ||
+            (g.icon && groups[i]?.icon !== g.icon)
+          )
+            throw Error("Core lost group or icon at " + i);
+        }
         count++;
       }
     }

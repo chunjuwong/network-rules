@@ -37,7 +37,7 @@ Loon、Quantumult X、Egern、Clash Party、Nikki、NekoBox、v2rayN、v2rayNG �
 
 ### 想让不同平台单独选节点，当前能做到哪一步？
 
-Beta 5 托管入口可对[已收录的平台](platforms.md)选节点或共享策略。主组显示为「🌐 主代理」，产品与共享策略均默认继承它。地区组尚未接入。海外补充入口只认已收录海外域名，未归类公网 IP 走漏网之鱼。独立主配置仍使用原先的可选三组。
+Beta 7 托管入口可对[已收录的平台](platforms.md)选节点或共享策略。主组显示为「🌐 主代理」，产品与共享策略均默认继承它。地区组尚未接入。海外补充入口只认已收录海外域名，未归类公网 IP 走漏网之鱼。独立主配置仍使用原先的可选三组。
 
 ### 为什么国内网站有时也走代理？
 
@@ -66,3 +66,7 @@ FlClash 在可核实使用条件时采用官方图标，其他平台采用自绘
 ### 为什么脚本仍叫 managed 或 filtered？
 
 FlClash 首次导入时读取 [URL 最后一段](https://github.com/concord-net/FlClash/blob/v0.9.7/lib/common/string.dart)，去掉 .js 后[生成本地名称](https://github.com/concord-net/FlClash/blob/v0.9.7/lib/views/config/scripts.dart)。刷新远程内容不会改写已保存名称。旧链接继续提供同样的脚本。要使用新名称，请从[安装表](../README.md#安装)重新导入对应的远程脚本，切换订阅扩展关联并应用。相同名称重复导入时客户端可能附加编号。
+
+### 顶部标签、下拉菜单和列表的图标为什么不同？
+
+FlClash 0.9.6 的[标签与菜单](https://github.com/concord-net/FlClash/blob/v0.9.6/lib/views/proxies/group_tabs.dart)只读取名称，因此使用 Emoji。要看内嵌图片，请在代理页右上角选择「风格 → 列表」，再选「图标样式 → 色块」或「纯图标」。[列表实现](https://github.com/concord-net/FlClash/blob/v0.9.6/lib/views/proxies/list.dart)会读取独立 icon 字段。排序仍以平台原名为准。名称变化可能使已选节点恢复为主代理，请核对自定义选项。
