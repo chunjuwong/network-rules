@@ -993,6 +993,16 @@ proxy-groups: #!replace
     proxies:
       - 🌐 主代理
     include-all: true
+  - name: 🌍 其他海外服务
+    type: select
+    proxies:
+      - 🌐 主代理
+    include-all: true
+  - name: 🐟 漏网之鱼
+    type: select
+    proxies:
+      - 🌐 主代理
+    include-all: true
   - name: 1Password
     type: select
     proxies:
@@ -4780,15 +4790,5 @@ proxy-groups: #!replace
       - 💬 即时通信
       - 📋 办公协作
       - 🤖 人工智能
-    include-all: true
-  - name: 🌍 其他海外服务
-    type: select
-    proxies:
-      - 🌐 主代理
-    include-all: true
-  - name: 🐟 漏网之鱼
-    type: select
-    proxies:
-      - 🌐 主代理
     include-all: true
 hosts: {} #!replace
