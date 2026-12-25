@@ -6,7 +6,7 @@
   "ipv4": 4109,
   "ipv6": 1536,
   "channel": "beta",
-  "source": "5be35b8ec99026c2460d720f4bec2e6f3628da7488dcf6425ff1be8e020ca22c",
+  "source": "9f0601534e68ff6a5188ab00534913a92cf2cc78cf0f77209d4a7c376becabe5",
   "files": {
     "notices.html": "7082cdc298ea176745b5f70cf45f8e3e8e75d0a103c3c69140ff28242a5c436b",
     "rules/domestic.yaml": "ad8e1719cedc284ea247501893e8877eb27fbd89c5c7bfde824f16d88b328e6b",
@@ -39,18 +39,18 @@
     "rules/ipv4.yaml": "6eb8208bde2c66c4c0d34983ff1ff3d2276caf6cd366d8eed1c4266692bc8264",
     "rules/ipv6.yaml": "f9b2e8cf5ca1485e02851cda698051a3dc10f664d4810942a152edec0900c65d",
     "rules/filter.yaml": "8d207b00765f871278c4fcd70304663d1e5ec81fe282dfcb3b7585319dbca9b8",
-    "stash/managed.stoverride": "7b374ba481379b905cb58a6b3dcda9f7b727842143ffcbf99e4a1b3a7f236368",
-    "stash/filtered.stoverride": "ddd7ee1c71289b47290d031d8828b0f09836727c50d88510443e17594bfe384c",
-    "flclash/managed.js": "036e18e3b84ab36c99c1396576140e901292da111eeaa6624922f03cc2ac5a25",
-    "flclash/filtered.js": "bb2c6b5f3901ce641e28f02a312b5fe8766626698ab8cd653d93f2ccf4d3488f",
+    "stash/managed.stoverride": "3f5f121bdd042841847e7c4418d21ee25cb49da371ecc1add3679e0606ef8552",
+    "stash/filtered.stoverride": "efc9b312f12c17df3e41d4e046b99ff2239b4b14bf17571b82cc53fc6474aecd",
+    "flclash/managed.js": "0c827bd1526072b7552bd1b7abbaebf83973a875df448751312aaba2fed0b709",
+    "flclash/filtered.js": "7913314f5a32e63a2d40993de0c5b69ab3ad06b1e9c805c3c8c6c366e860321f",
     "stash/network.stoverride": "c8a26db29c2424c70b49247d415cb734dc8afb3f292ace338f6cb22d948672c7",
-    "stash/template-stash.yaml": "f94c194eab63eeeae983e0339fc6db8a4c236ab58e82d69a0014baca3eb47ee6",
+    "stash/template-stash.yaml": "a406223b02b9adf1889b05d42e23a204e212db5f8eef4d2833243cd155014942",
     "flclash/main.js": "fcbc3f99191ae49f6bc0efe7185b7cb1f6e334e08736f936836949c4ad8ed30a",
-    "flclash/template-flclash.yaml": "bc2161bfe07580b6fb66c2083ecb9dcbb86bb023ad93fc17d3411f99dbfc9812",
+    "flclash/template-flclash.yaml": "ba09721d6d55a649624a00fa0baf942b369bcfc44343af43dc0379585f80ce51",
     "stash/domestic.stoverride": "2b88c3f879c0001daa6518661d7ecd12038e5b64870d287579d84abcb3cc2e28",
     "stash/global.stoverride": "b760587b65969999bba7a63468f376a7de278e58f244324f28a1a52049cd599b",
     "stash/privacy.stoverride": "c7ffb7f66b51c3d324247ee05fbca610182318f05d1820a5380a846e269ae863",
     "stash/dns.stoverride": "62cd094c1cb1549fc4a7d87371eda7e34cf05284ed12c30476b7109e757e508c",
-    "index.html": "1fe09186fa00d44525a3af406fc0b4078ff7f5ace00769aff25ce1bffafd7c91"
+    "index.html": "ae27a7e6bca6ec609882fe5304101f73da8f57cdda6dc333a0d9b40cd4585696"
   }
 }
