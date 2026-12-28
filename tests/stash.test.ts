@@ -69,15 +69,15 @@ for (const key of ["standard", "filtered"]) {
     }
   });
 }
-test("remote override list icons", () => {
-  const manifest = JSON.parse(readFileSync("dist/manifest.json", "utf8"));
-  for (const f of Object.keys(manifest.files).filter((f) =>
-    f.endsWith(".stoverride"),
-  )) {
+const manifest = JSON.parse(readFileSync("dist/manifest.json", "utf8"));
+for (const f of Object.keys(manifest.files).filter((f) =>
+  f.endsWith(".stoverride"),
+)) {
+  test("override list icon " + f, () => {
     const icon = parse(readFileSync("dist/" + f, "utf8")).icon;
     if (!process.env.CHANNEL) {
       expect(icon).toBeUndefined();
-      continue;
+      return;
     }
     expect(icon).toMatch(
       /^https:\/\/raw\.githubusercontent\.com\/.+\/main\/docs\/stash\/[a-z-]+\.png$/,
@@ -85,5 +85,5 @@ test("remote override list icons", () => {
     expect(
       readFileSync(icon.split("/main/").at(-1)).subarray(1, 4).toString(),
     ).toBe("PNG");
-  }
-});
+  });
+}
