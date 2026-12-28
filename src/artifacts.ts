@@ -5,6 +5,7 @@ export function checkEntries(files: Record<string, string>, online: boolean) {
     "index.html",
     "flclash/main.js",
     "stash/network.stoverride",
+    "panels/stash-egress.stoverride",
     ...["direct", "global", "ipv4", "ipv6", "filter"].map(
       (k) => "rules/" + k + ".yaml",
     ),

@@ -49,15 +49,64 @@ Android 使用系统 VPN 提供路由与 DNS，不需要寻找 Windows 的严格
 
 ## Stash 共用设置
 
-只启用对应版本的一份项目覆写。Stash 会从上到下合并启用的覆写，检查其他项目是否替换了 DNS、规则或分组。项目已设置 `follow-rule`，海外 DoH 默认跟随主节点。无需再叠加同用途 DNS 覆写。若自定义组只有拒绝项，请按[指定代理集说明](install.md#指定代理集)检查节点来源。[覆写顺序](https://stash.wiki/configuration/override) · [DNS 转发与节点解析](https://stash.wiki/features/dns-server)
+只启用一份分流覆写。可额外安装[独立出口面板](stash-panel.md)。Stash 会从上到下合并启用的覆写，检查其他项目是否替换了 DNS、规则或分组。项目已设置 `follow-rule`，本地海外 DoH 出口见[多出口说明](egress.md)。无需再叠加同用途 DNS 覆写。若自定义组只有拒绝项，请按[指定代理集说明](install.md#指定代理集)检查节点来源。[覆写顺序](https://stash.wiki/configuration/override) · [DNS 转发与节点解析](https://stash.wiki/features/dns-server)
 
 ### iOS
+
+#### iPhone 快速设置
+
+以下采用 Stash iOS 5.1.1 的实际界面名称，配合 Beta 15「标准版带地区」。部分网络选项受系统版本和隧道模式影响，尚未完成 iPhone 端到端验收。
+
+1. **选订阅。** 在 [Stash 首页点击当前配置名](https://stash.wiki/get-started)，选中已有节点订阅。首次使用才需要从 URL 下载供应商配置。
+2. **选覆写。** 在「覆写」里刷新已安装的「Network Rules · 标准版带地区」。首次使用可[一键安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/standard-regions.stoverride)，或[复制远程地址](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/standard-regions.stoverride)。仅启用这一份分流覆写，停用会替换同一组规则或 DNS 的其他覆写。保留原节点订阅。
+3. **选出口。** 选择规则模式并启动。进入代理列表，在目标地区中选择一个具体节点，再让「🌐 主节点」选中该地区。地区没有节点时改用「🎯 节点 | 自定义 01」。若所有自定义组都只有拒绝项，先核对订阅和代理集，再看[指定代理集方案](install.md#指定代理集)。不要通过切换全局直连处理。
+4. **统一默认出口。** 将「🌍 海外平台」「🐟 漏网之鱼」及无需单独设置的平台都选为「🌐 主节点」。带策略版的共享策略也选主节点。检查历史选择。只改漏网之鱼会影响未归类流量，已归属其他平台的中继仍按各自选择连接。
+5. **检查更新。** 订阅、覆写、远程规则集分别检查。标准版在远程资源中核对 nr-direct、nr-global、nr-cn-ipv4、nr-cn-ipv6，过滤版另有 nr-filter。规则集更新间隔为 86400 秒。此值不决定订阅和覆写的刷新时间。远程项目如提供自动更新选项可开启，本地离线文件不会跟随 GitHub 更新。
+
+#### 网络与系统服务
+
+按 iPhone 上的「网络」「隧道」两个页面分别核对。下表是日常建议，不代表安装默认值。每次只改一项，重连后用新连接对照。
+
+| 网络页面 | 建议 | 说明 |
+| --- | --- | --- |
+| 启用混合网络 | 关 | 避免 Stash 主动并用 Wi-Fi 和蜂窝数据 |
+| 切换策略组时打断连接 | 需要及时切换出口时开 | 会打断使用对应 SELECT 策略的 TCP 连接。下载或长连接可能中断，UDP 旧会话需另查 |
+| 延迟测试方法 | HTTP HEAD | 结果对应测速目标，不能代替业务连通性检查 |
+| 并发连接、嗅探域名 | 开 | 多地址并发建连。嗅探有助于恢复部分 IP 连接的域名，无法识别所有流量 |
+| Fallback DNS | 关 | 项目已按域名分配上游 |
+| 拒绝 AAAA 记录、Happy Eyeballs 双栈连接策略 | 前者关，后者开 | 保留双栈能力。IPv6 接管另查隧道页面 |
+
+| 隧道页面 | 建议 | 说明 |
+| --- | --- | --- |
+| 隐藏 VPN 图标 | 关 | 避免为隐藏图标而增加路由例外 |
+| 仅使用 Tunnel 代理 | 维持原来可用的模式 | 原先开启且正常的设备可保持开启。此项不决定出站模式 |
+| 启用 Tunnel 兼容模式、虚拟网卡模式 | 兼容模式关，网卡选 Stash | 无明确兼容问题时保留默认路由行为 |
+| 启用 Tunnel IPv6 路由 | 双栈环境使用 On 并实测 | 验证 Wi-Fi 和蜂窝网络，未确认前不能假设 IPv6 已被接管 |
+| 跳过代理 | 仅使用 Tunnel 代理时置灰，无需操作 | 系统 HTTP(S) 代理已经关闭，无需为了查看该列表切换模式。此项本身不会把流量设为 DIRECT |
+| 跳过路由 | 保留现有内网和特殊用途网段，不批量添加公网网段 | 被排除在 TUN 外的流量不经过项目分流。若局域网 DNS 也在其中，应结合实际查询记录检查，不能单凭列表认定发生泄漏 |
+| 路由 Tailnet 地址 | 按需 | 使用 Tailscale 时按实际需求保留。若不使用且运营商或局域网也用 100.64.0.0/10，可关掉对照 |
+| 包含所有网络、强制路由 | 日常都关。遇到全网变慢时先单独关闭强制路由复测 | 包含所有网络开启时 iOS 忽略强制路由。不要为了调整灰色子项而开启总开关 |
+| 包含本地网络、包含 APNs、包含蜂窝服务、包含配对设备通信 | 灰色时跳过 | 灰色开关无法证明某条连接的实际路径。用推送、通话与局域网访问验证 |
+
+#### DNS 编辑页与生效配置
+
+若打开了有「保存」按钮的 DNS 编辑页，先确认正在编辑哪个配置。仅检查时用左上角 × 返回，不在订阅原文手动改上游或删除 Hosts。保持「跳过证书验证」关闭。Fallback DNS 下的「按 GeoIP 匹配」和分流规则中的国内地址库用途不同。
+
+Beta 15 「标准版带地区」用 [#!replace](https://stash.wiki/configuration/override) 替换 DNS 和 Hosts。遵守规则开启，默认 DoH 为 1.0.0.1，已归类海外域名的策略使用 1.1.1.1。代理服务器 DNS 为 223.5.5.5 和 119.29.29.29。四个通话网关排除 Fake IP，Hosts 清空。原订阅编辑页不一定显示合并结果。
+
+发现差异时先核对当前订阅、启用的覆写与顺序、规则集下载状态和主节点。重新连接后检查新请求及可见的 DNS 日志。若有导出的生效配置，只比对相关字段，不分享整份配置。看到 127.0.0.1 只说明地址指向本机，还需查明对应端口的服务和转发路径才能判断是否有回环。
+
+参考 [Stash 路由选项](https://t.me/s/StashFeed/247)、[Apple VPN 路由与系统服务](https://developer.apple.com/documentation/networkextension/routing-your-vpn-network-traffic)、[Tunnel IPv6](https://stash.wiki/faq/ipv6-compatible) 和 [APNs](https://stash.wiki/faq/ios-push-notifications)。
+
+**Tello 与 One NZ。** 需要系统原生通话时，保留 iOS 号码的无线局域网通话功能，在 Stash 中不强制接管通话、彩信和短信。若界面使用「排除蜂窝服务」的反向名称，排除表示交给系统。系统排除的流量不受项目分组控制。两个通话组初始均拒绝。若请求记录显示对应 ePDG 网关确实被项目拒绝，并且希望这张卡走本地网络，仅把对应组改为「🟢 DIRECT」。保留另一组原选择。切网后分卡确认注册、呼入、呼出、收发短信。详见[接管边界](wifi-calling.md)。
+
+#### 其他使用情形
 
 **iPhone / iPad 先选一种运行方式。** 希望设备重启后继续使用，选择「保持运行」。如果家庭 Wi-Fi 已由网关分流，想在该网络停用客户端，先关闭「保持运行」，再打开「按需连接」并添加排除的 SSID。需要在蜂窝网络上继续受项目管理时，保留蜂窝网络连接选项。[Stash 按需连接](https://stash.wiki/features/on-demand)
 
 - **不希望使用蜂窝数据**　建议保持「混合使用多个网络」关闭。它会尝试用多个可用网络建立连接。哪张卡承担蜂窝数据由系统设置决定，通话分组不能替代 SIM 的数据设置。
 - **多地址站点首连慢**　可单独试「并发连接」，对比冷启动延迟、稳定性和耗电。无需为了单一站点开启所有优化。[网络性能增强](https://stash.wiki/features/network-performance-enhance)
-- **应用与系统 HTTP 代理不兼容**　可试「仅使用 Tunnel 代理」，然后用请求记录检查该应用是否仍命中预期规则。依赖 HTTP 改写的用户需另测兼容性。[Stash 兼容性说明](https://stash.wiki/faq/proxy-detected)
+- **仅使用 Tunnel 代理**　开启后，Stash 不再向系统设置 HTTP(S) 代理，相关请求由 Stash TUN 处理。出站模式仍选「规则」。此开关与「包含所有网络」「强制路由」分别设置。若另有 HTTP 改写需求，再核对强制 HTTP 引擎。[Stash 兼容性说明](https://stash.wiki/faq/proxy-detected)
 
 ### Stash Mac
 
@@ -65,7 +114,7 @@ Android 使用系统 VPN 提供路由与 DNS，不需要寻找 Windows 的严格
 
 ## Geo 资源和项目规则
 
-**Beta 14 托管版仍使用项目的国内域名与双栈网段表。** 两端都支持 GeoSite。更新客户端 Geo 库不会自动替换现有 `nr-direct`、`nr-cn-ipv4`、`nr-cn-ipv6` 规则。当前无需为导入项目额外换源，也不要自行把 `GEOSITE,cn,DIRECT` 放在平台规则之前。
+**Beta 15 托管版仍使用项目的国内域名与双栈网段表。** 两端都支持 GeoSite。更新客户端 Geo 库不会自动替换现有 `nr-direct`、`nr-cn-ipv4`、`nr-cn-ipv6` 规则。当前无需为导入项目额外换源，也不要自行把 `GEOSITE,cn,DIRECT` 放在平台规则之前。
 
 - FlClash 可在「资源 → Geo」检查或同步所用数据库。自选源时核对格式、分类名称和更新时间。[默认来源](https://github.com/concord-net/FlClash/blob/v0.9.7/lib/models/clash_config.dart#L20-L27) · [资源管理](https://github.com/concord-net/FlClash/blob/v0.9.7/lib/views/resources.dart)
 - Stash 可在添加 GEOSITE 规则时使用 GeoSite 浏览器核对分类。不同客户端或不同版本的同名集合可能覆盖不同域名。分类可选不代表它已用于 DNS 或连接分流。[规则类型](https://stash.wiki/rules/rule-types) · [iOS 更新记录](https://stash.wiki/release-notes/ios)
@@ -75,11 +124,11 @@ Android 使用系统 VPN 提供路由与 DNS，不需要寻找 Windows 的严格
 | 检查 | 通过条件 |
 | --- | --- |
 | 新连接 | 国内站命中直连，Gemini 和 YouTube 命中 Google。先看命中规则，再看实际出口 |
-| DNS | 通过新域名测试并检查请求记录。递归解析器地址可以不同于网页 IP。独立切换产品出口不会自动改变主节点 DNS |
-| 内网与双栈 | 验证常用内网设备的 IP、名称和服务发现。具备 IPv6 时单独验证。当前版本的本地名称仍可能进入默认 DNS 路径 |
+| DNS | 通过新域名测试并检查请求记录。递归解析器地址可以不同于网页 IP。按[客户端差异](egress.md)检查新建上游连接 |
+| 内网与双栈 | 验证常用内网设备的 IP、名称和服务发现。具备 IPv6 时单独验证。Beta 15 托管版将 local、localhost 和 home.arpa 及子域交给系统 DNS，实际解析器由系统和网络决定 |
 | 切网与刷新 | 切换网络、重载、更新后再次检查脚本关联、有效覆写、主节点和独立选择。检查新建连接，旧会话可能继续使用原路径 |
 | 通话 | 分别验证 Tello 和 One NZ 的注册、语音和短信。原生 IMS 可能不进入 VPN，无域名映射的纯 IP 可能进入兜底，通话组拒绝只覆盖已识别路径 |
 
 若改动带来异常，先恢复最后改动的客户端选项并重载。取消关联脚本或停用覆写不会自动撤销客户端设置或系统 VPN 选项。
 
-本页针对 Beta 14 标准版和过滤版，参考 FlClash 0.9.7、Stash 5.1 系列及官方文档。除标明的 Windows 对照外，平台建议依据文档和源码，仍需相应设备验收。
+本页针对 Beta 15 标准版和过滤版，参考 FlClash 0.9.7、Stash 5.1 系列及官方文档。除标明的 Windows 对照外，平台建议依据文档和源码，仍需相应设备验收。

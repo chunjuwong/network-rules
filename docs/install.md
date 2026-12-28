@@ -6,7 +6,7 @@
 
 导入后按[客户端设置指南](device-settings.md)核对设备。项目管理分流和 DNS，应用负责接管范围、自动连接和资源刷新。切换订阅后重新核对关联和生效状态。
 
-手机推荐**标准版带地区**，电脑推荐**标准版带策略和地区**。同一订阅只启用一份。可以预先导入常用版本，切换时在 Stash 停用旧项再启用新项，在 FlClash 切换订阅关联脚本。
+手机推荐**标准版带地区**，电脑推荐**标准版带策略和地区**。同一订阅只启用一份分流配置。可以预先导入常用版本，切换时在 Stash 停用旧项再启用新项，在 FlClash 切换订阅关联脚本。
 
 所有托管版都提供 50 个平台、海外平台、漏网之鱼和两组通话。地区和共享策略分别可选。策略仅供平台引用。
 
@@ -26,7 +26,11 @@
 
 ## Stash
 
-[Stash 从上到下应用多份覆写](https://stash.wiki/configuration/override)。本项目单独使用一份即可。若有其他覆写同时改写分组，先停用以排除冲突。覆写列表图标由客户端从本仓库获取，加载图片失败不影响分流。
+**可选的首页卡片** · [安装出口检测](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/panels/stash-egress.stoverride) · [复制订阅地址](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/panels/stash-egress.stoverride) · [测试与隐私](stash-panel.md)
+
+面板单独安装，依赖下方托管版提供的三个分组。只选一份分流覆写，可额外启用一份面板。
+
+[Stash 从上到下应用多份覆写](https://stash.wiki/configuration/override)。主分流覆写只选一份。若有其他覆写同时改写分组，先停用以排除冲突。覆写列表图标由客户端从本仓库获取，加载图片失败不影响分流。
 
 顺序为主节点、海外平台、漏网之鱼、两组通话、平台、共享策略、地区、自定义节点、直连和拒绝。基础版省略地区及策略。通话默认拒绝，详见[验证说明](wifi-calling.md)。
 

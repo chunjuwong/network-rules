@@ -1,31 +1,45 @@
-# 多出口下的 WebRTC 与直连测速
+# 多出口下如何核实一条连接
 
-[安装](install.md) · [客户端设置](device-settings.md) · [首次使用与出口检查](security-defaults.md)
+[安装](install.md) · [客户端设置](device-settings.md) · [保护范围](security-defaults.md)
 
-**如果希望网页、实时通信和海外 DNS 尽量走同一个节点，请把「漏网之鱼」和「海外平台」都选为「🌐 主节点」，并检查每个已单独选择的产品和策略。** 主节点应指向已选好固定节点的地区或自定义组。手选同一地区的两个不同节点仍可能有不同公网 IP。
+## 为什么两个首页会不同
 
-## 切换漏网之鱼后会发生什么
+FlClash 0.9.7 的[首页组件](https://github.com/concord-net/FlClash/blob/v0.9.7/lib/views/dashboard/widgets/current_outbound.dart#L38-L65)请求按当前规则分流的出口。[探针列表](https://github.com/concord-net/FlClash/blob/v0.9.7/lib/core/service_probe.dart#L173-L199)从 Cloudflare 开始，随后有 IP.SB、ipinfo.io 等。固定版本的 [Concord 探测逻辑](https://github.com/concord-net/concord/blob/75f4014f32e149732979cf167485820199263400/crates/engine/src/probe/outbound_ip.rs#L115-L170)会错开启动，先得到的可用结果获选。符合复用条件时可能沿用上次结果。Stash 原生地图的请求优先级未核实。[独立面板](stash-panel.md)分别为三个分组发起查询，不替换地图。请对比同一网络、同一目标和同一时刻的新连接。
 
-假设主节点选美国，漏网之鱼选香港，其他平台和海外平台跟随主节点。以 Beta 14 的托管版为例，表中是规则选择的路径。能否收到 STUN 回包还取决于节点 UDP 能力和服务器可达性。
+## Beta 15 的多出口示例
 
-| 请求 | 首个命中 | 选择 |
+主节点选美国，漏网之鱼选香港，OpenAI 经人工智能策略选日本，其他平台默认继承主节点。表内为规则选择的逻辑路径，假设本地规则与远程集合都已加载。
+
+| 目的地 | 归属 | 选择 |
 | --- | --- | --- |
-| stun.l.google.com · UDP 19302 | Google | 美国 |
-| stun.voip.blackberry.com · UDP 3478 | 实时通信补充 | 美国 |
-| global.stun.twilio.com · UDP 3478 | 海外平台 | 美国 |
-| stun.cloudflare.com · UDP 3478 | Cloudflare | 美国 |
-| 未归属的普通网页或游戏流量 | 漏网之鱼 | 香港 |
-| 项目默认海外 DoH 连接 | 主节点 | 美国 |
+| api.openai.com | OpenAI → 人工智能 | 日本 |
+| www.cloudflare.com、stun.cloudflare.com | Cloudflare | 美国 |
+| stun.l.google.com | Google | 美国 |
+| global.stun.twilio.com、ipinfo.io | 海外平台 | 美国 |
+| 未归类网页、stun.voip.blackberry.com | 漏网之鱼 | 香港 |
+| 手动拒绝漏网之鱼后的未归类 STUN | 漏网之鱼 | 拒绝 |
 
-如果把 Google 单独选为日本，第一行也会改走日本。一个网页能同时调用不同平台，规则引擎通常只看到每条连接的目的地。浏览器的网页出口、各个 STUN 服务器看到的地址和 DNS 检测网站报告的递归解析器地址可能不同。仅凭解析器所在地区不能判定设备 DNS 旁路。
+旧版在最终兜底前把部分 STUN / TURN 强制送往主节点。新版取消这项例外。国内、通话网关、可选过滤和已知产品的优先级保持不变。没有按检测网站做特判，也不统一接管 UDP 443、500 或 4500。
 
-### 规则的边界
+**同页的两条连接仍可能经不同节点。** 例如香港网页调用 Google STUN 时，浏览器会单独访问 Google 服务器，规则拿不到来源标签页。两个同时打开的网页也可能复用同一中继。若要在一次会话中手动对齐，可把确认相关的平台和网页都指向同一个自定义节点槽位。这个选择会影响所有使用该平台的业务。缺少域名的公网 IP、共享 CDN、IPv6、浏览器内置 DoH、缓存与存量连接须单独验证。选择同一节点也无法限制服务商的出口池。
 
-- 局域网、通话网关、可选过滤、已收录的产品和海外服务、已命中的国内直连保留优先级。补充规则只处理这些规则都没命中的请求，命中后直接使用主节点，不增加分组。
-- Stash 先匹配 [PROTOCOL,STUN](https://stash.wiki/rules/rule-types)。能否从纯 IP 流量识别 STUN 取决于实际客户端。FlClash 0.9.7 所绑定的 [Concord 规则类型](https://github.com/concord-net/concord/blob/75f4014f32e149732979cf167485820199263400/crates/config/src/rule.rs#L274-L320) 没有相同的 PROTOCOL 条件。
-- 两端还会检查目标端口 3478 或 5349，并要求域名中有完整的 stun、stuns、turn 或 turns 标签，可带数字，例如 stun2.example.org。此条件同时适用于 TCP 和 UDP。它是识别线索，无法证明载荷协议。仅靠端口不触发该条件。参考 [STUN 标准](https://www.rfc-editor.org/rfc/rfc8489.html)、[Twilio](https://www.twilio.com/docs/video/ip-addresses) 和 [Cloudflare](https://developers.cloudflare.com/realtime/turn/)。
-- 未识别的纯 IP、非标准端口、加密中继、媒体直连和客户端接管范围外的流量不保证同出口。不会整段接管 UDP 443、500 或 4500。Wi-Fi Calling 仍按[通话规则](wifi-calling.md)处理。
-- **拒绝范围有变化。** 主节点已放行时，只将漏网之鱼改为拒绝，无法拦截已经命中补充规则的连接。主节点仍拒绝时，漏网之鱼改为香港也不会放行这些补充连接。若要检查初始拒绝，请用无历史选择的新配置。
+## Stash 把漏网之鱼改成 DIRECT 时
+
+有一台 iPhone 在主节点保持美国时，将漏网之鱼从香港改成 DIRECT，首页从香港变成中国直连。这个观察与探针使用兜底出口相符，但没有当次请求记录，无法据此确定探测域名。不要根据首页判断 Google 或 OpenAI 的出口。
+
+**DIRECT 会向未归类目的地暴露当前网络公网地址。** 此类请求包含未收录海外域名、纯 IP 和部分共享中继。希望保留美国主节点又让未归类流量走香港时，把漏网之鱼选回已指定具体节点的香港组。国内命中的规则独立直连。若要拒绝未知请求，选拒绝，并注意依赖第三方域名的业务可能失效。
+
+## DNS 按哪一条路走
+
+- FlClash 托管脚本从最终域名规则生成解析策略。每个平台引用自己的选择器，非独立平台跟随海外平台，剩余域名跟随漏网之鱼。使用 [Concord 的上游片段](https://github.com/concord-net/concord/blob/75f4014f32e149732979cf167485820199263400/crates/config/src/dns.rs#L133-L153)和[命名出站](https://github.com/concord-net/concord/blob/75f4014f32e149732979cf167485820199263400/crates/dns/src/dialer.rs#L106-L114)。拒绝的过滤域名使用本地 REFUSED 答复。节点引导解析独立。仍须检查客户端 DNS 覆写以及「追加系统 DNS」。
+- Stash 可将域名[转交代理](https://stash.wiki/faq/ipv6-compatible)，此时由出口服务解析。对 [Stash 本地发起的 DNS](https://stash.wiki/features/dns-server)，只使用已记录的 follow-rule 和域名策略。已归类海外查询用 1.1.1.1 经主节点，未归类用 1.0.0.1 经漏网之鱼。未找到 Stash 支持 Concord 同名组片段的可靠依据。此处每路仅一个服务器，失败时不并发跨组重试。两个地址的 /32 也会影响直访它们的连接。单独指定或拒绝平台不会同步改变共享解析路径。
+- 两端的局域网后缀走系统，国内域名、代理服务器域名、四个已知通话网关均保留原解析例外。将兜底手动改为 DIRECT 会同时使未归类查询经直连发出。解析器访问权威服务器时使用自己的地址，网页报告的 DNS 归属无法证明 DoH 的本机选路。
+
+## 实机对照
+
+1. 记录当前脚本或覆写、规则集状态、组选择和节点。不要分享私人订阅或完整日志。
+2. 访问同一个目标，在两端分别记录域名、协议、首条命中、策略链和最终节点。先用普通网页，再测试对应平台的 UDP。将平台改为拒绝，确认新连接不能改走主节点。
+3. 换用未缓存的域名进行 DNS 查询，对照上游连接。切换策略后重建连接，单独记录旧连接是否仍复用。测试本地网络、国内站、真实媒体回包、代理断开和网络切换。
 
 ## 🟢 DIRECT 显示超时
 

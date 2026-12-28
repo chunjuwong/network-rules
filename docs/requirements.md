@@ -1,6 +1,6 @@
 # 范围与证据
 
-目标是当前稳定版 Stash（iOS、macOS）与 FlClash / Concord（Android、Windows、Linux、macOS）。两个客户端、两种模式、一个日常主出口。只比较不同节点供应商的订阅。未承诺旧客户端适配。
+目标是当前稳定版 Stash（iOS、macOS）与 FlClash / Concord（Android、Windows、Linux、macOS）。两个客户端、两种模式、主节点提供默认值，业务可独立指定出口。只比较不同节点供应商的订阅。未承诺旧客户端适配。
 
 |需求编号|范围|当前实现及限制|
 |---|---|---|

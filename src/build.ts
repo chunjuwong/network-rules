@@ -264,6 +264,38 @@ for (const k of ["domestic", "global", "privacy"]) {
     }),
   );
 }
+// Opt-in only. Do not add probes to any of the routing presets.
+const probes = [
+  ["main", "🌐 主节点", "network", "#215CA4"],
+  ["overseas", "🌍 海外平台", "globe", "#107569"],
+  ["fallback", "🐟 漏网之鱼", "fish.fill", "#7251A2"],
+];
+const payload = readFileSync("src/stash-egress.js", "utf8").replaceAll(
+  "\r",
+  "",
+);
+put(
+  "panels/stash-egress.stoverride",
+  stringify(
+    {
+      name: "Network Rules · 出口检测",
+      desc: "仅供托管版叠加。每 5 分钟分别向 IP.SB 查询三个出口，直连时会显示本机公网 IP。",
+      tiles: probes.map(([id, group, icon, backgroundColor]) => ({
+        name: "nr-egress-" + id,
+        argument: group,
+        interval: 300,
+        title: group,
+        content: "等待检测",
+        icon,
+        backgroundColor,
+      })),
+      "script-providers": Object.fromEntries(
+        probes.map(([id]) => ["nr-egress-" + id, { payload }]),
+      ),
+    },
+    { lineWidth: 0 },
+  ),
+);
 const dnsOnly = generate(data, { ...opts, remote: "", geo: false }).body;
 put(
   "stash/dns.stoverride",

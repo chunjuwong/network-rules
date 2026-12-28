@@ -104,17 +104,47 @@ export function presetLabel(shared: boolean, regional: boolean) {
   return regional ? "带地区" : "";
 }
 
-// Only consult these after platform, filtering, LAN, calling and CN rules.
-// Do not guess the protocol of arbitrary UDP, QUIC, games or IPsec by port.
-function rtcFallback(stash: boolean) {
-  const label = "(^|[.])(stuns?|turns?)[0-9]*[.]";
-  return [
-    ...(stash ? ["PROTOCOL,STUN,🌐 主节点"] : []),
-    ...[3478, 5349].map(
-      (port) =>
-        "AND,((DST-PORT," + port + "),(DOMAIN-REGEX," + label + ")),🌐 主节点",
-    ),
-  ];
+// Derive resolver selection from the final, renamed routing table. Neither
+// shared strategies nor individual subscription members own domain rules.
+function businessDns(doc: Record<string, any>, stash: boolean) {
+  const dns = doc.dns;
+  const policy: Record<string, string[]> = dns["nameserver-policy"];
+  const upstreams: string[] = dns.nameserver;
+  const unknown = "🐟 漏网之鱼";
+  const byGroup = (group: string) => {
+    // Stash documents follow-rule, but not Concord's named upstream syntax.
+    // Reserve one IP for residual queries, keeping classified local queries
+    // independent of an explicit DIRECT/REJECT choice on the catch-all.
+    if (stash) return [upstreams[group === unknown ? 1 : 0]];
+    if (/[&=]/.test(group)) throw Error("Unsafe DNS selector " + group);
+    return upstreams.map((url) => url + "#" + encodeURIComponent(group));
+  };
+  const routes: Record<string, string[]> = {};
+  for (const rule of doc.rules) {
+    const [kind, domain, group] = rule.split(",");
+    if (kind !== "DOMAIN-SUFFIX" && kind !== "RULE-SET") continue;
+    const key = kind === "RULE-SET" ? "rule-set:" + domain : "+." + domain;
+    if (group === "REJECT" && !stash) routes[key] = ["rcode://refused"];
+    if (group === "🌍 海外平台" || group.includes(" 平台 | "))
+      routes[key] ??= byGroup(group);
+  }
+  // LAN, carrier bootstrap and exact mainland exceptions precede sets.
+  // Concord tests successive blocks of domain patterns and rule sets in order.
+  const domestic = policy["rule-set:nr-direct"];
+  delete policy["rule-set:nr-direct"];
+  dns["nameserver-policy"] = {
+    ...policy,
+    ...routes,
+    ...(domestic ? { "rule-set:nr-direct": domestic } : {}),
+  };
+  dns.nameserver = byGroup(unknown);
+  const shared = "IP-CIDR,1.1.1.1/32,🌐 主节点,no-resolve";
+  const fallback = "IP-CIDR,1.0.0.1/32,🌐 主节点,no-resolve";
+  doc.rules = stash
+    ? doc.rules.map((r: string) =>
+        r === fallback ? "IP-CIDR,1.0.0.1/32," + unknown + ",no-resolve" : r,
+      )
+    : doc.rules.filter((r: string) => r !== shared && r !== fallback);
 }
 
 export function managed(
@@ -196,7 +226,7 @@ export function managed(
   );
   if (doc.rules.at(-1) !== "MATCH,🐟 漏网之鱼")
     throw Error("Expected the final unknown-traffic selector");
-  doc.rules.splice(-1, 0, ...rtcFallback(stash));
+  // STUN/TURN follow their destination owner, including the final MATCH.
   const calls = callingGateways();
   const hosts = calls.flatMap((c) => c.hosts);
   // Scope mainland exceptions to documented services, including the one
@@ -236,6 +266,7 @@ export function managed(
     ),
     ...doc.dns["nameserver-policy"],
   };
+  businessDns(doc, stash);
   const [overseas, unknown, ...rest] = doc["proxy-groups"];
   const groups: Record<string, any>[] = [
     { name: "🌐 主节点", type: "select", proxies: ["⛔ REJECT", ...slots] },

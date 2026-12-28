@@ -44,12 +44,35 @@ const get = (root, file) => {
     else other.push(r);
   }
   const dns = doc.dns["nameserver-policy"];
-  const dkeys = {};
+  // Each domain trie prefers the longest suffix. A rule set separates
+  // successive tries in Concord. Compare effective answers, not YAML order.
+  const blocks = [new Map()];
   for (const [k, v] of Object.entries(dns)) {
-    if (k === "rule-set:nr-direct")
-      for (const d of data("direct.yaml")) dkeys[d] = v;
-    else dkeys[k] = v;
+    if (k.startsWith("rule-set:")) {
+      const id = k.slice("rule-set:".length);
+      const fileName = sets[id].url.split("/").at(-1);
+      const set = new Map();
+      for (const d of data(fileName)) set.set(d, v);
+      blocks.push(set, new Map());
+    } else {
+      zones.add(k.replace(/^\+\./, ""));
+      blocks.at(-1).set(k, v);
+    }
   }
+  const resolver = (h) => {
+    for (const map of blocks) {
+      if (map.has(h)) return map.get(h);
+      for (
+        let d = h;
+        d;
+        d = d.includes(".") ? d.slice(d.indexOf(".") + 1) : ""
+      ) {
+        const hit = map.get("+." + d);
+        if (hit) return hit;
+      }
+    }
+    return doc.dns.nameserver;
+  };
   const route = (h) => {
     let hit = names.get(h);
     for (let d = h; d; d = d.includes(".") ? d.slice(d.indexOf(".") + 1) : "") {
@@ -58,7 +81,7 @@ const get = (root, file) => {
     }
     return hit?.[1] || "no domain rule";
   };
-  return { route, dkeys, ip, other };
+  return { route, resolver, ip, other };
 };
 const manifest = JSON.parse(fs.readFileSync(offline + "/manifest.json"));
 const online = JSON.parse(fs.readFileSync(remote + "/manifest.json"));
@@ -86,14 +109,14 @@ for (const file of Object.keys(manifest.files).filter((k) =>
     true,
     "cidrs " + file + " " + a.ip.length + " " + b.ip.length,
   );
-  assert.equal(
-    JSON.stringify(a.dkeys) === JSON.stringify(b.dkeys),
-    true,
-    "dns " + file,
-  );
   for (const h of zones)
     for (const x of [h, "sub." + h]) {
       assert.equal(a.route(x), b.route(x), x + " " + file);
+      assert.equal(
+        JSON.stringify(a.resolver(x)),
+        JSON.stringify(b.resolver(x)),
+        "DNS " + x + " " + file,
+      );
       checked++;
     }
   n++;

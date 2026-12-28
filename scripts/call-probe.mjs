@@ -59,7 +59,7 @@ const live = process.argv.includes("--live");
 const tcpHits = [];
 const mocks = [];
 for (const name of live
-  ? ["HK 01", "NATIVE", "US 01"]
+  ? ["HK 01", "NATIVE", "US 01", "JP 01"]
   : ["RELAY", "NATIVE", "FALLBACK"]) {
   const receiver = await udp(),
     up = receiver.address().port;
@@ -97,9 +97,11 @@ for (const name of live
 const port = await freePort([dnsPort]);
 const rtc = live || process.argv.includes("--rtc");
 const script = fs.readFileSync(
-  rtc
-    ? "dist/flclash/Network Rules · 标准版带地区.js"
-    : "dist/flclash/Network Rules · 过滤版带策略和地区.js",
+  live
+    ? "dist/flclash/Network Rules · 标准版带策略和地区.js"
+    : rtc
+      ? "dist/flclash/Network Rules · 标准版带地区.js"
+      : "dist/flclash/Network Rules · 过滤版带策略和地区.js",
   "utf8",
 );
 const doc = runInNewContext(
@@ -123,6 +125,10 @@ const alias = { ...group("🟢 DIRECT"), name: "local-direct-control" };
 if (!live) {
   groups.push(alias);
   group("🟢 DIRECT").proxies = ["NATIVE"];
+} else {
+  // Keep the real DIRECT for the loopback delay checks only. Route external
+  // test destinations to our recording transport before unlocking MATCH.
+  group("🟢 DIRECT").proxies = ["DIRECT", "NATIVE"];
 }
 const localServers = await Promise.all(
   ["direct", "reject"].map(async (label) => {
@@ -222,9 +228,13 @@ if (egress) {
     // Use the local upstream for the whole domestic set, even on remote builds.
     "nameserver-policy": {
       ...Object.fromEntries(
-        Object.keys(doc.dns["nameserver-policy"]).map((key) => [key, [local]]),
+        Object.entries(doc.dns["nameserver-policy"]).map(([key, servers]) => [
+          key,
+          servers[0].startsWith("https://") || servers[0].startsWith("rcode:")
+            ? servers
+            : [local],
+        ]),
       ),
-      ...Object.fromEntries(domains.map((h) => [h, [local]])),
     },
     listen: cfg.dns.listen,
     "fake-ip-filter": [...doc.dns["fake-ip-filter"], "+.example.org"],
@@ -235,11 +245,11 @@ if (egress) {
 const otherExit = chosen === "RELAY" ? "FALLBACK" : "RELAY";
 const rtcCases = [
   ["stun.l.google.com", 19302, chosen],
-  ["stun.voip.blackberry.com", 3478, chosen],
+  ["stun.voip.blackberry.com", 3478, otherExit],
   ["global.stun.twilio.com", 3478, chosen],
   ["stun.cloudflare.com", 3478, chosen],
-  ["stun2.example.invalid", 3478, chosen],
-  ["eu.turn.example.invalid", 5349, chosen],
+  ["stun2.example.invalid", 3478, otherExit],
+  ["eu.turn.example.invalid", 5349, otherExit],
   ["stun2.example.invalid", 443, otherExit],
   ["game.example.invalid", 3478, otherExit],
   ["return.example.invalid", 5349, otherExit],
@@ -253,9 +263,17 @@ if (rtc) {
     group("🎯 节点 | 自定义 02").proxies = [otherExit];
     group("🐟 漏网之鱼").proxies = ["🎯 节点 | 自定义 02"];
   }
-  for (const [h, , expected] of rtcCases)
-    if (!net.isIP(h) && expected !== "NATIVE")
-      cfg.dns["nameserver-policy"][h] = [local];
+}
+// Put the exact UDP fixture hosts before any real product suffix or rule
+// set. TXT tests on their subdomains still use the generated DNS routing.
+if (egress) {
+  const fixtures = rtc
+    ? rtcCases.map(([h]) => h).filter((h) => !net.isIP(h))
+    : [];
+  cfg.dns["nameserver-policy"] = {
+    ...Object.fromEntries([...domains, ...fixtures].map((h) => [h, [local]])),
+    ...cfg.dns["nameserver-policy"],
+  };
 }
 const secret = randomBytes(24).toString("hex");
 let controller,
@@ -264,6 +282,26 @@ let controller,
   requests = 0,
   version = 1;
 if (live) {
+  // Mock SOCKS UDP requires A records. Only these exact hosts use the
+  // loopback resolver. Distinct TXT siblings below use the actual policy.
+  cfg.dns["nameserver-policy"] = {
+    ...Object.fromEntries(
+      [
+        "www.google.com",
+        "web.example.invalid",
+        "unclassified.example.invalid",
+        "direct-check.google.com",
+        "direct-check.openai.com",
+        "www.cloudflare.com",
+        "ipcheck.ing",
+        "api.ip.sb",
+        "www.duckduckgo.com",
+        "switch.openai.com",
+        "blocked.openai.com",
+      ].map((h) => [h, [local]]),
+    ),
+    ...cfg.dns["nameserver-policy"],
+  };
   controller = host + ":" + (await freePort([port, dnsPort]));
   Object.assign(cfg, { "external-controller": controller, secret });
   const http = createServer((req, res) => {
@@ -366,7 +404,7 @@ try {
   } else if (rtc) {
     let id = 30;
     for (const [hostName, dst, expected] of rtcCases) {
-      if (locked && expected !== chosen) continue;
+      if (locked && expected === "NATIVE") continue;
       let address = hostName;
       if (process.argv.includes("--fake-ip") && !net.isIP(hostName)) {
         [address] = await query.resolve4(hostName);
@@ -392,7 +430,7 @@ try {
       await tcp("www.example.invalid", 443);
       assert(
         tcpHits.some(
-          (t) => t.target === "eu.turn.example.invalid" && t.name === chosen,
+          (t) => t.target === "eu.turn.example.invalid" && t.name === otherExit,
         ),
       );
       assert(
@@ -407,7 +445,7 @@ try {
       assert.deepEqual(contacts, []);
       assert.deepEqual(tcpHits, []);
       for (const [h, p, expected] of rtcCases)
-        if (expected === chosen)
+        if (expected !== "NATIVE")
           assert(
             log
               .split("\n")
@@ -422,7 +460,7 @@ try {
         const probes = tcpHits.filter(
           (t) => t.target === addr && t.port === 443,
         );
-        assert(probes.length && probes.every((t) => t.name === chosen));
+        assert(probes.length && probes.every((t) => t.name === otherExit));
       }
     console.log(
       "RTC mock routing",
@@ -626,10 +664,10 @@ async function checkLive() {
     unknown = "game.example.invalid";
   await select(hk, "HK 01");
   await select(match, hk);
-  await route(stun, 3478, "none");
+  await route(stun, 3478, "HK 01");
   await route(unknown, 3478, "HK 01");
   await select(main, us);
-  await route(stun, 3478, "none");
+  await route(stun, 3478, "HK 01");
   await select(us, "US 01");
   // Substitute only the upstream transports. TXT avoids synthetic A answers.
   const offset = tcpHits.length;
@@ -650,7 +688,7 @@ async function checkLive() {
   }
   assert.deepEqual(tcpHits.slice(offset), []);
   console.log("LAN and mainland TXT policy matching passed");
-  await route(stun, 3478, "US 01");
+  await route(stun, 3478, "HK 01");
   await route(unknown, 3478, "HK 01");
   const google = groups.find((g) => g.name.endsWith(" 平台 | Google")).name;
   await select(google, rejected);
@@ -667,6 +705,88 @@ async function checkLive() {
     "mooncake.ecs.office.com",
   ])
     await route(h, 443, "NATIVE");
+  // Three separate recorders. TXT on a fresh subdomain exercises the real DNS group.
+  const ai = "🤖 策略 | 人工智能";
+  const openai = groups.find((g) => g.name.endsWith(" 平台 | OpenAI")).name;
+  const overseas = "🌍 海外平台";
+  const jp = region("JP 01");
+  await select(jp, "JP 01");
+  await select(ai, jp);
+  await select(openai, ai);
+
+  const verifyOwner = async (h, expected) => {
+    await route(h, 443, expected);
+    const start = tcpHits.length;
+    await tcp(h);
+    const httpHits = tcpHits.slice(start).filter((t) => t.port === 8443);
+    assert.deepEqual(
+      httpHits.map((t) => t.name),
+      [expected],
+      h + " TCP",
+    );
+    const begin = tcpHits.length;
+    await query.resolveTxt("dns." + h).catch(() => {});
+    await wait(250);
+    const attempts = tcpHits.slice(begin).filter((t) => t.port === 443);
+    for (const addr of ["1.1.1.1", "1.0.0.1"])
+      assert(
+        attempts.some((t) => t.target === addr),
+        h + " no DoH via " + addr + " " + JSON.stringify(attempts),
+      );
+    assert(
+      attempts.every((t) => t.name === expected),
+      h + " wrong DNS " + JSON.stringify(attempts),
+    );
+  };
+  await verifyOwner("api.openai.com", "JP 01");
+  await verifyOwner("www.google.com", "US 01");
+  // Same routing model as the dashboard and the web probe. No special
+  // routing rule for either host. Reassign Cloudflare independently.
+  const cloudflare = groups.find((g) =>
+    g.name.endsWith(" 平台 | Cloudflare"),
+  ).name;
+  await verifyOwner("www.cloudflare.com", "US 01");
+  await verifyOwner("api.ip.sb", "HK 01");
+  await verifyOwner("ipcheck.ing", "HK 01");
+  await select(cloudflare, jp);
+  await route("stun.cloudflare.com", 3478, "JP 01");
+  await route("www.cloudflare.com", 443, "JP 01");
+  await route("stun.l.google.com", 19302, "US 01");
+  await route(stun, 3478, "HK 01");
+  await select(overseas, jp);
+  await verifyOwner("api.ipify.org", "JP 01");
+  await verifyOwner("www.duckduckgo.com", "JP 01");
+  await route("global.stun.twilio.com", 3478, "JP 01");
+  console.log(
+    "dashboard and page destinations, four independent STUN decisions passed",
+  );
+  await verifyOwner("web.example.invalid", "HK 01");
+  await select("🟢 DIRECT", "NATIVE");
+  await select(match, "🟢 DIRECT");
+  await verifyOwner("unclassified.example.invalid", "NATIVE");
+  await verifyOwner("direct-check.google.com", "US 01");
+  await verifyOwner("direct-check.openai.com", "JP 01");
+  await route(stun, 3478, "NATIVE");
+  await route("stun.l.google.com", 19302, "US 01");
+  await route("global.stun.twilio.com", 3478, "JP 01");
+  await route(gateway, 4500, "none");
+  console.log(
+    "DIRECT catch-all isolated from Google, OpenAI, overseas and calling",
+  );
+  await select(match, hk);
+  await select("🟢 DIRECT", "DIRECT");
+  await select(ai, us);
+  await verifyOwner("switch.openai.com", "US 01");
+  await select(openai, rejected);
+  await route("blocked.openai.com", 443, "none");
+  const beforeLock = tcpHits.length;
+  await query.resolveTxt("dns.blocked.openai.com").catch(() => {});
+  await wait(250);
+  assert.deepEqual(tcpHits.slice(beforeLock), []);
+  console.log(
+    "US/HK/JP platform, shared policy, overseas, unknown: TCP/UDP/DoH and re-lock passed",
+  );
+  await select(match, main);
   await select(main, slot);
   await route(stun, 3478, "none");
   for (const code of ["HK 01", "US 01"]) {
@@ -692,7 +812,7 @@ async function checkLive() {
   }
   await select(match, rejected);
   await route(unknown, 3478, "none");
-  await route(stun, 3478, "US 01");
+  await route(stun, 3478, "none");
   await select(main, rejected);
   await route(stun, 3478, "none");
   console.log(

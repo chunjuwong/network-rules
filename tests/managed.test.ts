@@ -82,11 +82,11 @@ for (const name of ["standard", "filtered"]) {
       expect(s).toMatch(new RegExp("^" + key + ":( \\{\\})? #!replace$", "m"));
     const x = parse(s),
       y = apply(name, sample);
-    expect(x.rules).toEqual([
-      ...y.rules.slice(0, -3),
-      "PROTOCOL,STUN,🌐 主节点",
-      ...y.rules.slice(-3),
-    ]);
+    expect(
+      x.rules.filter(
+        (r: string) => !/^IP-CIDR,1[.](1[.]1[.]1|0[.]0[.]1)\//.test(r),
+      ),
+    ).toEqual(y.rules);
     expect(x["proxy-groups"][0].proxies[0]).toBe("⛔ REJECT");
     expect(x.dns["follow-rule"]).toBe(true);
     expect(y.dns["respect-rules"]).toBe(true);

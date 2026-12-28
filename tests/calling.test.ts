@@ -127,19 +127,9 @@ for (const file of files.filter(
     const rules: string[] = doc.rules;
     // Pin both tail and target so a broad UDP / port override cannot pass
     // merely because it also ends in the default REJECT path.
-    const rtc = [
-      ...(js ? [] : ["PROTOCOL,STUN,🌐 主节点"]),
-      ...[3478, 5349].map(
-        (port) =>
-          "AND,((DST-PORT," +
-          port +
-          "),(DOMAIN-REGEX,(^|[.])(stuns?|turns?)[0-9]*[.])),🌐 主节点",
-      ),
-    ];
-    expect(rules.slice(-1 - rtc.length)).toEqual([...rtc, "MATCH,🐟 漏网之鱼"]);
     expect(
       rules.filter((s) => /^(AND|PROTOCOL|NETWORK|DST-PORT),/.test(s)),
-    ).toEqual(rtc);
+    ).toEqual([]);
     const directUrl = "https://connect.rom.miui.com/generate_204";
     expect(
       groups.filter((g: any) => g.url).map((g: any) => [g.name, g.url]),
@@ -201,8 +191,79 @@ for (const file of files.filter(
     });
     expect(unexpected).toEqual([]);
     expect(rules.at(-1)).toBe("MATCH,🐟 漏网之鱼");
-    expect(rules).toContain("IP-CIDR,1.1.1.1/32,🌐 主节点,no-resolve");
-    expect(rules).toContain("IP-CIDR,1.0.0.1/32,🌐 主节点,no-resolve");
+    const servers = ["https://1.1.1.1/dns-query", "https://1.0.0.1/dns-query"];
+    const dns = doc.dns;
+    const via = (name: string) =>
+      js
+        ? servers.map((u) => u + "#" + encodeURIComponent(name))
+        : [servers[name === "🐟 漏网之鱼" ? 1 : 0]];
+    expect(dns.nameserver).toEqual(via("🐟 漏网之鱼"));
+    expect(
+      rules.filter((r) => /^IP-CIDR,1[.](1[.]1[.]1|0[.]0[.]1)\//.test(r)),
+    ).toEqual(
+      js
+        ? []
+        : [
+            "IP-CIDR,1.1.1.1/32,🌐 主节点,no-resolve",
+            "IP-CIDR,1.0.0.1/32,🐟 漏网之鱼,no-resolve",
+          ],
+    );
+    const missing = rules.filter((r) => {
+      const [kind, domain, group] = r.split(",");
+      if (!["DOMAIN-SUFFIX", "RULE-SET"].includes(kind)) return false;
+      const key = (kind === "RULE-SET" ? "rule-set:" : "+.") + domain;
+      const policy = dns["nameserver-policy"][key];
+      if (group === "REJECT") return js && policy?.[0] !== "rcode://refused";
+      if (group === "DIRECT") return false;
+      return JSON.stringify(policy) !== JSON.stringify(via(group));
+    });
+    expect(missing).toEqual([]);
+    // Model the actual Stash selector graph, including provider-backed slots.
+    // Appended node names stand in for nodes imported by the client.
+    if (!js) {
+      byName.set(leaf, [...byName.get(leaf)!, "US01"]);
+      byName.set(slots[1], [...byName.get(slots[1])!, "HK01"]);
+      byName.set(slots[2], [...byName.get(slots[2])!, "JP01"]);
+      const fallback = "🐟 漏网之鱼";
+      const google = names.find((n) => n.endsWith(" 平台 | Google"))!;
+      const openai = names.find((n) => n.endsWith(" 平台 | OpenAI"))!;
+      const target = (prefix: string) =>
+        rules
+          .find((r) => r.startsWith(prefix))!
+          .slice(prefix.length)
+          .split(",")[0];
+      const localDnsRoute = (urls: string[]) =>
+        target("IP-CIDR," + new URL(urls[0]).hostname + "/32,");
+      for (const [next, expected] of [
+        [slots[1], "HK01"],
+        ["🟢 DIRECT", "DIRECT"],
+        [locked, "REJECT"],
+      ]) {
+        const picks = {
+          [main]: leaf,
+          [leaf]: "US01",
+          [slots[1]]: "HK01",
+          [slots[2]]: "JP01",
+          [openai]: slots[2],
+          [fallback]: next,
+        };
+        expect(resolve(target("MATCH,"), picks)).toBe(expected);
+        expect(resolve(localDnsRoute(dns.nameserver), picks)).toBe(expected);
+        expect(resolve(target("DOMAIN-SUFFIX,google.com,"), picks)).toBe(
+          "US01",
+        );
+        expect(resolve(target("DOMAIN-SUFFIX,openai.com,"), picks)).toBe(
+          "JP01",
+        );
+        expect(resolve("🌍 海外平台", picks)).toBe("US01");
+        expect(resolve(google, picks)).toBe("US01");
+        for (const k of ["+.google.com", "+.openai.com"])
+          expect(
+            resolve(localDnsRoute(dns["nameserver-policy"][k]), picks),
+          ).toBe("US01");
+        expect(resolve("📞 通话 | Tello", picks)).toBe("REJECT");
+      }
+    }
     const firstBlock = rules.findIndex((s) => s.endsWith(",REJECT"));
     const entries = rules.filter((s) => s.includes("3gppnetwork.org"));
     expect(entries).toHaveLength(4);
