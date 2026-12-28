@@ -37,7 +37,9 @@
 | **过滤版带策略** | 共享策略联动 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-strategies.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-strategies.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88%E5%B8%A6%E7%AD%96%E7%95%A5.js) |
 | **过滤版带策略和地区** | 电脑 · 完整分组 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-strategies-regions.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-strategies-regions.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88%E5%B8%A6%E7%AD%96%E7%95%A5%E5%92%8C%E5%9C%B0%E5%8C%BA.js) |
 
-[安装说明和指定代理集](docs/install.md) · [保留原订阅分组的增强版](docs/advanced.md)
+[安装说明和指定代理集](docs/install.md) · [按设备设置客户端](docs/device-settings.md) · [保留原订阅分组的增强版](docs/advanced.md)
+
+**导入后检查接管范围。** Windows FlClash 使用虚拟网卡时建议配合[严格路由](docs/device-settings.md#windows)。Android 请核对[VPN 访问控制](docs/device-settings.md#android)。iPhone 和 iPad 可按需要选择[保持运行或按需连接](docs/device-settings.md#ios)。这些设置留在设备上，切换项目版本时无需重复导入。
 
 **标准版**适合日常使用、广告投放和交易。广告请求按正常规则分流。**过滤版**额外拒绝部分广告与遥测域名，可能影响归因、登录或支付回传。两版均不解密 HTTPS。
 

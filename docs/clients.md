@@ -4,6 +4,8 @@
 
 想用现有节点订阅并让 GitHub 更新分流策略，目前可选 Stash 或 FlClash。两端均处于 Beta。下面区分可下载的入口、已验证的行为和待开发的适配方案。
 
+**已经安装？** 直接查看[各设备内置设置和验收方法](device-settings.md)，包括 Windows 严格路由、Android 应用范围、Stash 按需连接和 Geo 资源。
+
 ## Stash
 
 iOS、macOS 使用远程覆写。安装按钮通过 [Stash 官方 HTTPS 跳转](https://stash.wiki/en/faq/url-schema)请求添加覆写，仍需用户确认、启用并手选节点。按钮不会创建节点订阅。若看到纯文本，检查是否点了备用 URL，或复制备用地址到覆写管理。
