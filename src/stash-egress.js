@@ -1,17 +1,53 @@
 // Stash iOS 5.x Tile. Each invocation measures one existing selection.
-const group = $argument;
+const group = typeof $argument === "string" ? $argument : "";
 const label = group.slice(group.indexOf(" ") + 1);
 let finished = false;
-function show(content, badge = "—") {
+let stage = "策略查询";
+function show(content) {
   if (finished) return;
   finished = true;
-  const clock = new Date().toTimeString().slice(0, 5);
-  $done({ title: badge + " " + label + " · " + clock, content });
+  $done({ title: label || "出口检测", content });
 }
 
-// Resolve only SELECT chains. Never guess a node from its order or region.
+// Stash provides two read-only routes to the selector state. Keep all
+// subscription data local, including controller errors and proxy listings.
+async function snapshot() {
+  try {
+    if (
+      typeof $stash !== "undefined" &&
+      typeof $stash.selectGroupDetails === "function"
+    ) {
+      const state = await $stash.selectGroupDetails();
+      if (state?.groups && state.decisions) return state;
+    }
+  } catch {
+    /* Try the local Clash-compatible interface below. */
+  }
+  if (typeof $httpAPI !== "function") return null;
+  let result;
+  try {
+    result = await $httpAPI("GET", "/proxies");
+  } catch {
+    return null;
+  }
+  if (typeof result === "string") result = JSON.parse(result);
+  if (!result?.proxies) throw new Error("Invalid proxy list");
+  const groups = Object.create(null),
+    decisions = Object.create(null);
+  for (const [name, proxy] of Object.entries(result.proxies)) {
+    if (!Array.isArray(proxy?.all)) continue;
+    groups[name] = proxy.all;
+    decisions[name] = proxy.now;
+  }
+  return { groups, decisions };
+}
+
 async function selection() {
-  const { groups, decisions } = await $stash.selectGroupDetails();
+  const state = await snapshot();
+  // Some Tile contexts lack both controller methods. Only request the
+  // configured group by name. Never retry with an unbound request.
+  if (!state) return { name: group, path: null };
+  const { groups, decisions } = state;
   const path = [];
   let name = group;
   if (!groups || !decisions || !Array.isArray(groups[group])) {
@@ -26,7 +62,7 @@ async function selection() {
     }
     name = next;
   }
-  if (/^(?:⛔ )?REJECT(?:-|$)/i.test(name)) return show("已拒绝", "⛔");
+  if (/^(?:⛔ )?REJECT(?:-|$)/i.test(name)) return show("已拒绝");
   if (
     ["🌐 主节点", "🌍 海外平台", "🐟 漏网之鱼", "🟢 DIRECT"].includes(name) ||
     /^(?:🌐 地区|🎯 节点) \| /.test(name)
@@ -55,8 +91,11 @@ function validIP(ip) {
 }
 
 async function measure() {
+  if (!["🌐 主节点", "🌍 海外平台", "🐟 漏网之鱼"].includes(group))
+    return show("面板参数无效");
   const before = await selection();
   if (!before || finished) return;
+  stage = before.path ? "节点请求" : "组名请求";
   const request = {
     url:
       "https://api.ip.sb/geoip?nr=" +
@@ -65,7 +104,7 @@ async function measure() {
       Math.random().toString(36).slice(2),
     headers: {
       "X-Stash-Selected-Proxy": encodeURIComponent(before.name),
-      "User-Agent": "NetworkRules-StashTile/1.0",
+      "User-Agent": "NetworkRules-StashTile/1.1",
       "Cache-Control": "no-cache, no-store",
       Connection: "close",
     },
@@ -77,27 +116,33 @@ async function measure() {
     $httpClient.get(request, (...args) => resolve(args)),
   );
   if (finished) return;
-  if (error || !response) return show("请求失败");
-  const status = response.status ?? response.statusCode;
+  if (error || !response) return show(stage + "失败");
+  stage = "响应处理";
+  const status = Number(response.status ?? response.statusCode);
   if (status !== 200)
     return show(status === 429 ? "检测限流" : "HTTP " + status);
   let data;
   try {
-    data = JSON.parse(body);
+    data = typeof body === "string" ? JSON.parse(body) : body;
   } catch {
     return show("响应异常");
   }
   if (!validIP(data?.ip)) return show("无有效 IP");
-  const after = await selection();
-  if (!after) return;
-  if (before.path !== after.path) return show("已切换，待重测");
+  if (before.path) {
+    stage = "策略复核";
+    const after = await selection();
+    if (!after) return;
+    if (!after.path) return show("策略复核不可用");
+    if (before.path !== after.path) return show("已切换，待重测");
+  }
+  stage = "结果显示";
   const code = data.country_code;
   const badge =
     typeof code === "string" && /^[A-Z]{2}$/.test(code)
       ? String.fromCodePoint(...[...code].map((c) => c.charCodeAt(0) + 127397))
       : "IP";
-  show(data.ip, badge);
+  show((before.path ? "" : "组测 ") + badge + " " + data.ip);
 }
 
-setTimeout(() => show("检测超时"), 7500);
-measure().catch(() => show("读取策略失败"));
+setTimeout(() => show(stage + "超时"), 7500);
+measure().catch(() => show(stage + "异常"));

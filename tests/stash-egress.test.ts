@@ -3,7 +3,7 @@ import { runInNewContext } from "node:vm";
 import { expect, test } from "vitest";
 import { parse } from "yaml";
 
-type Tile = { name: string; argument: string; interval: number };
+type Tile = { name: string; argument: string; interval: number; title: string };
 type Group = { name: string; proxies: string[] };
 type Request = { url: string; headers: Record<string, string> };
 type Result = { title: string; content: string };
@@ -40,6 +40,7 @@ test("the optional panel contains no routing settings and is absent from every p
       .sort(),
   ).toEqual(["script-providers", "tiles"]);
   expect(tiles.map((t) => t.argument)).toEqual([main, overseas, other]);
+  expect(tiles.map((t) => t.title)).toEqual(["主节点", "海外平台", "漏网之鱼"]);
   expect(new Set(tiles.map((t) => t.name)).size).toBe(3);
   expect(Object.keys(panel["script-providers"])).toEqual(
     tiles.map((t) => t.name),
@@ -73,6 +74,8 @@ async function run(
     missing?: boolean;
     error?: boolean;
     timeout?: boolean;
+    controls?: "none" | "http" | "http-string" | "bad" | "lost";
+    throwRequest?: boolean;
   } = {},
 ) {
   const tile = tiles[index];
@@ -80,6 +83,7 @@ async function run(
     results: Result[] = [];
   let expire!: () => void;
   const decisions = { ...defaults, ...choices };
+  let reads = 0;
   let complete!: () => void;
   const done = new Promise<void>((resolve) => {
     complete = resolve;
@@ -88,12 +92,39 @@ async function run(
     panel["script-providers"][tile.name].payload,
     {
       $argument: tile.argument,
-      $stash: {
-        selectGroupDetails: async () => ({
-          groups: options.missing ? {} : groups,
-          decisions,
-        }),
-      },
+      $stash:
+        options.controls === "none"
+          ? undefined
+          : {
+              selectGroupDetails: async () => {
+                reads++;
+                if (
+                  options.controls &&
+                  (options.controls !== "lost" || reads > 1)
+                )
+                  throw Error("controller unavailable");
+                return { groups: options.missing ? {} : groups, decisions };
+              },
+            },
+      $httpAPI:
+        options.controls?.startsWith("http") || options.controls === "bad"
+          ? async (method: string, path: string) => {
+              if (method !== "GET" || path !== "/proxies")
+                throw Error("unexpected API");
+              if (options.controls === "bad") return {};
+              const data = {
+                proxies: Object.fromEntries(
+                  Object.entries(groups).map(([name, all]) => [
+                    name,
+                    { all, now: decisions[name] },
+                  ]),
+                ),
+              };
+              return options.controls === "http-string"
+                ? JSON.stringify(data)
+                : data;
+            }
+          : undefined,
       setTimeout(fn: () => void) {
         expire = fn;
       },
@@ -111,6 +142,7 @@ async function run(
           ) => void,
         ) {
           requests.push(request);
+          if (options.throwRequest) throw Error("private detail");
           if (options.change) decisions[us] = "US 02";
           if (options.timeout) expire();
           callback(
@@ -126,6 +158,7 @@ async function run(
   await done;
   expire();
   expect(results).toHaveLength(1);
+  expect(results[0].title).toBe(tile.title);
   return { ...results[0], requests };
 }
 
@@ -156,9 +189,43 @@ test("three independent requests, inherited and alternate selections, encoded no
       decodeURIComponent(r.headers["X-Stash-Selected-Proxy"]),
     ),
   ).toEqual(["🇺🇸 US & 01", "🇺🇸 US & 01", "香港 01", "DIRECT"]);
-  expect(a.content).toBe("203.0.113.9");
-  expect(c.content).toBe("2001:db8::8");
-  expect(c.title).toContain("🇭🇰 漏网之鱼");
+  expect(a.content).toBe("🇺🇸 203.0.113.9");
+  expect(c.content).toBe("🇭🇰 2001:db8::8");
+});
+
+test("failed shortcut can use read-only /proxies and still enforces locks", async () => {
+  for (const controls of ["http", "http-string"] as const) {
+    const result = await run(1, {}, { controls });
+    expect(result.content).toBe("🇺🇸 203.0.113.9");
+    expect(result.requests[0].headers["X-Stash-Selected-Proxy"]).toBe(
+      encodeURIComponent(defaults[us]),
+    );
+    expect(await run(1, { [us]: "⛔ REJECT" }, { controls })).toMatchObject({
+      content: "已拒绝",
+      requests: [],
+    });
+  }
+  expect(await run(1, {}, { controls: "bad" })).toMatchObject({
+    content: "策略查询异常",
+    requests: [],
+  });
+  expect((await run(2, {}, { controls: "lost" })).content).toBe(
+    "策略复核不可用",
+  );
+});
+
+test("controller-free tiles always send their own encoded selector and mark unverified results", async () => {
+  for (const [i, tile] of tiles.entries()) {
+    const result = await run(i, {}, { controls: "none" });
+    expect(result.requests).toHaveLength(1);
+    expect(result.requests[0].headers["X-Stash-Selected-Proxy"]).toBe(
+      encodeURIComponent(tile.argument),
+    );
+    expect(result.content).toBe("组测 🇺🇸 203.0.113.9");
+    const failed = await run(i, {}, { controls: "none", error: true });
+    expect(failed.requests).toHaveLength(1);
+    expect(failed.content).toBe("组名请求失败");
+  }
 });
 
 test("rejected, missing, stale and cyclic selections never send a request", async () => {
@@ -184,9 +251,10 @@ test("rejected, missing, stale and cyclic selections never send a request", asyn
 test("no fallback, stale value or double completion after failure or switching", async () => {
   for (const [options, expected] of [
     [{ change: true }, "已切换，待重测"],
-    [{ timeout: true }, "检测超时"],
+    [{ timeout: true }, "节点请求超时"],
     [{ status: 429 }, "检测限流"],
-    [{ error: true }, "请求失败"],
+    [{ error: true }, "节点请求失败"],
+    [{ throwRequest: true }, "节点请求异常"],
     [{ body: "<html>" }, "响应异常"],
     [{ body: '{"ip":"999.1.1.1"}' }, "无有效 IP"],
   ] as const) {
