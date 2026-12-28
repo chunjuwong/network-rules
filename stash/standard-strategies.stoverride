@@ -1,6 +1,6 @@
-name: Network Rules · 业务版带平台（指定代理集）
-icon: https://raw.githubusercontent.com/chunjuwong/network-rules/main/docs/stash/managed.png
-desc: 在本机填写 HTTPS Clash YAML 地址，更新代理集并手选节点。仅启用这一份。
+name: Network Rules · 标准版带策略
+icon: https://raw.githubusercontent.com/chunjuwong/network-rules/main/docs/stash/standard.png
+desc: 国内及局域网直连。主节点与通话默认拒绝，先在地区或自定义组选节点，再设置主节点。检查历史选择。
 mode: rule
 rule-providers: #!replace
   nr-global:
@@ -904,6 +904,7 @@ proxy-groups: #!replace
   - name: 🌐 主节点
     type: select
     proxies:
+      - ⛔ REJECT
       - 🎯 节点 | 自定义 01
       - 🎯 节点 | 自定义 02
       - 🎯 节点 | 自定义 03
@@ -949,6 +950,7 @@ proxy-groups: #!replace
   - name: 📞 通话 | Tello
     type: select
     proxies:
+      - ⛔ REJECT
       - 🟢 DIRECT
       - 🎯 节点 | 自定义 01
       - 🎯 节点 | 自定义 02
@@ -963,6 +965,7 @@ proxy-groups: #!replace
   - name: 📞 通话 | One NZ
     type: select
     proxies:
+      - ⛔ REJECT
       - 🟢 DIRECT
       - 🎯 节点 | 自定义 01
       - 🎯 节点 | 自定义 02
@@ -2248,62 +2251,62 @@ proxy-groups: #!replace
     type: select
     proxies:
       - ⛔ REJECT
-    use:
-      - nr-user-nodes
+    include-all-proxies: true
+    include-all-providers: true
   - name: 🎯 节点 | 自定义 02
     type: select
     proxies:
       - ⛔ REJECT
-    use:
-      - nr-user-nodes
+    include-all-proxies: true
+    include-all-providers: true
   - name: 🎯 节点 | 自定义 03
     type: select
     proxies:
       - ⛔ REJECT
-    use:
-      - nr-user-nodes
+    include-all-proxies: true
+    include-all-providers: true
   - name: 🎯 节点 | 自定义 04
     type: select
     proxies:
       - ⛔ REJECT
-    use:
-      - nr-user-nodes
+    include-all-proxies: true
+    include-all-providers: true
   - name: 🎯 节点 | 自定义 05
     type: select
     proxies:
       - ⛔ REJECT
-    use:
-      - nr-user-nodes
+    include-all-proxies: true
+    include-all-providers: true
   - name: 🎯 节点 | 自定义 06
     type: select
     proxies:
       - ⛔ REJECT
-    use:
-      - nr-user-nodes
+    include-all-proxies: true
+    include-all-providers: true
   - name: 🎯 节点 | 自定义 07
     type: select
     proxies:
       - ⛔ REJECT
-    use:
-      - nr-user-nodes
+    include-all-proxies: true
+    include-all-providers: true
   - name: 🎯 节点 | 自定义 08
     type: select
     proxies:
       - ⛔ REJECT
-    use:
-      - nr-user-nodes
+    include-all-proxies: true
+    include-all-providers: true
   - name: 🎯 节点 | 自定义 09
     type: select
     proxies:
       - ⛔ REJECT
-    use:
-      - nr-user-nodes
+    include-all-proxies: true
+    include-all-providers: true
   - name: 🎯 节点 | 自定义 10
     type: select
     proxies:
       - ⛔ REJECT
-    use:
-      - nr-user-nodes
+    include-all-proxies: true
+    include-all-providers: true
   - name: 🟢 DIRECT
     type: select
     proxies:
@@ -2312,15 +2315,4 @@ proxy-groups: #!replace
     type: select
     proxies:
       - REJECT
-arguments-version: 1
-arguments:
-  subscription:
-    type: input
-    title: HTTPS Clash YAML 订阅地址
-    required: true
-    max-length: 4096
-proxy-providers:
-  nr-user-nodes:
-    url: ${args.subscription}
-    interval: 86400
 hosts: {} #!replace
