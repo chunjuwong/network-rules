@@ -2,6 +2,8 @@
 
 ## Beta 14 补充验收
 
+保留相同源码的两份构建目录，运行 `node scripts/compare-builds.mjs 离线目录 Beta目录`。检查 16 个通用入口。用同批规则集展开域名与地址库，逐项核对地址段、DNS 策略、域名和子域的首个命中。该静态比对不模拟远程下载和客户端网络栈。
+
 每次改动先检查离线版，再以 `CHANNEL=beta` 重新构建。每轮执行 `pnpm build`、`pnpm test`、`node src/core.ts` 和 `node scripts/call-probe.mjs --live`。Concord 可执行文件由 `CONCORD` 指定。完整命令见 [CI](../.github/workflows/verify.yml)。
 
 - 内核按桌面与 Android 两种参数读回规则顺序、动作、DNS 选项及分组。覆盖空订阅、普通节点、代理集、合法中转、缺失跳点、循环和保留名。

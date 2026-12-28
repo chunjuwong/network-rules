@@ -65,6 +65,7 @@ jobs:
           cmp dist/manifest.json "$RUNNER_TEMP/expected"
           mv dist "$RUNNER_TEMP/checked-beta"
           CHANNEL= pnpm build
+          node scripts/compare-builds.mjs dist "$RUNNER_TEMP/checked-beta"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: network-rules-offline
