@@ -11,7 +11,7 @@ import {
   type Options,
 } from "./engine.ts";
 import { suggestGroup } from "./groups.ts";
-import { managed } from "./managed.ts";
+import { managed, presetLabel } from "./managed.ts";
 const raw = v.parse(
   v.record(v.string(), v.string()),
   parse(readFileSync("src/catalog.yaml", "utf8")),
@@ -63,14 +63,14 @@ function put(path: string, s: string) {
     const key = path
       .slice(6, -11)
       .replace(/-provider$/, "")
-      .replace(/-(lite|platforms)/, "");
+      .replace(/-strategies/, "");
     const icon = [
-      "managed",
+      "standard",
       "filtered",
-      "managed-regions",
+      "standard-regions",
       "filtered-regions",
     ].includes(key)
-      ? key
+      ? key.replace(/^standard/, "managed")
       : "network";
     s = s.replace(
       /^name: .*$/m,
@@ -184,34 +184,26 @@ for (const d of filter) {
 }
 put("rules/filter.yaml", stringify({ payload: filter.map((d) => "+." + d) }));
 for (const enabled of [false, true]) {
-  const family = enabled ? "filtered" : "managed";
-  const title = "Network Rules · " + (enabled ? "过滤版" : "业务版");
-  for (const compact of [false, true]) {
+  const family = enabled ? "filtered" : "standard";
+  const title = "Network Rules · " + (enabled ? "过滤版" : "标准版");
+  for (const shared of [false, true]) {
     for (const regional of [false, true]) {
       const key =
-        family +
-        (compact ? "-lite" : "-platforms") +
-        (regional ? "-regions" : "");
-      const label = compact
-        ? regional
-          ? "带地区"
-          : "（精简）"
-        : regional
-          ? "带平台和地区"
-          : "带平台";
+        family + (shared ? "-strategies" : "") + (regional ? "-regions" : "");
+      const label = presetLabel(shared, regional);
       const file = managed(
         data,
         { ...opts, client: "flclash" },
         filter,
         enabled,
-        { regional, compact },
+        { regional, shared },
       );
       put("flclash/" + title + label + ".js", file);
       for (const explicitProvider of base ? [false, true] : [false]) {
         const body = managed(data, opts, filter, enabled, {
           regional,
           explicitProvider,
-          compact,
+          shared,
         });
         put(
           "stash/" +
@@ -277,6 +269,16 @@ put(
       .join("\n"),
 );
 const page = readFileSync("src/index.html", "utf8")
+  .replace("/*ENTRIES*/", () =>
+    JSON.stringify(
+      Object.keys(files).filter(
+        (path) =>
+          path.startsWith("flclash/Network Rules") ||
+          (/^stash\/(standard|filtered)[.-]/.test(path) &&
+            !path.endsWith("-provider.stoverride")),
+      ),
+    ),
+  )
   .replace("/*NOTICE*/", () => JSON.stringify(notice))
   .replace(
     "/*ENGINE*/",

@@ -5,11 +5,11 @@ import { regions } from "../src/regions.ts";
 const read = (key: string) =>
   readFileSync(
     "dist/stash/" +
-      key.replace(/^(managed|filtered)/, "$1-platforms") +
+      key.replace(/^(standard|filtered)/, "$1-strategies") +
       ".stoverride",
     "utf8",
   );
-for (const key of ["managed", "filtered"]) {
+for (const key of ["standard", "filtered"]) {
   test(key + " Stash standalone overrides", () => {
     const base = parse(read(key)),
       extended = parse(read(key + "-regions"));
@@ -29,11 +29,11 @@ for (const key of ["managed", "filtered"]) {
         );
       expect(file.name).toBe(
         "Network Rules · " +
-          (key === "managed" ? "业务版" : "过滤版") +
-          (id === key ? "带平台" : "带平台和地区"),
+          (key === "standard" ? "标准版" : "过滤版") +
+          (id === key ? "带策略" : "带策略和地区"),
       );
       const groups = file["proxy-groups"];
-      expect(groups[0].proxies[0]).toBe("🎯 节点 | 自定义 01");
+      expect(groups[0].proxies[0]).toBe("⛔ REJECT");
       expect(
         groups.every(
           (g: any) =>

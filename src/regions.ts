@@ -51,28 +51,36 @@ const hints = [
   "ZA 南非 南非|South[ -]?Africa",
   "EG 埃及 埃及|Egypt",
 ];
-export const regions = hints.map((row) => {
-  const [code, title, ...words] = row.split(" ");
-  const flag = Array.from(code, (c) =>
-    String.fromCodePoint(0x1f1e6 + c.charCodeAt(0) - 65),
-  ).join("");
-  const labels = words.join(" ").split("|");
-  const chinese = labels.filter((x) => /^[\u4e00-\u9fff]/.test(x));
-  const latin = labels.filter((x) => !chinese.includes(x));
-  // LA often means Los Angeles; the two-letter token alone is ambiguous.
-  if (!["LA", "NO", "IN", "AT", "ID", "IT", "BE"].includes(code))
-    latin.push(code);
-  return {
-    name: "🌐 地区 | " + flag + " " + title,
-    pattern:
-      flag +
-      "|" +
-      chinese.join("|") +
-      "|(?:^|[^A-Za-z])(?:" +
-      latin.join("|") +
-      ")(?:$|[^A-Za-z])",
-  };
-});
+const priority = ["US", "SG", "JP", "HK"];
+const rank = (hint: string) => {
+  const i = priority.indexOf(hint.slice(0, 2));
+  return i < 0 ? priority.length : i;
+};
+export const regions = hints
+  .slice()
+  .sort((a, b) => rank(a) - rank(b))
+  .map((row) => {
+    const [code, title, ...words] = row.split(" ");
+    const flag = Array.from(code, (c) =>
+      String.fromCodePoint(0x1f1e6 + c.charCodeAt(0) - 65),
+    ).join("");
+    const labels = words.join(" ").split("|");
+    const chinese = labels.filter((x) => /^[\u4e00-\u9fff]/.test(x));
+    const latin = labels.filter((x) => !chinese.includes(x));
+    // LA often means Los Angeles; the two-letter token alone is ambiguous.
+    if (!["LA", "NO", "IN", "AT", "ID", "IT", "BE"].includes(code))
+      latin.push(code);
+    return {
+      name: "🌐 地区 | " + flag + " " + title,
+      pattern:
+        flag +
+        "|" +
+        chinese.join("|") +
+        "|(?:^|[^A-Za-z])(?:" +
+        latin.join("|") +
+        ")(?:$|[^A-Za-z])",
+    };
+  });
 type Region = (typeof regions)[number];
 export function attachRegions(config: Record<string, any>, regions: Region[]) {
   const original = config["proxy-groups"];
@@ -106,7 +114,7 @@ export function attachRegions(config: Record<string, any>, regions: Region[]) {
       original.some((g: any) => g.name === name)
     )
       name += " · 分组";
-    return [{ name, type: "select", proxies }];
+    return [{ name, type: "select", proxies: ["⛔ REJECT", ...proxies] }];
   });
   const labels = out.map((x) => x.name);
   const firstSlot = groups.findIndex((g: any) =>

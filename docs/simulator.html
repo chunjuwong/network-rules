@@ -5,7 +5,7 @@
 @media print{nav,button:not(.tag),#demo{display:none}tr{break-inside:avoid}th{color:black}}
 </style><main><header><small>NETWORK RULES　 /　规划模拟 · 含未上线的地区模块</small><h1>全链路分流配置示意</h1><p>564 个候选平台入口　·　21 个共享策略组　·　Stash / FlClash 统一设计</p><p>按产品识别流量，按需要共享出口。所有平台初始跟随 🌐 主代理。下表是规划范围，尚未验证域名覆盖和客户端支持。</p></header><section><b>本次增补 · 271 个独立入口 / 31 个原入口补充子产品</b><p>新增 ✈️ 旅行出行共享策略，仍默认跟随主代理、无直接规则。以下均为候选，业务归属按可识别端点确定。优先验证 AI 应用、海外通信和跨境经营。未验证前保留原有海外兜底。</p><a href="#matrix">查看新增清单 ↓</a>　选品参考 <a href="https://a16z.com/100-gen-ai-apps-7/">a16z 第七期消费 AI 榜单</a> · <a href="https://blog.cloudflare.com/radar-2025-year-in-review-internet-services/">Cloudflare Radar 2025</a>。目录同时包含按使用场景补充的平台，各项并非榜单排名。</section>
 <section id="demo"><b>01　路由演示</b><p>本页仅做离线推演。默认用香港 01 演示主代理，不会连接网络。可逐组改选，再查看所有示例如何变化。</p>
-<button id="preset">载入多出口示例</button> <button id="defaults">恢复默认继承</button> <select id="mode" aria-label="过滤模式"><option>managed · 业务版</option><option>filtered · 过滤版</option></select>
+<button id="preset">载入多出口示例</button> <button id="defaults">恢复默认继承</button> <select id="mode" aria-label="过滤模式"><option>standard · 标准版</option><option>filtered · 过滤版</option></select>
 <p><label>修改入口　<select id="prod"></select></label> → <label>选择上游　<select id="choice"></select></label></p><output id="path"></output>
 <p id="explain"></p><div id="traces"></div></section>
 <details open><summary>02　规则执行顺序 · 首次命中即结束</summary>
@@ -20,7 +20,7 @@
 <p><b>带地区版</b>　地区组统一使用前缀，例如 🌐 地区 | 🇺🇸 美国。节点名称保持原样。FlClash 按静态节点生成地区，Stash 提供固定地区列表。两端各自只需选一份。</p></details>
 <details><summary>归属冲突、国内直连、过滤和兜底</summary>
 <p><b>建议匹配顺序</b>　局域网与必要的引导解析 → 已核实的精确例外 → filtered 专用拦截 → 产品专属域名及独占地址 → 国内域名 → 已确认海外域名 → 国内 IPv4 / IPv6 → 已确认海外 IPv4 / IPv6 → 🐟 漏网之鱼。精确例外不得覆盖账户域名。产品重叠需在生成前消歧，禁止依赖列表顺序碰运气。</p>
-<p><b>广告与隐私</b>　managed 关闭过滤，广告请求按所属产品、国内或兜底正常路由。filtered 对确认的广告、跟踪、恶意域名执行 REJECT。业务白名单只免拦截，继续正常分流。投放控制台、登录、支付、验证码、必要回传优先保护。共域无法区分时保留功能，不做 HTTPS 解密。两版均计划替换供应商分流及拦截规则，无法控制上游 DNS 或节点侧封锁。</p>
+<p><b>广告与隐私</b>　标准版关闭过滤，广告请求按所属产品、国内或兜底正常路由。过滤版对确认的广告、跟踪、恶意域名执行 REJECT。业务白名单只免拦截，继续正常分流。投放控制台、登录、支付、验证码、必要回传优先保护。共域无法区分时保留功能，不做 HTTPS 解密。两版均计划替换供应商分流及拦截规则，无法控制上游 DNS 或节点侧封锁。</p>
 <p><b>🌍 其他海外服务</b>　接收已确认海外且未单独建组的域名和地址。域名有明确归属时优先于通用地址判断，地址缺失或不属于国内库均不能单独证明是海外。未加载海外库时，无法确认的流量继续交给漏网之鱼。</p><p><b>🐟 漏网之鱼</b>　只接最终未匹配流量。默认主代理，可选地区或节点。诊断时可临时查看未命中情况。无自动 DIRECT。国内规则覆盖本地服务和已确认的大陆专用端点，不能仅凭解析到国内 IP 就覆盖已命中的国际平台。</p>
 <p><b>独立主配置</b>　与默认订阅增强模式共用同一平台目录和默认值。完整重写模式仅保留节点及必要的节点提供器，原分组、分流与过滤均不继承。避免同时叠加两个版本。</p></details>
 <details><summary>不能只靠产品名决定的链路与验收条件</summary>

@@ -17,15 +17,15 @@ const node = {
   server: "example.invalid",
   port: 1080,
 };
-for (const version of ["managed", "filtered"]) {
+for (const version of ["standard", "filtered"]) {
   const script =
     read(
       "flclash/Network Rules · " +
-        (version === "managed" ? "业务版" : "过滤版") +
-        "带平台.js",
+        (version === "standard" ? "标准版" : "过滤版") +
+        "带策略.js",
     ) + "\nmain({proxies:[node]})";
   const doc = runInNewContext(script, { node });
-  const stash = parse(read("stash/" + version + "-platforms.stoverride"));
+  const stash = parse(read("stash/" + version + "-strategies.stoverride"));
   test(version + " selectors never attach category rules", () => {
     expect(strategies.length).toBe(20);
     expect(Object.keys(platforms).length).toBe(561);
@@ -82,7 +82,7 @@ for (const version of ["managed", "filtered"]) {
         expect(s["include-all-proxies"]).toBe(true);
         expect(s["include-all-providers"]).toBe(true);
         expect(s.proxies).toEqual(["⛔ REJECT"]);
-        expect(g.proxies).toEqual([node.name]);
+        expect(g.proxies).toEqual(["⛔ REJECT", node.name]);
         continue;
       }
       expect(s["include-all-proxies"]).toBeUndefined();
@@ -90,9 +90,9 @@ for (const version of ["managed", "filtered"]) {
       expect(s.proxies).toEqual(g.proxies);
       if (actions.includes(s.name))
         expect(g.proxies).toEqual([s.name.split(" ")[1]]);
-      else if (i === 0) expect(g.proxies).toEqual(slots);
+      else if (i === 0) expect(g.proxies).toEqual(["⛔ REJECT", ...slots]);
       else if (i === 3 || i === 4)
-        expect(g.proxies).toEqual(["🟢 DIRECT", ...slots]);
+        expect(g.proxies).toEqual(["⛔ REJECT", "🟢 DIRECT", ...slots]);
       else
         expect(g.proxies).toEqual([
           "🌐 主节点",
@@ -109,9 +109,10 @@ for (const version of ["managed", "filtered"]) {
     expect(doc.rules.some((r: string) => r.endsWith(",🌍 海外平台"))).toBe(
       true,
     );
-    expect(() =>
-      runInNewContext(script, { node: { ...node, name: "🔎 平台 | Google" } }),
-    ).toThrow();
+    expect(
+      runInNewContext(script, { node: { ...node, name: "🔎 平台 | Google" } })
+        .proxies,
+    ).toBeUndefined();
   });
   test(version + " longest suffix wins and all products reachable", () => {
     const rules = doc.rules

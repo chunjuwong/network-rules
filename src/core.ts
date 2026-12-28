@@ -59,17 +59,18 @@ try {
         }
       }
   for (const file of [
-    "Network Rules · 业务版（精简）",
-    "Network Rules · 过滤版（精简）",
-    "Network Rules · 业务版带地区",
+    "Network Rules · 标准版",
+    "Network Rules · 过滤版",
+    "Network Rules · 标准版带地区",
     "Network Rules · 过滤版带地区",
-    "Network Rules · 业务版带平台",
-    "Network Rules · 过滤版带平台",
-    "Network Rules · 业务版带平台和地区",
-    "Network Rules · 过滤版带平台和地区",
+    "Network Rules · 标准版带策略",
+    "Network Rules · 过滤版带策略",
+    "Network Rules · 标准版带策略和地区",
+    "Network Rules · 过滤版带策略和地区",
   ]) {
     const script = readFileSync("dist/flclash/" + file + ".js", "utf8");
     for (const c of [
+      { proxies: [], mode: "direct", rules: ["MATCH,DIRECT"] },
       {
         proxies: [
           { name: "香港 01", type: "socks5", server: "127.0.0.1", port: 1081 },
@@ -107,6 +108,7 @@ try {
         for (const [i, g] of built["proxy-groups"].entries()) {
           if (
             groups[i]?.name !== g.name ||
+            groups[i]?.proxies?.[0] !== g.proxies[0] ||
             (g.icon && groups[i]?.icon !== g.icon)
           )
             throw Error("Core lost group or icon at " + i);

@@ -43,12 +43,12 @@ const run = (version: string, c: any) =>
     { timeout: 3000 },
   );
 for (const [version, base] of [
-  ["业务版", "Network Rules · 业务版带平台"],
-  ["过滤版", "Network Rules · 过滤版带平台"],
+  ["标准版", "Network Rules · 标准版带策略"],
+  ["过滤版", "Network Rules · 过滤版带策略"],
 ]) {
   test(version + " optional regions only, ambiguous names stay manual", () => {
     const c = { proxies: names.map((name) => ({ name, type: "socks5" })) };
-    const name = "Network Rules · " + version + "带平台和地区";
+    const name = "Network Rules · " + version + "带策略和地区";
     const out = run(name, c);
     const orig = run(base, c);
     expect(out.rules).toEqual(orig.rules);
@@ -58,19 +58,19 @@ for (const [version, base] of [
     const end = groups.findIndex((g: any) => g.name.startsWith("🎯 节点"));
     const tail = groups.slice(start, end);
     expect(groups[start - 1].name).toContain(" 策略 | ");
-    expect(tail.flatMap((g: any) => g.proxies).sort()).toEqual(
+    expect(tail.flatMap((g: any) => g.proxies.slice(1)).sort()).toEqual(
       [...names].sort(),
     );
     expect(
       tail.find((g: any) => g.name === "🌐 地区 | 🇭🇰 香港 · 分组").proxies,
-    ).toEqual([names[0], names[7], names[10]]);
+    ).toEqual(["⛔ REJECT", names[0], names[7], names[10]]);
     expect(
       tail.find((g: any) => g.name === "🌐 地区 | 🇺🇸 美国").proxies,
     ).toContain("🇺🇸 美国家宽 02");
-    expect(tail.at(-1).proxies).toEqual(["火星", "SG / JP", "LA"]);
+    expect(tail.at(-1).proxies).toEqual(["⛔ REJECT", "火星", "SG / JP", "LA"]);
     expect(tail.some((g: any) => g.name === "🌐 地区 | 🇮🇳 印度")).toBe(false);
-    expect(groups[0].proxies[0]).toBe("🎯 节点 | 自定义 01");
-    expect(groups[end].proxies).toEqual(names);
+    expect(groups[0].proxies[0]).toBe("⛔ REJECT");
+    expect(groups[end].proxies).toEqual(["⛔ REJECT", ...names]);
     for (const g of groups
       .slice(0, start)
       .filter((g: any) => !g.name.startsWith("📞"))) {
@@ -89,7 +89,7 @@ for (const [version, base] of [
   });
 }
 test("Stash guards regions without nodes", () => {
-  const groups = parse(read("stash/managed-platforms-regions.stoverride"))[
+  const groups = parse(read("stash/standard-strategies-regions.stoverride"))[
     "proxy-groups"
   ];
   const regionGroups = groups.filter((g: any) => g.name.startsWith("🌐 地区"));

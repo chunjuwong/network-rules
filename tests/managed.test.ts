@@ -21,12 +21,12 @@ const sample = {
 function apply(name: string, input: object) {
   const js = read(
     "flclash/Network Rules · " +
-      (name === "managed" ? "业务版" : "过滤版") +
-      "带平台.js",
+      (name === "standard" ? "标准版" : "过滤版") +
+      "带策略.js",
   );
   return runInNewContext(js + "\nmain(input)", { input }, { timeout: 3000 });
 }
-for (const name of ["managed", "filtered"]) {
+for (const name of ["standard", "filtered"]) {
   test(name + " rebuilds a clean profile from nodes", () => {
     const x = apply(name, sample);
     expect(x.mode).toBe("rule");
@@ -43,10 +43,13 @@ for (const name of ["managed", "filtered"]) {
       {
         name: "🌐 主节点",
         type: "select",
-        proxies: Array.from(
-          { length: 10 },
-          (_, i) => "🎯 节点 | 自定义 " + String(i + 1).padStart(2, "0"),
-        ),
+        proxies: [
+          "⛔ REJECT",
+          ...Array.from(
+            { length: 10 },
+            (_, i) => "🎯 节点 | 自定义 " + String(i + 1).padStart(2, "0"),
+          ),
+        ],
       },
     ]);
     expect(apply(name, x)).toEqual(x);
@@ -61,13 +64,14 @@ for (const name of ["managed", "filtered"]) {
         },
       });
       expect(x["proxy-groups"].at(-3).use).toEqual(["External"]);
-      expect(x["proxy-groups"].at(-3).proxies ?? []).toEqual(
-        proxies.map((n) => n.name),
-      );
+      expect(x["proxy-groups"].at(-3).proxies ?? []).toEqual([
+        "⛔ REJECT",
+        ...proxies.map((n) => n.name),
+      ]);
     }
   });
   test(name + " Stash replacement directives and cross-client parity", () => {
-    const s = read("stash/" + name + "-platforms.stoverride");
+    const s = read("stash/" + name + "-strategies.stoverride");
     for (const key of [
       "proxy-groups",
       "rules",
@@ -91,7 +95,7 @@ for (const name of ["managed", "filtered"]) {
         return parts.join(",");
       }),
     );
-    expect(x["proxy-groups"][0].proxies[0]).toBe("🎯 节点 | 自定义 01");
+    expect(x["proxy-groups"][0].proxies[0]).toBe("⛔ REJECT");
     expect(x.dns["follow-rule"]).toBe(true);
     expect(y.dns["respect-rules"]).toBe(true);
     expect(x.rules.some((r: string) => r.endsWith(",REJECT"))).toBe(
@@ -118,8 +122,11 @@ test("fail closed for empty or colliding static node names", () => {
     [{ name: "📞 通话 | Tello" }],
     [{ name: "🎯 节点 | 自定义 01" }],
     [{ name: "bypass", type: "direct" }],
-  ])
-    expect(() => apply("managed", { proxies })).toThrow();
+  ]) {
+    const locked = apply("standard", { proxies });
+    expect(locked.proxies).toBeUndefined();
+    expect(locked["proxy-groups"][0].proxies[0]).toBe("⛔ REJECT");
+  }
 });
 test("filter has no intersection with business domains", () => {
   const suffixes = (k: string) =>

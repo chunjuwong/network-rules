@@ -4,13 +4,13 @@ import { readFileSync } from "node:fs";
 const read = (key: string) =>
   readFileSync(
     "dist/stash/" +
-      key.replace(/^(managed|filtered)/, "$1-platforms") +
+      key.replace(/^(standard|filtered)/, "$1-strategies") +
       ".stoverride",
     "utf8",
   );
 for (const key of [
-  "managed",
-  "managed-regions",
+  "standard",
+  "standard-regions",
   "filtered",
   "filtered-regions",
 ]) {

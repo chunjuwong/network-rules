@@ -16,4 +16,4 @@
 
 ## 托管产品映射
 
-src/platforms.json 为手工整理的候选域名，平台选题参考 [a16z](https://a16z.com/100-gen-ai-apps-7/) 和 [Radar](https://blog.cloudflare.com/radar-2025-year-in-review-internet-services/)。排名不作为域名归属证明。过滤版可能优先拒绝平台下的遥测子域，业务版不附加此拦截。
+src/platforms.json 为手工整理的候选域名，平台选题参考 [a16z](https://a16z.com/100-gen-ai-apps-7/) 和 [Radar](https://blog.cloudflare.com/radar-2025-year-in-review-internet-services/)。排名不作为域名归属证明。过滤版可能优先拒绝平台下的遥测子域，标准版不附加此拦截。

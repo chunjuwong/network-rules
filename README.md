@@ -17,34 +17,37 @@
 
 ## 安装
 
-> Beta 12 候选的在线链接指向已发布的 Beta 分支。部署前，验证新分组请使用本地构建的文件。
+> Beta 13 使用「标准版」与「过滤版」两套脚本。旧脚本名称和链接不再维护，请从下表重新导入并关联订阅。
 
-先导入自己的节点订阅。手机推荐**业务版带地区**，电脑推荐**业务版带平台和地区**。同一订阅只启用一份。可以预先导入常用版本，切换时在 Stash 停用旧项再启用新项，在 FlClash 切换订阅关联脚本。
+先导入自己的节点订阅。手机推荐**标准版带地区**，电脑推荐**标准版带策略和地区**。同一订阅只启用一份。可以预先导入常用版本，切换时在 Stash 停用旧项再启用新项，在 FlClash 切换订阅关联脚本。
 
-不带平台时已收录的海外域名归入「海外平台」。带平台时单列 50 个常用平台和 20 个共享策略，其余已收录海外服务仍走「海外平台」。所有托管版均含两个独立通话组。
+所有托管版都提供 50 个平台、海外平台、漏网之鱼和两组通话。地区和共享策略分别可选。策略仅供平台引用。
+
+> [!IMPORTANT]
+> **首次使用请用无历史选择的新配置，在规则模式下验证。** 先在地区或自定义组内选实际节点，再把主节点切到该组。平台、海外平台、漏网之鱼和共享策略默认跟随主节点。两组通话需要单独放行。国内、局域网及部分 DNS 保持直连。旧选择或独立指定的出口仍可能生效。[保护范围与检查方法](docs/security-defaults.md)
 
 | 版本 | 适用场景 | Stash | FlClash |
 | --- | --- | --- | --- |
-| **业务版（精简）** | 手机 · 自定义节点 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-lite.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-lite.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E4%B8%9A%E5%8A%A1%E7%89%88%EF%BC%88%E7%B2%BE%E7%AE%80%EF%BC%89.js) |
-| **业务版带地区** | 手机 · 按地区选节点 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-lite-regions.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-lite-regions.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E4%B8%9A%E5%8A%A1%E7%89%88%E5%B8%A6%E5%9C%B0%E5%8C%BA.js) |
-| **业务版带平台** | 单独调整产品 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-platforms.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-platforms.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E4%B8%9A%E5%8A%A1%E7%89%88%E5%B8%A6%E5%B9%B3%E5%8F%B0.js) |
-| **业务版带平台和地区** | 电脑 · 完整分组 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-platforms-regions.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-platforms-regions.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E4%B8%9A%E5%8A%A1%E7%89%88%E5%B8%A6%E5%B9%B3%E5%8F%B0%E5%92%8C%E5%9C%B0%E5%8C%BA.js) |
-| **过滤版（精简）** | 手机 · 自定义节点 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-lite.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-lite.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88%EF%BC%88%E7%B2%BE%E7%AE%80%EF%BC%89.js) |
-| **过滤版带地区** | 手机 · 按地区选节点 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-lite-regions.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-lite-regions.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88%E5%B8%A6%E5%9C%B0%E5%8C%BA.js) |
-| **过滤版带平台** | 单独调整产品 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-platforms.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-platforms.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88%E5%B8%A6%E5%B9%B3%E5%8F%B0.js) |
-| **过滤版带平台和地区** | 电脑 · 完整分组 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-platforms-regions.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-platforms-regions.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88%E5%B8%A6%E5%B9%B3%E5%8F%B0%E5%92%8C%E5%9C%B0%E5%8C%BA.js) |
+| **标准版** | 手机 · 自定义节点 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/standard.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/standard.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E6%A0%87%E5%87%86%E7%89%88.js) |
+| **标准版带地区** | 手机 · 按地区选节点 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/standard-regions.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/standard-regions.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E6%A0%87%E5%87%86%E7%89%88%E5%B8%A6%E5%9C%B0%E5%8C%BA.js) |
+| **标准版带策略** | 共享策略联动 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/standard-strategies.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/standard-strategies.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E6%A0%87%E5%87%86%E7%89%88%E5%B8%A6%E7%AD%96%E7%95%A5.js) |
+| **标准版带策略和地区** | 电脑 · 完整分组 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/standard-strategies-regions.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/standard-strategies-regions.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E6%A0%87%E5%87%86%E7%89%88%E5%B8%A6%E7%AD%96%E7%95%A5%E5%92%8C%E5%9C%B0%E5%8C%BA.js) |
+| **过滤版** | 手机 · 自定义节点 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88.js) |
+| **过滤版带地区** | 手机 · 按地区选节点 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-regions.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-regions.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88%E5%B8%A6%E5%9C%B0%E5%8C%BA.js) |
+| **过滤版带策略** | 共享策略联动 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-strategies.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-strategies.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88%E5%B8%A6%E7%AD%96%E7%95%A5.js) |
+| **过滤版带策略和地区** | 电脑 · 完整分组 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-strategies-regions.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-strategies-regions.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88%E5%B8%A6%E7%AD%96%E7%95%A5%E5%92%8C%E5%9C%B0%E5%8C%BA.js) |
 
 [安装说明和指定代理集](docs/install.md) · [保留原订阅分组的增强版](docs/advanced.md)
 
-**业务版**适合日常使用、广告投放和交易。广告请求按正常规则分流。**过滤版**额外拒绝部分广告与遥测域名，可能影响归因、登录或支付回传。两版均不解密 HTTPS。
+**标准版**适合日常使用、广告投放和交易。广告请求按正常规则分流。**过滤版**额外拒绝部分广告与遥测域名，可能影响归因、登录或支付回传。两版均不解密 HTTPS。
 
 带地区版中，**🌐 地区 | 🇺🇸 美国** 是可展开的地区组，**🇺🇸 美国家宽 02** 是供应商原名节点。地区、策略和平台已统一改名，升级后请重新核对原有选择。
 
 ### Stash
 
 1. 在安装了 Stash 的设备上点击上表按钮，核对来源后确认添加并启用。若浏览器未唤起应用，复制备用 URL，在覆写中通过 URL 添加。
-2. 升级时停用旧的独立地区覆写和节点接入测试文件。默认主节点指向「🎯 节点 | 自定义 01」，先进入该组把 ⛔ REJECT 改为真实节点。如选地区，先在地区内选节点，再将主节点切到该地区。
-3. 切换到规则模式，打开 `🌐 主节点` 确认已选择有效节点或已配置的地区。**若没有真实节点，请停用覆写并检查原订阅**，空组可能导致流量直连。
+2. 停用旧覆写。在「🎯 节点 | 自定义 01」或所需地区组里选真实节点，然后在「🌐 主节点」选择刚配置的组。
+3. 切换到规则模式，打开 `🌐 主节点` 确认已选择有效节点或已配置的地区。**若没有真实节点，请保持拒绝并检查原订阅。**
 4. 如果主节点没有节点，可直接换用[指定代理集的单文件覆写](docs/install.md#指定代理集)。
 5. 保持远程资源更新开启，首次手动刷新核对更新时间。[官方安装链接说明](https://stash.wiki/en/faq/url-schema)
 
@@ -53,7 +56,7 @@
 按完整文件名区分版本。切换后请检查主节点与各平台的选择。
 
 1. 长按或右键复制上表脚本链接。在「脚本 → 添加 → 通过 URL 导入」粘贴并保存。不要把 JS 填入节点订阅框。
-2. 打开当前订阅的扩展，选择刚添加的脚本并应用。切到规则模式，在「🎯 节点 | 自定义 01」选择节点，或将主节点切换到已设置的地区。更换订阅后重新关联即可。
+2. 打开当前订阅的扩展，选择刚添加的脚本并应用。切到规则模式，先在自定义或地区组内选节点，再把主节点切换到该组。更换订阅后重新关联即可。
 3. 在资源设置开启自动更新，建议间隔 24 小时。该开关也可能影响其他脚本。远程脚本能读取订阅并修改出口，启用前请确认来源。[为什么没有一键按钮？](docs/clients.md#flclash)
 
 > [!TIP]
@@ -76,16 +79,16 @@ Network Rules 把这件事分成三个独立的决定。
 ## 分组结构
 
 ```text
-业务版带平台和地区
-├── 🌐 主节点 → 🎯 节点 | 自定义 01
+标准版带策略和地区
+├── 🌐 主节点 → ⛔ REJECT / 地区 / 自定义节点
 ├── 🌍 海外平台 → 主节点
 ├── 🐟 漏网之鱼 → 主节点
-├── 📞 通话 | Tello → 🟢 DIRECT
-├── 📞 通话 | One NZ → 🟢 DIRECT
+├── 📞 通话 | Tello → ⛔ REJECT / 🟢 DIRECT / 自定义节点
+├── 📞 通话 | One NZ → ⛔ REJECT / 🟢 DIRECT / 自定义节点
 ├── 平台 × 50 → 主节点 / 相关策略 / 地区 / 自定义节点
 ├── 共享策略 × 20 → 主节点 / 地区 / 自定义节点
-├── 🌐 地区 | 🇺🇸 美国 等 → 匹配地区的节点
-├── 🎯 节点 | 自定义 01–05 → 全部订阅节点
+├── 🌐 地区 | 🇺🇸 美国 等 → ⛔ REJECT / 匹配地区的节点
+├── 🎯 节点 | 自定义 01–05 → ⛔ REJECT / 全部订阅节点
 ├── 🟢 DIRECT → DIRECT
 └── ⛔ REJECT → REJECT
 ```
@@ -165,8 +168,8 @@ flowchart LR
 
 按顺序匹配，命中后结束。下面描述的是 **Beta 12 远程托管**，离线助手的增强与独立配置有自己的规则。
 
-1. **本地通信与 DNS 引导**　局域网和私有地址直连。国内解析器直连，指定的海外 DoH 端点跟随主节点。接着匹配四个已列通话网关，默认直连。
-2. **可选过滤**　仅过滤版拦截命中清单的广告与遥测域名。业务版继续普通分流。
+1. **本地通信与 DNS 引导**　局域网和私有地址直连。国内解析器直连，指定的海外 DoH 端点跟随主节点。接着匹配四个已列通话网关，默认拒绝。
+2. **可选过滤**　仅过滤版拦截命中清单的广告与遥测域名。标准版继续普通分流。
 3. **产品规则**　更具体的域名后缀先匹配，再交给产品所选的出口。
 4. **海外补充**　其余命中海外域名库的请求交给「海外平台」。
 5. **国内直连**　匹配国内域名和已有目标 IP 的国内 IPv4、IPv6 网段，不为匹配网段额外发起解析。
@@ -176,7 +179,7 @@ flowchart LR
 
 ## 多出口实例
 
-下面的节点名仅作演示。初次使用只需选择 `🌐 主节点`，其余设置按需要修改。
+下面的节点名仅作演示。初次使用先配置地区或自定义组，再设置 `🌐 主节点`，其余设置按需要修改。
 
 | 想实现的效果 | 在客户端里怎么选 | 哪些请求受影响 |
 | --- | --- | --- |

@@ -47,6 +47,7 @@ fake.on("message", (m, r) => {
     r.address,
   );
 });
+const tcpHits = [];
 const mocks = [];
 for (const name of ["RELAY", "NATIVE", "FALLBACK"]) {
   const receiver = await udp(),
@@ -58,9 +59,17 @@ for (const name of ["RELAY", "NATIVE", "FALLBACK"]) {
     s.on("error", () => {});
     s.once("data", () => {
       s.write(Buffer.from([5, 0]));
-      s.once("data", () =>
-        s.write(Buffer.from([5, 0, 0, 1, 127, 0, 0, 1, up >> 8, up & 255])),
-      );
+      s.once("data", (b) => {
+        if (b[1] === 1) {
+          const target =
+            b[3] === 1
+              ? [...b.subarray(4, 8)].join(".")
+              : b.subarray(5, 5 + b[4]).toString();
+          tcpHits.push({ name, target, port: b.readUInt16BE(b.length - 2) });
+          s.destroy();
+        } else
+          s.write(Buffer.from([5, 0, 0, 1, 127, 0, 0, 1, up >> 8, up & 255]));
+      });
     });
   });
   server.listen(0, host);
@@ -81,7 +90,7 @@ const port = tmp.address().port;
 await new Promise((ok) => tmp.close(ok));
 
 const script = fs.readFileSync(
-  "dist/flclash/Network Rules · 过滤版带平台和地区.js",
+  "dist/flclash/Network Rules · 过滤版带策略和地区.js",
   "utf8",
 );
 const doc = runInNewContext(
@@ -89,6 +98,9 @@ const doc = runInNewContext(
   { input: mocks },
   { timeout: 2000 },
 );
+const egress = process.argv.includes("--egress");
+const locked = process.argv.includes("--locked");
+const chosen = process.argv.includes("--alternate") ? "RELAY" : "FALLBACK";
 const groups = doc["proxy-groups"];
 const group = (name) => groups.find((g) => g.name === name);
 const nz = "epdg.epc.mnc001.mcc530.pub.3gppnetwork.org";
@@ -137,8 +149,16 @@ async function checkAction(i) {
   else assert(reply.includes("reached-direct"));
 }
 
-group("📞 通话 | Tello").proxies = ["🎯 节点 | 自定义 02"];
-group("🎯 节点 | 自定义 01").proxies = ["FALLBACK"];
+if (egress && !locked) {
+  group("🌐 主节点").proxies = ["🎯 节点 | 自定义 01"];
+  group("🎯 节点 | 自定义 01").proxies = [chosen];
+} else if (!locked) {
+  group("📞 通话 | Tello").proxies = ["🎯 节点 | 自定义 02"];
+  group("🎯 节点 | 自定义 01").proxies = ["FALLBACK"];
+  group("🎯 节点 | 自定义 02").proxies = ["RELAY"];
+  group("🌐 主节点").proxies = ["🎯 节点 | 自定义 01"];
+  group("📞 通话 | One NZ").proxies = ["🟢 DIRECT"];
+}
 const cfg = {
   "socks-port": port,
   mode: "rule",
@@ -166,6 +186,24 @@ const cfg = {
     ),
   ],
 };
+const domains = ["api.openai.com", "api.ipify.org", "probe.invalid"];
+if (egress) {
+  // Use the built, self-contained managed policy. No remote rule loads.
+  assert(!doc["rule-providers"], "Run with an offline build");
+  cfg.rules = doc.rules.map((r) =>
+    r.includes("127.0.0.0/8") ? r : r.replace(/,DIRECT(?=,|$)/, ",NATIVE"),
+  );
+  cfg.dns = {
+    ...doc.dns,
+    // SOCKS UDP requires a resolved address. Supply test-only answers for the three payload names.
+    "nameserver-policy": {
+      ...doc.dns["nameserver-policy"],
+      ...Object.fromEntries(domains.map((h) => [h, [local]])),
+    },
+    listen: cfg.dns.listen,
+    "fake-ip-filter": [...doc.dns["fake-ip-filter"], "+.example.org"],
+  };
+}
 const file = path.join(dir, "cfg.yaml");
 fs.writeFileSync(file, stringify(cfg));
 const core = spawn(bin, ["run", "-c", file, "-d", dir], {
@@ -205,43 +243,123 @@ async function test(h, p, id) {
   });
   s.destroy();
 }
+async function tcp(h) {
+  const s = net.createConnection(port, host);
+  s.setTimeout(2200, () => s.destroy());
+  await once(s, "connect");
+  s.write(Buffer.from([5, 1, 0]));
+  await once(s, "data");
+  s.on("error", () => {});
+  const end = new Promise((done) => s.once("close", done));
+  s.resume();
+  s.write(Buffer.from([5, 1, 0, 3, h.length, ...Buffer.from(h), 0x20, 0xfb]));
+  await end;
+}
 try {
-  await wait(1400);
+  await wait(egress ? 2500 : 1400);
   if (core.exitCode !== null) throw Error(log.slice(-450));
-  await checkAction(0);
-  await checkAction(1);
-  console.log("loopback DIRECT/REJECT controls passed");
-  await test(ip, 500, 1);
-  const answer = await query.resolve4(gateway);
-  await test(ip, 500, 2);
-  await test(ip, 4500, 3);
-  await test(gateway, 500, 4);
-  await test(gateway, 4500, 5);
-  const control = await query.resolve4(other);
+  if (egress) {
+    for (const [index, h] of domains.entries()) {
+      await tcp(h);
+      await test(h, 443, 21 + index);
+    }
+    await query.resolve4("probe.example.org").catch(() => {});
+    await wait(350);
+    if (process.env.DEBUG_EGRESS)
+      console.log(
+        tcpHits.slice(0, 8),
+        contacts,
+        log.split("\n").filter((l) => l.includes("[UDP]")),
+      );
+    for (const h of domains)
+      assert(
+        log
+          .split("\n")
+          .some(
+            (line) =>
+              line.includes("[UDP]") &&
+              line.includes(h + ":443") &&
+              line.includes("[" + (locked ? "REJECT" : chosen) + "]"),
+          ),
+        "missing UDP decision for " + h,
+      );
+    const doh = tcpHits.filter((t) => t.port === 443);
+    const app = tcpHits.filter((t) => t.port === 8443);
+    if (locked) {
+      assert.deepEqual(tcpHits, []);
+      assert.deepEqual(contacts, []);
+    } else {
+      for (const h of domains)
+        assert(
+          app.some((t) => t.target === h),
+          JSON.stringify(tcpHits),
+        );
+      assert(
+        ["1.1.1.1", "1.0.0.1"].every((ip) => doh.some((t) => t.target === ip)),
+        JSON.stringify(tcpHits),
+      );
+      assert(
+        tcpHits.every((t) => t.name === chosen),
+        JSON.stringify(tcpHits),
+      );
+    }
+    assert.deepEqual(
+      results.map((r) => r.branch),
+      domains.map(() => (locked ? "none" : chosen)),
+    );
+    console.log(
+      "managed TCP / UDP / DoH mock destination:",
+      locked ? "REJECT" : chosen,
+    );
+  } else {
+    await checkAction(0);
+    await checkAction(1);
+    console.log("loopback DIRECT/REJECT controls passed");
+    if (locked) {
+      // All outbound transports are local recorders, including the DIRECT alias.
+      await test(gateway, 500, 11);
+      await test(nz, 4500, 12);
+      await test("192.0.2.78", 4500, 13);
+      assert.deepEqual(
+        results.map((r) => r.branch),
+        ["none", "none", "none"],
+      );
+      assert.deepEqual(contacts, []);
+      console.log("no UDP delivery for untouched Tello, One NZ or MATCH");
+    } else {
+      await test(ip, 500, 1);
+      const answer = await query.resolve4(gateway);
+      await test(ip, 500, 2);
+      await test(ip, 4500, 3);
+      await test(gateway, 500, 4);
+      await test(gateway, 4500, 5);
+      const control = await query.resolve4(other);
 
-  await test("192.0.2.78", 4500, 6);
-  await test(nz, 500, 7);
-  await test(nz, 4500, 8);
-  assert.deepEqual(await query.resolve4(nz), [ip]);
-  await test(ip, 4500, 9);
-  assert.deepEqual(answer, [ip]);
-  assert.match(control[0], /^198[.]18[.]/);
-  assert.deepEqual(
-    results.map((r) => r.branch),
-    [
-      "FALLBACK",
-      "RELAY",
-      "RELAY",
-      "RELAY",
-      "RELAY",
-      "FALLBACK",
-      "NATIVE",
-      "NATIVE",
-      "NATIVE",
-    ],
-  );
+      await test("192.0.2.78", 4500, 6);
+      await test(nz, 500, 7);
+      await test(nz, 4500, 8);
+      assert.deepEqual(await query.resolve4(nz), [ip]);
+      await test(ip, 4500, 9);
+      assert.deepEqual(answer, [ip]);
+      assert.match(control[0], /^198[.]18[.]/);
+      assert.deepEqual(
+        results.map((r) => r.branch),
+        [
+          "FALLBACK",
+          "RELAY",
+          "RELAY",
+          "RELAY",
+          "RELAY",
+          "FALLBACK",
+          "NATIVE",
+          "NATIVE",
+          "NATIVE",
+        ],
+      );
 
-  console.log("9 local UDP selections and DNS controls passed");
+      console.log("9 local UDP selections and DNS controls passed");
+    }
+  }
 } finally {
   if (core.exitCode === null) {
     core.kill();

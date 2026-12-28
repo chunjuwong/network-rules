@@ -20,20 +20,35 @@ test("eight scripts and no legacy aliases", () => {
     files.filter((p) => p.startsWith("flclash/Network Rules")),
   ).toHaveLength(8);
   expect(files).not.toContain("stash/regions.stoverride");
-  expect(files).not.toContain("flclash/managed.js");
+  const page = read("index.html");
+  const entries = files.filter(
+    (p) =>
+      p.startsWith("flclash/Network Rules") ||
+      (/^stash\/(standard|filtered)[.-]/.test(p) &&
+        !p.endsWith("-provider.stoverride")),
+  );
+  expect(entries).toHaveLength(16);
+  for (const p of entries) expect(page.includes(p), p).toBe(true);
+  expect(
+    files.some((p) =>
+      /业务版|带平台|精简|\/managed[.-]|flclash\/(standard|filtered)\.js/.test(
+        p,
+      ),
+    ),
+  ).toBe(false);
 });
 for (const [k, title] of [
-  ["managed", "业务版"],
+  ["standard", "标准版"],
   ["filtered", "过滤版"],
 ]) {
   for (const regional of [false, true]) {
-    const label = title + (regional ? "带地区" : "（精简）");
+    const label = title + (regional ? "带地区" : "");
     test(
-      label + " preserves classification and only removes product choices",
+      label + " preserves classification and only removes shared strategies",
       () => {
-        const full = script(title + (regional ? "带平台和地区" : "带平台"));
+        const full = script(title + (regional ? "带策略和地区" : "带策略"));
         const slim = script(label);
-        const key = k + "-lite" + (regional ? "-regions" : "");
+        const key = k + (regional ? "-regions" : "");
         const file = "stash/" + key + ".stoverride";
         expect(guide).toContain(file);
         const stash = parse(read(file));
@@ -43,7 +58,7 @@ for (const [k, title] of [
           (_, i) => "🎯 节点 | 自定义 " + String(i + 1).padStart(2, "0"),
         );
         expect(stash["proxy-groups"]).toHaveLength(
-          7 + slots.length + (regional ? 50 : 0),
+          57 + slots.length + (regional ? 50 : 0),
         );
         expect(slim["proxy-groups"].map((g: any) => g.name)).toEqual([
           "🌐 主节点",
@@ -51,18 +66,19 @@ for (const [k, title] of [
           "🐟 漏网之鱼",
           "📞 通话 | Tello",
           "📞 通话 | One NZ",
+          ...full["proxy-groups"]
+            .filter((g: any) => g.name.includes(" 平台 | "))
+            .map((g: any) => g.name),
           ...(regional ? ["🌐 地区 | 🇺🇸 美国"] : []),
           ...slots,
           "🟢 DIRECT",
           "⛔ REJECT",
         ]);
         expect(slim.dns).toEqual(full.dns);
-        const expected = full.rules.map((r: string) =>
-          r.replace(/,[^,]+ 平台 \| [^,]+$/, ",🌍 海外平台"),
-        );
+        const expected = full.rules;
         expect(slim.rules).toEqual(expected);
         expect(stash.rules).toEqual(expected);
-        expect(expected).toContain("DOMAIN-SUFFIX,apple.com,🌍 海外平台");
+        expect(expected).toContain("DOMAIN-SUFFIX,apple.com,🍎 平台 | Apple");
         if (process.env.CHANNEL) {
           const provider = parse(read("stash/" + key + "-provider.stoverride"));
           expect(provider.rules).toEqual(stash.rules);

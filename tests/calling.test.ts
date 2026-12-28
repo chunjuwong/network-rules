@@ -13,7 +13,7 @@ const gateways = [
 for (const file of files.filter(
   (f) =>
     f.startsWith("flclash/Network Rules") ||
-    /^stash\/(managed|filtered)-/.test(f),
+    /^stash\/(standard|filtered)[.-]/.test(f),
 )) {
   test(file + " precise call gateways, leaf nodes, acyclic groups", () => {
     const js = file.endsWith(".js");
@@ -70,12 +70,95 @@ for (const file of files.filter(
     };
     for (const n of names) visit(n, []);
     for (const g of groups.slice(3, 5)) {
-      expect(g.proxies).toEqual(["🟢 DIRECT", ...slots]);
+      expect(g.proxies).toEqual(["⛔ REJECT", "🟢 DIRECT", ...slots]);
       expect(g.use).toBeUndefined();
       expect(g["include-all-proxies"]).toBeUndefined();
       expect(g["include-all-providers"]).toBeUndefined();
     }
+    // Follow the actual selection graph, including aliases, in a clean profile.
+    const byName = new Map<string, string[]>(
+      groups.map((g: any) => [g.name, g.proxies]),
+    );
+    const main = "🌐 主节点",
+      leaf = slots[0];
+    const resolve = (
+      key: string,
+      picks: Record<string, string> = {},
+    ): string => {
+      const options = byName.get(key);
+      if (!options) return key;
+      const pick = picks[key] ?? options[0];
+      if (!options.includes(pick)) throw Error("Not selectable: " + pick);
+      return resolve(pick, picks);
+    };
+    const locked = "⛔ REJECT";
+    expect(byName.get(main)?.[0]).toBe(locked);
+    expect(byName.get(main)?.slice(-slots.length)).toEqual(slots);
+    const products = names.filter((n) => n.includes(" 平台 | "));
+    expect(products).toHaveLength(50);
+    const shared = names.filter((n) => n.includes(" 策略 | "));
+    expect(shared).toHaveLength(/strategies|策略/.test(file) ? 20 : 0);
+    for (const g of groups) {
+      const name = g.name;
+      if (name === "🟢 DIRECT") continue;
+      expect(resolve(name)).toBe("REJECT");
+      if (name === locked) continue;
+      if (
+        name === main ||
+        name.startsWith("📞") ||
+        name.startsWith("🌐 地区") ||
+        slots.includes(name)
+      )
+        expect(g.proxies[0]).toBe(locked);
+      else {
+        expect(g.proxies[0]).toBe(main);
+        expect(resolve(name, { [main]: leaf })).toBe("REJECT");
+        if (js)
+          expect(resolve(name, { [main]: leaf, [leaf]: "US01" })).toBe("US01");
+      }
+      if (!products.includes(name))
+        expect(g.proxies.some((n: string) => shared.includes(n))).toBe(false);
+      if (name.startsWith("📞") && js)
+        expect(resolve(name, { [main]: leaf, [leaf]: "US01" })).toBe("REJECT");
+    }
+    for (const region of names.filter((n) => n.startsWith("🌐 地区"))) {
+      expect(resolve(main, { [main]: region })).toBe("REJECT");
+    }
     const rules: string[] = doc.rules;
+    const direct = new Set<string>([
+      "local",
+      "localhost",
+      "home.arpa",
+      "nr-direct",
+      "nr-cn-ipv4",
+      "nr-cn-ipv6",
+      "223.5.5.5/32",
+      "119.29.29.29/32",
+      "10.0.0.0/8",
+      "127.0.0.0/8",
+      "172.16.0.0/12",
+      "192.168.0.0/16",
+      "169.254.0.0/16",
+      "224.0.0.0/4",
+      "::1/128",
+      "fc00::/7",
+      "fe80::/10",
+      "ff00::/8",
+    ]);
+    for (const k of ["direct", "ipv4", "ipv6"])
+      for (const d of parse(read("rules/" + k + ".yaml")).payload)
+        direct.add(d.replace(/^\+\./, ""));
+    const unexpected = rules.filter((rule) => {
+      const [kind, value, target] = rule.split(",");
+      if (kind === "MATCH")
+        return value !== "🐟 漏网之鱼" || resolve(value) !== "REJECT";
+      if (target === "DIRECT") return !direct.has(value);
+      return shared.includes(target) || resolve(target) !== "REJECT";
+    });
+    expect(unexpected).toEqual([]);
+    expect(rules.at(-1)).toBe("MATCH,🐟 漏网之鱼");
+    expect(rules).toContain("IP-CIDR,1.1.1.1/32,🌐 主节点,no-resolve");
+    expect(rules).toContain("IP-CIDR,1.0.0.1/32,🌐 主节点,no-resolve");
     const firstBlock = rules.findIndex((s) => s.endsWith(",REJECT"));
     const entries = rules.filter((s) => s.includes("3gppnetwork.org"));
     expect(entries).toHaveLength(4);

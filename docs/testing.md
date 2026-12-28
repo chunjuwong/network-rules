@@ -45,3 +45,11 @@ iOS 5.1.1（1389）反馈旧版主代理无法展开、共享策略只有主代�
 使用 pnpm check、pnpm build、pnpm test。把 CONCORD 指向独立核心，再执行 node src/core.ts、node scripts/dns-probe.ts 和 node scripts/call-probe.mjs。设置 CHANNEL=beta 和 GITHUB_REPOSITORY 后另测远程格式，包括 Stash 指定代理集。
 
 通话探针抽取过滤版带平台和地区脚本中的网关规则和实际选择组，用模拟 SOCKS5 接收端观测分支。用回环 TCP 服务核对 DIRECT / REJECT，模拟域名解析与 UDP 的两个端口，检查冷缓存、已解析、另一域名共享 IP 以及非目标网关。不发送真实运营商流量。此测试不会验证 IPsec、IMS、iOS 实机或真实运营商策略。
+
+## Beta 13 本地验收
+
+- TypeScript 通过。离线构建验证 56 份清单内容，111 项测试通过，4 项仅远程格式执行。远程格式本地构建验证 64 份清单内容，123 项测试通过。Stash 包括普通覆写与指定代理集。两种构建各通过 64 项 Concord 桌面和 Android 参数检查。未在应用中加载。
+- 遍历托管规则，检查初始路径、允许直连的范围、空组、循环、缺失引用、只选地区或只选自定义组、手动选节点后继承、通话独立拒绝。FlClash 空输入及保留名冲突返回无订阅节点的托管策略。供应商代理集实际内容和客户端的缓存行为仍需设备验证。
+- 离线构建后运行 node scripts/call-probe.mjs，另跑 --locked、--egress、--egress --alternate、--egress --locked。独立核心加载过滤版带策略和地区。用两个不同主节点分别启动测试。api.openai.com、api.ipify.org、probe.invalid 分别匹配产品、海外与最终兜底，TCP 连接意图及 UDP 443 到达对应模拟出口。两个海外 DoH 地址的连接也指向该出口。默认拒绝时三个模拟出口未收到这些请求。另测两组通话拒绝、手动选择和纯 IP 路径。
+- 模拟 SOCKS 只记录目标，不建立公网 TLS。最初模拟 DoH 没有回答，UDP 无法完成解析。测试为三个业务域名单独提供本机 DNS 答案，独立向 probe.example.org 发起查询观察 DoH 连接。直连路径除环回外改接本地记录器。未测真实 DNS 回包、同一公网 IP、热切换、旧选择恢复、真实运营商、Stash 运行时或客户端断线。
+- 实机还须检查历史选择、主节点已选但下层未选、下层已选但主节点未选、失效节点、代理集延迟或断更、更新时新连接和既有连接、IPv4 / IPv6、系统与应用 DNS、UDP 不可用、通话网关冷缓存、切网和退出 VPN。对比规则日志与远端观测，不能只看显示顺序。

@@ -16,15 +16,17 @@ import {
 
 // The remote script is a pure transformation. No URL fetches, logging or eval.
 function nodesOnly(c: Record<string, any>, policy: Record<string, any>) {
-  const proxies = c.proxies ?? [];
-  const sources = c["proxy-providers"] ?? {};
+  // A failed transform may leave a vendor profile active. Return the guarded
+  // policy without subscription members on missing or conflicting input.
+  const proxies = c?.proxies ?? [];
+  const sources = c?.["proxy-providers"] ?? {};
   if (
     !Array.isArray(proxies) ||
     !sources ||
     typeof sources !== "object" ||
     Array.isArray(sources)
   )
-    throw Error("Network Rules: invalid node input");
+    return policy;
   const kept = proxies.filter(
     (n) =>
       !["direct", "reject", "pass", "reject-drop"].includes(
@@ -33,29 +35,29 @@ function nodesOnly(c: Record<string, any>, policy: Record<string, any>) {
   );
   const names = kept.map((n) => n?.name);
   const providers = Object.keys(sources);
-  if (!names.length && !providers.length)
-    throw Error("Network Rules: no nodes or providers");
+  if (!names.length && !providers.length) return policy;
   if (
     names.some(
       (n) =>
         typeof n !== "string" ||
         !n.trim() ||
+        n !== n.trim() ||
+        /[\r\n]/.test(n) ||
         /^(🌐 主代理|DIRECT|REJECT|REJECT-DROP|PASS|GLOBAL)$/i.test(n),
     ) ||
     new Set(names).size !== names.length
   )
-    throw Error("Network Rules: reserved or duplicate node name");
+    return policy;
   const selectors = policy["proxy-groups"];
   const reserved = new Set(selectors.map((g: any) => g.name));
-  if (names.some((n) => reserved.has(n)))
-    throw Error("Network Rules: node conflicts with selector");
+  if (names.some((n) => reserved.has(n))) return policy;
   const result: Record<string, unknown> = {
     ...policy,
     "proxy-groups": selectors.map((g: any) => {
       if (!g.name.startsWith("🎯 节点 | 自定义 ")) return g;
       return {
         ...g,
-        ...(names.length ? { proxies: names.slice() } : {}),
+        proxies: [...g.proxies, ...names],
         ...(providers.length ? { use: providers.slice() } : {}),
       };
     }),
@@ -65,12 +67,17 @@ function nodesOnly(c: Record<string, any>, policy: Record<string, any>) {
   return result;
 }
 
+export function presetLabel(shared: boolean, regional: boolean) {
+  if (shared) return regional ? "带策略和地区" : "带策略";
+  return regional ? "带地区" : "";
+}
+
 export function managed(
   data: Catalog,
   options: Options,
   filter: string[],
   enabled: boolean,
-  { regional = false, explicitProvider = false, compact = false } = {},
+  { regional = false, explicitProvider = false, shared = false } = {},
 ) {
   const stash = options.client === "stash";
   const doc = parse(
@@ -111,12 +118,12 @@ export function managed(
   doc["proxy-groups"] = platformPolicy(doc, data.domestic, filter);
   {
     const names = new Map<string, string>([["🌐 主代理", "🌐 主节点"]]);
-    if (compact) {
+    if (!shared) {
       doc["proxy-groups"] = doc["proxy-groups"].filter(
-        (g: any) =>
-          !strategies.includes(g.name) && !Object.hasOwn(platforms, g.name),
+        (g: any) => !strategies.includes(g.name),
       );
-      for (const name of Object.keys(platforms)) names.set(name, "🌍 海外平台");
+      for (const g of doc["proxy-groups"])
+        g.proxies = g.proxies.filter((n: string) => !strategies.includes(n));
     }
     for (const g of doc["proxy-groups"]) {
       const key = g.name;
@@ -160,7 +167,7 @@ export function managed(
   };
   const [overseas, unknown, ...rest] = doc["proxy-groups"];
   const groups: Record<string, any>[] = [
-    { name: "🌐 主节点", type: "select", proxies: slots.slice() },
+    { name: "🌐 主节点", type: "select", proxies: ["⛔ REJECT", ...slots] },
     ...[overseas, unknown].map((g) => ({
       ...g,
       proxies: [...g.proxies, ...slots, "🟢 DIRECT", "⛔ REJECT"],
@@ -168,7 +175,7 @@ export function managed(
     ...calls.map((c) => ({
       name: c.name,
       type: "select",
-      proxies: ["🟢 DIRECT", ...slots],
+      proxies: ["⛔ REJECT", "🟢 DIRECT", ...slots],
     })),
     ...rest.map((g: Record<string, any>) => ({
       ...g,
@@ -177,7 +184,8 @@ export function managed(
     ...slots.map((name) => ({
       name,
       type: "select",
-      ...(stash ? { proxies: ["⛔ REJECT"], ...stashMembers } : {}),
+      proxies: ["⛔ REJECT"],
+      ...(stash ? stashMembers : {}),
     })),
     {
       name: "🟢 DIRECT",
@@ -229,18 +237,12 @@ export function managed(
   const output = new Document({
     name:
       "Network Rules · " +
-      (enabled ? "过滤版" : "业务版") +
-      (compact
-        ? regional
-          ? "带地区"
-          : "（精简）"
-        : regional
-          ? "带平台和地区"
-          : "带平台") +
+      (enabled ? "过滤版" : "标准版") +
+      presetLabel(shared, regional) +
       (explicitProvider ? "（指定代理集）" : ""),
     desc: explicitProvider
-      ? "在本机填写 HTTPS Clash YAML 地址，更新代理集并手选节点。仅启用这一份。"
-      : "使用订阅节点，替换策略组、规则、DNS 和 hosts。先在自定义 01 手选节点。通话默认直连。",
+      ? "在本机填写 HTTPS Clash YAML 地址，主节点与通话默认拒绝，先选节点再设置主节点。"
+      : "国内及局域网直连。主节点与通话默认拒绝，先在地区或自定义组选节点，再设置主节点。检查历史选择。",
     ...doc,
     ...(explicitProvider
       ? {
