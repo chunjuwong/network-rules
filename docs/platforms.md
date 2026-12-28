@@ -2,7 +2,9 @@
 
 [返回安装](../README.md#安装) · [配置数据](../src/platforms.json)
 
-每个平台默认选择 🌐 主代理，也可单独指定有效节点。共享策略只接受主动选择。以下为候选域名映射，未逐项验证真实流量。共享认证、同域资源和第三方 CDN 可能走不同入口。
+Beta 12 带平台版只显示下列 50 个独立入口。下方 561 条目录保留全部候选归属，其余条目走「海外平台」。通话组与同名网站独立。
+
+1Password、Adobe、Amazon、Anthropic、Apple、AWS、Bitwarden、Canva、Cloudflare、Cursor、DHL、Discord、Disney+、Docker、Dropbox、eBay、Figma、GitHub、GitLab、Google、Hugging Face、LINE、LinkedIn、Meta、Microsoft、Netflix、Notion、One NZ、OpenAI、OpenRouter、PayPal、Perplexity、Poe、Proton、Reddit、Shopify、Signal、Slack、Spotify、Steam、Stripe、Telegram、Tello、TikTok、Vercel、Wikipedia、Wise、X、xAI、Zoom
 
 按客户端顺序排列，数字优先，其余按 A–Z 排序。
 

@@ -33,12 +33,13 @@ for (const key of ["managed", "filtered"]) {
           (id === key ? "带平台" : "带平台和地区"),
       );
       const groups = file["proxy-groups"];
-      expect(groups[0].proxies[0]).toBe("REJECT");
+      expect(groups[0].proxies[0]).toBe("🎯 节点 | 自定义 01");
       expect(
         groups.every(
           (g: any) =>
-            g["include-all-proxies"] === true &&
-            g["include-all-providers"] === true &&
+            !!g["include-all-proxies"] === /^(🌐 地区|🎯 节点)/.test(g.name) &&
+            !!g["include-all-providers"] ===
+              /^(🌐 地区|🎯 节点)/.test(g.name) &&
             !g.icon &&
             g.proxies.length > 0,
         ),
@@ -56,15 +57,16 @@ for (const key of ["managed", "filtered"]) {
       expect(extended[k]).toEqual(base[k]);
     const all = extended["proxy-groups"];
     const labels = regions.map((r) => r.name);
-    expect(all.slice(1, 1 + regions.length).map((g: any) => g.name)).toEqual(
-      labels,
-    );
-    expect([all[0], ...all.slice(1 + regions.length)]).toEqual(
-      base["proxy-groups"].map((g: any) => ({
-        ...g,
-        proxies: [g.proxies[0], ...labels, ...g.proxies.slice(1)],
-      })),
-    );
+    const start = all.findIndex((g: any) => g.name === labels[0]);
+    expect(
+      all.slice(start, start + regions.length).map((g: any) => g.name),
+    ).toEqual(labels);
+    expect(all[start - 1].name).toContain(" 策略 | ");
+    expect(all[start + regions.length].name).toBe("🎯 节点 | 自定义 01");
+    for (const g of all.slice(0, start)) {
+      if (g.name.startsWith("📞")) expect(g.proxies).not.toContain(labels[0]);
+      else expect(g.proxies.slice(1, 1 + regions.length)).toEqual(labels);
+    }
   });
 }
 test("remote override list icons", () => {

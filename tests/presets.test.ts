@@ -38,26 +38,39 @@ for (const [k, title] of [
         expect(guide).toContain(file);
         const stash = parse(read(file));
         expect(stash.name).toBe("Network Rules · " + label);
-        expect(stash["proxy-groups"]).toHaveLength(regional ? 53 : 3);
+        const slots = Array.from(
+          { length: regional ? 5 : 10 },
+          (_, i) => "🎯 节点 | 自定义 " + String(i + 1).padStart(2, "0"),
+        );
+        expect(stash["proxy-groups"]).toHaveLength(
+          7 + slots.length + (regional ? 50 : 0),
+        );
         expect(slim["proxy-groups"].map((g: any) => g.name)).toEqual([
-          "🌐 主代理",
-          ...(regional ? ["🌐 地区 | 🇺🇸 美国"] : []),
-          "🌍 其他海外服务",
+          "🌐 主节点",
+          "🌍 海外平台",
           "🐟 漏网之鱼",
+          "📞 通话 | Tello",
+          "📞 通话 | One NZ",
+          ...(regional ? ["🌐 地区 | 🇺🇸 美国"] : []),
+          ...slots,
+          "🟢 DIRECT",
+          "⛔ REJECT",
         ]);
         expect(slim.dns).toEqual(full.dns);
         const expected = full.rules.map((r: string) =>
-          r.replace(/,[^,]+ 平台 \| [^,]+$/, ",🌐 主代理"),
+          r.replace(/,[^,]+ 平台 \| [^,]+$/, ",🌍 海外平台"),
         );
         expect(slim.rules).toEqual(expected);
         expect(stash.rules).toEqual(expected);
-        expect(expected).toContain("DOMAIN-SUFFIX,apple.com,🌐 主代理");
+        expect(expected).toContain("DOMAIN-SUFFIX,apple.com,🌍 海外平台");
         if (process.env.CHANNEL) {
           const provider = parse(read("stash/" + key + "-provider.stoverride"));
           expect(provider.rules).toEqual(stash.rules);
           expect(
-            provider["proxy-groups"].every(
-              (g: any) => g.use?.[0] === "nr-user-nodes",
+            provider["proxy-groups"].every((g: any) =>
+              /^(🎯 节点|🌐 地区)/.test(g.name)
+                ? g.use?.[0] === "nr-user-nodes"
+                : !g.use,
             ),
           ).toBe(true);
         }

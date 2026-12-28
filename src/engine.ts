@@ -14,6 +14,23 @@ export type Options = {
   wifi: boolean;
   geo: boolean;
 };
+// Shared ePDGs identify a carrier network, not the subscriber or SIM.
+export function callingGateways() {
+  return [
+    {
+      name: "📞 通话 | Tello",
+      hosts: [
+        "epdg.epc.mnc260.mcc310.pub.3gppnetwork.org",
+        "ss.epdg.epc.mnc260.mcc310.pub.3gppnetwork.org",
+        "ss.epdg.epc.geo.mnc260.mcc310.pub.3gppnetwork.org",
+      ],
+    },
+    {
+      name: "📞 通话 | One NZ",
+      hosts: ["epdg.epc.mnc001.mcc530.pub.3gppnetwork.org"],
+    },
+  ];
+}
 export function generate(data: Catalog, o: Options) {
   const stash = o.client === "stash",
     full = o.mode === "profile";
@@ -160,8 +177,7 @@ export function generate(data: Catalog, o: Options) {
             data.domestic.map((d) => ["+." + d, bootstrap.slice()]),
           ),
     });
-  if (o.wifi)
-    dns["fake-ip-filter"] = ["+.3gppnetwork.org", "+.pub.3gppnetwork.org"];
+  if (o.wifi) dns["fake-ip-filter"] = callingGateways().flatMap((g) => g.hosts);
   if (Object.keys(dns).length) extra.dns = dns;
   function apply(
     c: Record<string, any>,

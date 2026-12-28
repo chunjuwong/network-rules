@@ -9,7 +9,7 @@
 > [!NOTE]
 > **个人研究项目，请谨慎使用。** 当前为 Beta，尚未完成真机验收。托管入口会替换原订阅的分组、规则、规则集、DNS 和 hosts。建议保留原订阅，方便随时恢复。
 
-| [**561 个产品平台**](docs/platforms.md) | [**21 个共享策略**](#共享策略) | [**2 个补充入口**](#两种兜底) | [**2 个客户端**](#安装) |
+| [**50 个独立平台**](docs/platforms.md) | [**20 个共享策略**](#共享策略) | [**2 个补充入口**](#两种兜底) | [**2 个客户端**](#安装) |
 | :---: | :---: | :---: | :---: |
 | 按平台选出口 | 多个产品一起切换 | 海外与未知分开控制 | Stash · FlClash |
 
@@ -17,17 +17,19 @@
 
 ## 安装
 
+> Beta 12 候选的在线链接指向已发布的 Beta 分支。部署前，验证新分组请使用本地构建的文件。
+
 先导入自己的节点订阅。手机推荐**业务版带地区**，电脑推荐**业务版带平台和地区**。同一订阅只启用一份。可以预先导入常用版本，切换时在 Stash 停用旧项再启用新项，在 FlClash 切换订阅关联脚本。
 
-不带平台时仍匹配相同的产品域名，统一走主代理，保留其他海外服务和漏网之鱼。带平台时增加 561 个独立平台与 21 个可选共享策略。地区开关独立。旧托管链接和独立地区覆写已移除，升级请重新导入。
+不带平台时已收录的海外域名归入「海外平台」。带平台时单列 50 个常用平台和 20 个共享策略，其余已收录海外服务仍走「海外平台」。所有托管版均含两个独立通话组。
 
 | 版本 | 适用场景 | Stash | FlClash |
 | --- | --- | --- | --- |
-| **业务版（精简）** | 手机 · 直接选节点 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-lite.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-lite.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E4%B8%9A%E5%8A%A1%E7%89%88%EF%BC%88%E7%B2%BE%E7%AE%80%EF%BC%89.js) |
+| **业务版（精简）** | 手机 · 自定义节点 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-lite.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-lite.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E4%B8%9A%E5%8A%A1%E7%89%88%EF%BC%88%E7%B2%BE%E7%AE%80%EF%BC%89.js) |
 | **业务版带地区** | 手机 · 按地区选节点 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-lite-regions.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-lite-regions.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E4%B8%9A%E5%8A%A1%E7%89%88%E5%B8%A6%E5%9C%B0%E5%8C%BA.js) |
 | **业务版带平台** | 单独调整产品 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-platforms.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-platforms.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E4%B8%9A%E5%8A%A1%E7%89%88%E5%B8%A6%E5%B9%B3%E5%8F%B0.js) |
 | **业务版带平台和地区** | 电脑 · 完整分组 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-platforms-regions.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/managed-platforms-regions.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E4%B8%9A%E5%8A%A1%E7%89%88%E5%B8%A6%E5%B9%B3%E5%8F%B0%E5%92%8C%E5%9C%B0%E5%8C%BA.js) |
-| **过滤版（精简）** | 手机 · 直接选节点 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-lite.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-lite.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88%EF%BC%88%E7%B2%BE%E7%AE%80%EF%BC%89.js) |
+| **过滤版（精简）** | 手机 · 自定义节点 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-lite.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-lite.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88%EF%BC%88%E7%B2%BE%E7%AE%80%EF%BC%89.js) |
 | **过滤版带地区** | 手机 · 按地区选节点 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-lite-regions.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-lite-regions.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88%E5%B8%A6%E5%9C%B0%E5%8C%BA.js) |
 | **过滤版带平台** | 单独调整产品 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-platforms.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-platforms.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88%E5%B8%A6%E5%B9%B3%E5%8F%B0.js) |
 | **过滤版带平台和地区** | 电脑 · 完整分组 | [安装](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-platforms-regions.stoverride) · [URL](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/stash/filtered-platforms-regions.stoverride) | [复制脚本](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/flclash/Network%20Rules%20%C2%B7%20%E8%BF%87%E6%BB%A4%E7%89%88%E5%B8%A6%E5%B9%B3%E5%8F%B0%E5%92%8C%E5%9C%B0%E5%8C%BA.js) |
@@ -41,17 +43,17 @@
 ### Stash
 
 1. 在安装了 Stash 的设备上点击上表按钮，核对来源后确认添加并启用。若浏览器未唤起应用，复制备用 URL，在覆写中通过 URL 添加。
-2. 升级时停用旧的独立地区覆写和节点接入测试文件。主代理首项 REJECT 会拒绝连接，请手选节点。如选地区，先在地区内选节点，再将主代理切到该地区。
-3. 切换到规则模式，打开 `🌐 主代理` 确认已选择有效节点或已配置的地区。**若没有真实节点，请停用覆写并检查原订阅**，空组可能导致流量直连。
-4. 如果主代理没有节点，可直接换用[指定代理集的单文件覆写](docs/install.md#指定代理集)。
+2. 升级时停用旧的独立地区覆写和节点接入测试文件。默认主节点指向「🎯 节点 | 自定义 01」，先进入该组把 ⛔ REJECT 改为真实节点。如选地区，先在地区内选节点，再将主节点切到该地区。
+3. 切换到规则模式，打开 `🌐 主节点` 确认已选择有效节点或已配置的地区。**若没有真实节点，请停用覆写并检查原订阅**，空组可能导致流量直连。
+4. 如果主节点没有节点，可直接换用[指定代理集的单文件覆写](docs/install.md#指定代理集)。
 5. 保持远程资源更新开启，首次手动刷新核对更新时间。[官方安装链接说明](https://stash.wiki/en/faq/url-schema)
 
 ### FlClash
 
-按完整文件名区分版本。切换后请检查主代理与各平台的选择。
+按完整文件名区分版本。切换后请检查主节点与各平台的选择。
 
 1. 长按或右键复制上表脚本链接。在「脚本 → 添加 → 通过 URL 导入」粘贴并保存。不要把 JS 填入节点订阅框。
-2. 打开当前订阅的扩展，选择刚添加的脚本并应用。切到规则模式，在 `🌐 主代理` 选择节点。更换订阅后重新关联即可。
+2. 打开当前订阅的扩展，选择刚添加的脚本并应用。切到规则模式，在「🎯 节点 | 自定义 01」选择节点，或将主节点切换到已设置的地区。更换订阅后重新关联即可。
 3. 在资源设置开启自动更新，建议间隔 24 小时。该开关也可能影响其他脚本。远程脚本能读取订阅并修改出口，启用前请确认来源。[为什么没有一键按钮？](docs/clients.md#flclash)
 
 > [!TIP]
@@ -67,42 +69,32 @@ Network Rules 把这件事分成三个独立的决定。
 | --- | --- | --- |
 | 请求属于哪个产品？ | 域名规则 | Gemini、Gmail、YouTube 已收录的域名都交给 Google |
 | 哪些产品需要一起切换？ | 你在产品入口里选择的共享策略 | OpenAI 和 Anthropic 都选择「人工智能」 |
-| 最终使用哪个节点？ | 主代理、共享策略或产品本身 | Google 直接选节点 A，人工智能选节点 B |
+| 最终使用哪个节点？ | 主节点、共享策略或产品本身 | Google 直接选节点 A，人工智能选节点 B |
 
-**只有产品入口负责具体业务归属。所有共享策略默认跟随主代理，永远不直接绑定业务分流规则。** 如果没有产品选用「人工智能」，修改它不会改变任何请求的路径。
+**只有产品入口负责具体业务归属。所有共享策略默认跟随主节点，永远不直接绑定业务分流规则。** 如果没有产品选用「人工智能」，修改它不会改变任何请求的路径。
 
 ## 分组结构
 
 ```text
-业务版带平台和地区 · 订阅提供的可用节点
-│
-├── 🌐 主代理
-│   └── 手选一个节点，作为全局默认出口
-│
-├── 🌐 地区 | 🇺🇸 美国（仅带地区版，内含供应商原名节点）
-│   └── 🇺🇸 美国家宽 02
-│
-├── 共享策略 × 21
-│   ├── 🤖 策略 | 人工智能 → 主代理 / 具体节点
-│   ├── 广告营销     → 主代理 / 具体节点
-│   └── 其余策略     → 主代理 / 具体节点
-│
-├── 补充入口 × 2
-│   ├── 🌍 其他海外服务 → 主代理 / 具体节点
-│   └── 🐟 漏网之鱼     → 主代理 / 具体节点
-│
-└── 产品入口 × 561（数字优先，A–Z）
-    ├── 🍎 平台 | Apple → 主代理 / 地区 / 相关共享策略 / 具体节点
-    ├── 🔎 平台 | Google → 主代理 / 相关共享策略 / 具体节点
-    ├── OpenAI      → 主代理 / 人工智能 / 软件开发 / 具体节点
-    ├── Anthropic   → 主代理 / 人工智能 / 软件开发 / 具体节点
-    ├── GitHub      → 主代理 / 软件开发 / 下载加速 / 人工智能 / 具体节点
-    └── 其余平台     → 各自的可选策略见平台目录
+业务版带平台和地区
+├── 🌐 主节点 → 🎯 节点 | 自定义 01
+├── 🌍 海外平台 → 主节点
+├── 🐟 漏网之鱼 → 主节点
+├── 📞 通话 | Tello → 🟢 DIRECT
+├── 📞 通话 | One NZ → 🟢 DIRECT
+├── 平台 × 50 → 主节点 / 相关策略 / 地区 / 自定义节点
+├── 共享策略 × 20 → 主节点 / 地区 / 自定义节点
+├── 🌐 地区 | 🇺🇸 美国 等 → 匹配地区的节点
+├── 🎯 节点 | 自定义 01–05 → 全部订阅节点
+├── 🟢 DIRECT → DIRECT
+└── ⛔ REJECT → REJECT
 ```
+
+不带地区的版本有 10 个自定义节点组，带地区的版本有 5 个。修改自定义组会影响引用它的所有入口。建议将 01 留给日常访问，通话如需试验固定节点，可单独使用 02 或 03。[通话路由和验证限制](docs/wifi-calling.md)
 
 FlClash 产品入口优先使用[有明确使用依据的官方图标](docs/icons.md)，其余使用自绘字母徽标。图标内嵌在脚本中，不请求外部图标服务。FlClash 顶部标签与下拉菜单仅显示组名，因此使用名称中的 Emoji，例如 🔑 平台 | 1Password。查看内嵌图片请在代理页右上角选择「风格 → 列表」，再选「图标样式 → 色块 / 纯图标」。升级后请核对曾单独指定的出口，平台改名可能重置这些选择。普通入口不加载地区分组。
 
-平台按名称自然排序，不区分大小写，忽略标点。先列数字开头的产品，再从 A 排到 Z。上图按职责举例，客户端内每个入口都是手选组。每次只选一项。产品可以跳过共享策略直接指定节点。共享策略不能互相引用，也不能指回产品，避免循环。
+平台按名称自然排序，不区分大小写，忽略标点。先列数字开头的产品，再从 A 排到 Z。上图按职责举例，客户端内每个入口都是手选组。每次只选一项。产品可以跳过共享策略选择自定义节点组。共享策略不能互相引用，也不能指回产品，避免循环。
 
 ### 三种操作，三种影响范围
 
@@ -115,9 +107,9 @@ flowchart LR
     O --> S["🤖 人工智能"]
     H --> S
     S --> U["美国 01"]
-    D["其他已收录海外域名"] --> E["🌍 其他海外服务"]
+    D["其他已收录海外域名"] --> E["🌍 海外平台"]
     F["无匹配请求"] --> L["🐟 漏网之鱼"]
-    E --> M["🌐 主代理"]
+    E --> M["🌐 主节点"]
     L --> M
     M --> K["香港 01"]
     classDef product fill:#113b5f,stroke:#4384a9,color:#fff
@@ -128,7 +120,7 @@ flowchart LR
     class J,U,K node
 ```
 
-在这组示例中，切换主代理只影响仍然继承它的入口。切换「人工智能」会同时移动 OpenAI 和 Anthropic。单独修改 Google 会一起移动它已识别的子产品。
+在这组示例中，切换主节点只影响仍然继承它的入口。切换「人工智能」会同时移动 OpenAI 和 Anthropic。单独修改 Google 会一起移动它已识别的子产品。
 
 ## 生态归属
 
@@ -147,7 +139,7 @@ flowchart LR
 
 ## 共享策略
 
-每个平台只展示与自身相关的策略。以下是全部 21 个选项，按阅读习惯排列。表中的用途只用于查找，不额外创建分组。
+每个平台只展示与自身相关的策略。以下是全部 20 个选项，按阅读习惯排列。表中的用途只用于查找，不额外创建分组。
 
 | 用途 | 可选策略 |
 | --- | --- |
@@ -155,45 +147,45 @@ flowchart LR
 | 沟通与协作 | 📱 社交平台 · 💬 即时通信 · 📧 邮件服务 · 📋 办公协作 |
 | 跨境经营 | 🛒 跨境电商 · 📢 广告营销 · 💳 金融支付 · 🏢 企业服务 · 🚚 物流供应链 |
 | 内容与娱乐 | 🎬 流媒体 · 🎮 游戏娱乐 · 📥 下载加速 · 📚 新闻知识 |
-| 连接与出行 | 🔐 身份安全 · 📡 海外通信 · ✈️ 旅行出行 · 🧪 网络诊断 |
+| 连接与出行 | 🔐 身份安全 · 📡 海外通信 · ✈️ 旅行出行 |
 
 [逐个查看 561 个产品的可选策略与域名示例 →](docs/platforms.md)
 
 ## 两种兜底
 
-| | 🌍 其他海外服务 | 🐟 漏网之鱼 |
+| | 🌍 海外平台 | 🐟 漏网之鱼 |
 | --- | --- | --- |
 | 何时使用 | 未命中独立产品，但命中海外域名库 | 未命中前面任何规则 |
 | 具体例子 | 已收录、尚未单独分组的海外站点 | 新域名、无法判断归属的公网 IP |
-| 默认与可选项 | 主代理或指定节点 | 主代理或指定节点 |
+| 默认与可选项 | 主节点或指定节点 | 主节点或指定节点 |
 
-两个入口默认都走代理，均不提供直连。没有单列的 AI 网站也不会自动进入「人工智能」。当前没有全球海外 IP 正向库，未命中国内网段的普通公网 IP 最终交给漏网之鱼。
+两个入口默认跟随主节点，可手动选择直连或拒绝。没有单列的 AI 网站也不会自动进入「人工智能」。当前没有全球海外 IP 正向库，未命中国内网段的普通公网 IP 最终交给漏网之鱼。
 
 ## 分流顺序
 
-按顺序匹配，命中后结束。下面描述的是 **Beta 4 远程托管**，离线助手的增强与独立配置有自己的规则。
+按顺序匹配，命中后结束。下面描述的是 **Beta 12 远程托管**，离线助手的增强与独立配置有自己的规则。
 
-1. **本地通信与 DNS 引导**　局域网和私有地址直连。国内解析器直连，指定的海外 DoH 端点跟随主代理。
+1. **本地通信与 DNS 引导**　局域网和私有地址直连。国内解析器直连，指定的海外 DoH 端点跟随主节点。接着匹配四个已列通话网关，默认直连。
 2. **可选过滤**　仅过滤版拦截命中清单的广告与遥测域名。业务版继续普通分流。
 3. **产品规则**　更具体的域名后缀先匹配，再交给产品所选的出口。
-4. **海外补充**　其余命中海外域名库的请求交给「其他海外服务」。
+4. **海外补充**　其余命中海外域名库的请求交给「海外平台」。
 5. **国内直连**　匹配国内域名和已有目标 IP 的国内 IPv4、IPv6 网段，不为匹配网段额外发起解析。
 6. **最终兜底**　剩余请求交给「漏网之鱼」。
 
-海外 DNS 默认跟随主代理。单独为某个产品指定节点后，DNS 不会自动随该产品切换。系统解析、浏览器 DoH 和应用内解析仍需分别核对。
+海外 DNS 默认跟随主节点。单独为某个产品指定节点后，DNS 不会自动随该产品切换。系统解析、浏览器 DoH 和应用内解析仍需分别核对。
 
 ## 多出口实例
 
-下面的节点名仅作演示。初次使用只需选择 `🌐 主代理`，其余设置按需要修改。
+下面的节点名仅作演示。初次使用只需选择 `🌐 主节点`，其余设置按需要修改。
 
 | 想实现的效果 | 在客户端里怎么选 | 哪些请求受影响 |
 | --- | --- | --- |
-| 海外日常访问走香港 | 主代理 → 香港 01 | 仍然跟随主代理的各组 |
+| 海外日常访问走香港 | 主节点 → 香港 01 | 仍然跟随主节点的各组 |
 | Google 独立使用日本 | Google → 日本 01 | Google 已收录的全部子产品 |
 | 两个 AI 平台联动 | OpenAI、Anthropic → 人工智能 → 美国 01 | 只影响这两个主动选用的平台 |
 | GitHub 独立用下载节点 | GitHub → 下载加速 → 日本 02 | GitHub 的仓库和发布包都走日本 02 |
-| 普通海外站点走新加坡 | 其他海外服务 → 新加坡 01 | 未单列但命中海外域名库的站点 |
-| 未识别请求保持默认 | 漏网之鱼 → 主代理 | 随主代理继续走香港 01 |
+| 普通海外站点走新加坡 | 海外平台 → 新加坡 01 | 未单列但命中海外域名库的站点 |
+| 未识别请求保持默认 | 漏网之鱼 → 主节点 | 随主节点继续走香港 01 |
 
 [下载交互规划模拟器](https://raw.githubusercontent.com/chunjuwong/network-rules/main/docs/simulator.html) · 保存为 HTML 后离线打开。模拟器使用虚拟节点，展示地区模块和 3 个尚未启用的平台。
 
@@ -207,7 +199,7 @@ flowchart LR
 | 远程覆写或脚本 | 按客户端远程资源设置刷新 | 产品入口、共享策略、DNS、规则顺序 |
 | 独立规则集 | 每 24 小时检查一次 | 国内域名、海外补充、双栈网段、可选过滤清单 |
 
-节点名请避开产品名、策略名和内置保留名称。大量节点会扩大每个选择列表，真机性能仍在验证中。
+节点名请避开产品名、策略名和内置保留名称。大量节点只会扩展自定义组和匹配的地区组，真机性能仍在验证中。
 
 ## 验证与帮助
 

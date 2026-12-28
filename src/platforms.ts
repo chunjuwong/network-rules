@@ -3,11 +3,68 @@ type Entry = { category: string; via: string[]; domains: string[] };
 export const platforms: Record<string, Entry> = JSON.parse(
   readFileSync("src/platforms.json", "utf8"),
 );
-const overseas = "🌍 其他海外服务";
+export const featured: string[] = [
+  "1Password",
+  "Adobe",
+  "Amazon",
+  "Anthropic",
+  "Apple",
+  "AWS",
+  "Bitwarden",
+  "Canva",
+  "Cloudflare",
+  "Cursor",
+  "DHL",
+  "Discord",
+  "Disney+",
+  "Docker",
+  "Dropbox",
+  "eBay",
+  "Figma",
+  "GitHub",
+  "GitLab",
+  "Google",
+  "Hugging Face",
+  "LINE",
+  "LinkedIn",
+  "Meta",
+  "Microsoft",
+  "Netflix",
+  "Notion",
+  "One NZ",
+  "OpenAI",
+  "OpenRouter",
+  "PayPal",
+  "Perplexity",
+  "Poe",
+  "Proton",
+  "Reddit",
+  "Shopify",
+  "Signal",
+  "Slack",
+  "Spotify",
+  "Steam",
+  "Stripe",
+  "Telegram",
+  "Tello",
+  "TikTok",
+  "Vercel",
+  "Wikipedia",
+  "Wise",
+  "X",
+  "xAI",
+  "Zoom",
+];
+if (
+  new Set(featured).size !== featured.length ||
+  featured.some((n) => !Object.hasOwn(platforms, n))
+)
+  throw Error("Invalid featured platform");
+export const overseas = "🌍 海外平台";
 const unknown = "🐟 漏网之鱼";
 const main = "🌐 主代理";
 export const strategies = [
-  ...new Set(Object.values(platforms).flatMap((x) => x.via)),
+  ...new Set(featured.flatMap((n) => platforms[n].via)),
 ];
 // Display order only. Keep classification priority and default selections intact.
 const collator = new Intl.Collator("en", {
@@ -15,14 +72,14 @@ const collator = new Intl.Collator("en", {
   sensitivity: "base",
   ignorePunctuation: true,
 });
-export const productNames = Object.keys(platforms).sort(collator.compare);
+export const productNames = [...featured].sort(collator.compare);
 export function platformPolicy(
   doc: Record<string, any>,
   domestic: string[],
   filter: string[],
 ) {
   const owners = new Map<string, string>();
-  const groups = [...strategies, overseas, unknown, ...productNames].map(
+  const groups = [overseas, unknown, ...productNames, ...strategies].map(
     (name) => ({
       name,
       type: "select",
@@ -56,12 +113,18 @@ export function platformPolicy(
   // Keep more specific services such as aws.amazon.com ahead of parent domains.
   const productRules = [...owners]
     .sort(([a], [b]) => b.length - a.length)
-    .map(([d, p]) => "DOMAIN-SUFFIX," + d + "," + p);
+    .map(
+      ([d, p]) =>
+        "DOMAIN-SUFFIX," + d + "," + (featured.includes(p) ? p : overseas),
+    );
   doc.rules = [
     ...rules.slice(0, first),
     ...productRules,
     ...rules
       .slice(first, -1)
+      .filter(
+        (r) => !r.startsWith("DOMAIN-SUFFIX,") || !owners.has(r.split(",")[1]),
+      )
       .map((r) =>
         r.endsWith(",🌐 主代理") ? r.slice(0, -main.length) + overseas : r,
       ),

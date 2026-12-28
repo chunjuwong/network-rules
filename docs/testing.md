@@ -39,3 +39,9 @@ iOS 5.1.1（1389）反馈旧版主代理无法展开、共享策略只有主代�
 ## Beta 11
 
 检查两端八种组合的名称、数量、主代理默认、地区位置和全量规则目标。手机与电脑切换后检查节点选择和旧覆写是否停用。精简版不应出现平台或共享策略引用。
+
+## Beta 12 本地验证
+
+使用 pnpm check、pnpm build、pnpm test。把 CONCORD 指向独立核心，再执行 node src/core.ts、node scripts/dns-probe.ts 和 node scripts/call-probe.mjs。设置 CHANNEL=beta 和 GITHUB_REPOSITORY 后另测远程格式，包括 Stash 指定代理集。
+
+通话探针抽取过滤版带平台和地区脚本中的网关规则和实际选择组，用模拟 SOCKS5 接收端观测分支。用回环 TCP 服务核对 DIRECT / REJECT，模拟域名解析与 UDP 的两个端口，检查冷缓存、已解析、另一域名共享 IP 以及非目标网关。不发送真实运营商流量。此测试不会验证 IPsec、IMS、iOS 实机或真实运营商策略。

@@ -43,6 +43,7 @@ jobs:
           export CONCORD="$RUNNER_TEMP/concord"
           node src/core.ts
           node scripts/dns-probe.ts
+          node scripts/call-probe.mjs
       - name: Test channel builds
         env:
           CHANNEL: beta

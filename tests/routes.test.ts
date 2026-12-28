@@ -147,7 +147,9 @@ test("DNS bootstrap and Wi-Fi", () => {
     { wifi: true, dns: true },
   );
   expect(c.dns["fake-ip-filter"]).toContain("+.local");
-  expect(c.dns["fake-ip-filter"]).toContain("+.3gppnetwork.org");
+  expect(c.dns["fake-ip-filter"]).toContain(
+    "epdg.epc.mnc001.mcc530.pub.3gppnetwork.org",
+  );
   expect(
     c.dns["proxy-server-nameserver"].every((s: string) => /^\d+\./.test(s)),
   ).toBe(true);
@@ -183,7 +185,9 @@ test("protect remote resources", () => {
 test("Stash replaces DNS arrays only when requested", () => {
   const x = gen({ client: "stash", dns: true, wifi: true }).body;
   expect(x.match(/#!replace/g)).toHaveLength(5);
-  expect(parse(x).dns["fake-ip-filter"]).toContain("+.3gppnetwork.org");
+  expect(parse(x).dns["fake-ip-filter"]).toContain(
+    "epdg.epc.mnc001.mcc530.pub.3gppnetwork.org",
+  );
   expect(parse(gen({ client: "stash" }).body).dns).toBeUndefined();
 });
 test("no implicit devices or broad matches in profile", () => {

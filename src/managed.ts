@@ -1,8 +1,18 @@
-import { addStashRegions, stashMembers } from "./regions.ts";
-import { badge, tabLabel } from "./badges.ts";
+import {
+  addStashRegions,
+  stashMembers,
+  attachRegions,
+  regions,
+} from "./regions.ts";
+import { actionBadge, badge, tabLabel } from "./badges.ts";
 import { platformPolicy, platforms, strategies } from "./platforms.ts";
 import { Document, isSeq, parse } from "yaml";
-import { generate, type Catalog, type Options } from "./engine.ts";
+import {
+  callingGateways,
+  generate,
+  type Catalog,
+  type Options,
+} from "./engine.ts";
 
 // The remote script is a pure transformation. No URL fetches, logging or eval.
 function nodesOnly(c: Record<string, any>, policy: Record<string, any>) {
@@ -39,19 +49,16 @@ function nodesOnly(c: Record<string, any>, policy: Record<string, any>) {
   const reserved = new Set(selectors.map((g: any) => g.name));
   if (names.some((n) => reserved.has(n)))
     throw Error("Network Rules: node conflicts with selector");
-  const main: Record<string, unknown> = { name: "🌐 主代理", type: "select" };
-  if (names.length) main.proxies = names;
-  if (providers.length) main.use = providers;
   const result: Record<string, unknown> = {
     ...policy,
-    "proxy-groups": [
-      main,
-      ...selectors.map((g: any) => ({
+    "proxy-groups": selectors.map((g: any) => {
+      if (!g.name.startsWith("🎯 节点 | 自定义 ")) return g;
+      return {
         ...g,
-        proxies: [...g.proxies, ...names],
-        ...(providers.length ? { use: providers } : {}),
-      })),
-    ],
+        ...(names.length ? { proxies: names.slice() } : {}),
+        ...(providers.length ? { use: providers.slice() } : {}),
+      };
+    }),
   };
   if (names.length) result.proxies = kept;
   if (providers.length) result["proxy-providers"] = sources;
@@ -103,13 +110,13 @@ export function managed(
   }
   doc["proxy-groups"] = platformPolicy(doc, data.domestic, filter);
   {
-    const names = new Map<string, string>();
+    const names = new Map<string, string>([["🌐 主代理", "🌐 主节点"]]);
     if (compact) {
       doc["proxy-groups"] = doc["proxy-groups"].filter(
         (g: any) =>
           !strategies.includes(g.name) && !Object.hasOwn(platforms, g.name),
       );
-      for (const name of Object.keys(platforms)) names.set(name, "🌐 主代理");
+      for (const name of Object.keys(platforms)) names.set(name, "🌍 海外平台");
     }
     for (const g of doc["proxy-groups"]) {
       const key = g.name;
@@ -129,28 +136,92 @@ export function managed(
       return parts.join(",");
     });
   }
+  // Only leaf selectors import nodes. Repeated node lists make large
+  // subscriptions expensive and would also let providers leak into call groups.
+  const slots = Array.from(
+    { length: regional ? 5 : 10 },
+    (_, i) => "🎯 节点 | 自定义 " + String(i + 1).padStart(2, "0"),
+  );
+  const calls = callingGateways();
+  const hosts = calls.flatMap((c) => c.hosts);
+  const at = doc.rules.indexOf("IP-CIDR,1.0.0.1/32,🌐 主节点,no-resolve");
+  if (at < 0) throw Error("Missing bootstrap rules");
+  doc.rules.splice(
+    at + 1,
+    0,
+    ...calls.flatMap((c) => c.hosts.map((h) => "DOMAIN," + h + "," + c.name)),
+  );
+  doc.dns["fake-ip-filter"] = hosts;
+  doc.dns["nameserver-policy"] = {
+    ...Object.fromEntries(
+      hosts.map((h) => [h, [...doc.dns["proxy-server-nameserver"]]]),
+    ),
+    ...doc.dns["nameserver-policy"],
+  };
+  const [overseas, unknown, ...rest] = doc["proxy-groups"];
+  const groups: Record<string, any>[] = [
+    { name: "🌐 主节点", type: "select", proxies: slots.slice() },
+    ...[overseas, unknown].map((g) => ({
+      ...g,
+      proxies: [...g.proxies, ...slots, "🟢 DIRECT", "⛔ REJECT"],
+    })),
+    ...calls.map((c) => ({
+      name: c.name,
+      type: "select",
+      proxies: ["🟢 DIRECT", ...slots],
+    })),
+    ...rest.map((g: Record<string, any>) => ({
+      ...g,
+      proxies: [...g.proxies, ...slots, "🟢 DIRECT", "⛔ REJECT"],
+    })),
+    ...slots.map((name) => ({
+      name,
+      type: "select",
+      ...(stash ? { proxies: ["⛔ REJECT"], ...stashMembers } : {}),
+    })),
+    {
+      name: "🟢 DIRECT",
+      type: "select",
+      proxies: ["DIRECT"],
+      ...(stash ? {} : { icon: actionBadge("DIRECT") }),
+    },
+    {
+      name: "⛔ REJECT",
+      type: "select",
+      proxies: ["REJECT"],
+      ...(stash ? {} : { icon: actionBadge("REJECT") }),
+    },
+  ];
+  doc["proxy-groups"] = groups;
   const header = options.remote
     ? ""
     : (options.notice || "")
         .split("\n")
         .map((x) => (stash ? "# " : "// ") + x)
         .join("\n") + "\n";
-  if (!stash)
+  if (!stash) {
+    const body =
+      "(" + nodesOnly.toString() + ")(config," + JSON.stringify(doc) + ")";
+    const result = regional
+      ? "(" +
+        attachRegions.toString() +
+        ")(" +
+        body +
+        "," +
+        JSON.stringify(regions) +
+        ")"
+      : body;
     return (
       header +
-      "// Telegram and Deno marks belong to their owners. Independent project. https://github.com/chunjuwong/network-rules/blob/main/docs/icons.md\nfunction main(config) {\n  return (" +
-      nodesOnly.toString() +
-      ")(config," +
-      JSON.stringify(doc) +
-      ");\n}\n"
+      "// Telegram and Deno marks belong to their owners. Independent project. https://github.com/chunjuwong/network-rules/blob/main/docs/icons.md\nfunction main(config) {\n  return " +
+      result +
+      ";\n}\n"
     );
-  const groups = [
-    { name: "🌐 主代理", type: "select", proxies: ["REJECT"], ...stashMembers },
-    ...doc["proxy-groups"].map((g: any) => ({ ...g, ...stashMembers })),
-  ];
+  }
   if (regional) addStashRegions(groups);
   if (explicitProvider)
     for (const group of groups) {
+      if (!group["include-all-proxies"]) continue;
       delete group["include-all-proxies"];
       delete group["include-all-providers"];
       group.use = ["nr-user-nodes"];
@@ -169,7 +240,7 @@ export function managed(
       (explicitProvider ? "（指定代理集）" : ""),
     desc: explicitProvider
       ? "在本机填写 HTTPS Clash YAML 地址，更新代理集并手选节点。仅启用这一份。"
-      : "使用订阅节点，替换策略组、规则、DNS 和 hosts。请在 🌐 主代理 手选节点。REJECT 会拒绝连接。",
+      : "使用订阅节点，替换策略组、规则、DNS 和 hosts。先在自定义 01 手选节点。通话默认直连。",
     ...doc,
     ...(explicitProvider
       ? {

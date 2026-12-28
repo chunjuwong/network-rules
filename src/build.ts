@@ -1,11 +1,15 @@
-import { composeRegions } from "./regions.ts";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { isIP } from "node:net";
 import { createHash } from "node:crypto";
 import { parse, stringify } from "yaml";
 import * as v from "valibot";
-import { generate, type Catalog, type Options } from "./engine.ts";
+import {
+  callingGateways,
+  generate,
+  type Catalog,
+  type Options,
+} from "./engine.ts";
 import { suggestGroup } from "./groups.ts";
 import { managed } from "./managed.ts";
 const raw = v.parse(
@@ -183,13 +187,6 @@ for (const enabled of [false, true]) {
   const family = enabled ? "filtered" : "managed";
   const title = "Network Rules · " + (enabled ? "过滤版" : "业务版");
   for (const compact of [false, true]) {
-    const script = managed(
-      data,
-      { ...opts, client: "flclash" },
-      filter,
-      enabled,
-      { compact },
-    );
     for (const regional of [false, true]) {
       const key =
         family +
@@ -202,7 +199,13 @@ for (const enabled of [false, true]) {
         : regional
           ? "带平台和地区"
           : "带平台";
-      const file = regional ? composeRegions(script) : script;
+      const file = managed(
+        data,
+        { ...opts, client: "flclash" },
+        filter,
+        enabled,
+        { regional, compact },
+      );
       put("flclash/" + title + label + ".js", file);
       for (const explicitProvider of base ? [false, true] : [false]) {
         const body = managed(data, opts, filter, enabled, {
@@ -277,7 +280,12 @@ const page = readFileSync("src/index.html", "utf8")
   .replace("/*NOTICE*/", () => JSON.stringify(notice))
   .replace(
     "/*ENGINE*/",
-    () => suggestGroup.toString() + "\n" + generate.toString(),
+    () =>
+      callingGateways.toString() +
+      "\n" +
+      suggestGroup.toString() +
+      "\n" +
+      generate.toString(),
   )
   .replace("/*DATA*/", () => JSON.stringify(data))
   .replace("/*BASE*/", () => JSON.stringify(base));

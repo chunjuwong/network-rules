@@ -140,3 +140,18 @@ export function tabLabel(name: string, category: string) {
   if (!symbol) throw Error("No symbol for " + name);
   return symbol + " 平台 | " + name;
 }
+
+// Local artwork for the two action selectors. Tabs use the text emoji.
+export function actionBadge(action: "DIRECT" | "REJECT") {
+  const direct = action === "DIRECT";
+  const shape = direct
+    ? '<path d="M8 16H24M17 9L24 16L17 23"/>'
+    : '<circle cx="16" cy="16" r="9"/><path d="M10 10L22 22"/>';
+  const svg =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="9" fill="' +
+    (direct ? "#108355" : "#CB343F") +
+    '"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' +
+    shape +
+    "</g></svg>";
+  return "data:image/svg+xml;base64," + Buffer.from(svg).toString("base64");
+}

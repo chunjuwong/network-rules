@@ -40,7 +40,14 @@ for (const name of ["managed", "filtered"]) {
     );
     expect(x.rules.at(-1)).toBe("MATCH,🐟 漏网之鱼");
     expect(x["proxy-groups"].slice(0, 1)).toEqual([
-      { name: "🌐 主代理", type: "select", proxies: ["A"] },
+      {
+        name: "🌐 主节点",
+        type: "select",
+        proxies: Array.from(
+          { length: 10 },
+          (_, i) => "🎯 节点 | 自定义 " + String(i + 1).padStart(2, "0"),
+        ),
+      },
     ]);
     expect(apply(name, x)).toEqual(x);
     expect(sample.rules[1]).toBe("MATCH,REJECT");
@@ -53,8 +60,8 @@ for (const name of ["managed", "filtered"]) {
           External: { type: "http", url: "https://example.invalid/nodes" },
         },
       });
-      expect(x["proxy-groups"][0].use).toEqual(["External"]);
-      expect(x["proxy-groups"][0].proxies ?? []).toEqual(
+      expect(x["proxy-groups"].at(-3).use).toEqual(["External"]);
+      expect(x["proxy-groups"].at(-3).proxies ?? []).toEqual(
         proxies.map((n) => n.name),
       );
     }
@@ -84,7 +91,7 @@ for (const name of ["managed", "filtered"]) {
         return parts.join(",");
       }),
     );
-    expect(x["proxy-groups"][0].proxies).toEqual(["REJECT"]);
+    expect(x["proxy-groups"][0].proxies[0]).toBe("🎯 节点 | 自定义 01");
     expect(x.dns["follow-rule"]).toBe(true);
     expect(y.dns["respect-rules"]).toBe(true);
     expect(x.rules.some((r: string) => r.endsWith(",REJECT"))).toBe(
@@ -106,7 +113,10 @@ test("fail closed for empty or colliding static node names", () => {
   for (const proxies of [
     [],
     [...nodes, ...nodes],
-    [{ name: "🌐 主代理" }],
+    [{ name: "🌐 主节点" }],
+    [{ name: "⛔ REJECT" }],
+    [{ name: "📞 通话 | Tello" }],
+    [{ name: "🎯 节点 | 自定义 01" }],
     [{ name: "bypass", type: "direct" }],
   ])
     expect(() => apply("managed", { proxies })).toThrow();

@@ -74,7 +74,7 @@ export const regions = hints.map((row) => {
   };
 });
 type Region = (typeof regions)[number];
-function attachRegions(config: Record<string, any>, regions: Region[]) {
+export function attachRegions(config: Record<string, any>, regions: Region[]) {
   const original = config["proxy-groups"];
   const groups = original.map((g: any) => ({ ...g }));
   const directNames = (config.proxies ?? [])
@@ -109,28 +109,15 @@ function attachRegions(config: Record<string, any>, regions: Region[]) {
     return [{ name, type: "select", proxies }];
   });
   const labels = out.map((x) => x.name);
-  // Preserve the original default and all explicit node choices.
-  for (const g of groups) {
-    const choices = g.proxies ?? [];
-    const pos = Math.min(1, choices.length);
-    if (labels.length)
-      g.proxies = [...choices.slice(0, pos), ...labels, ...choices.slice(pos)];
-  }
-  groups.splice(1, 0, ...out);
-  return { ...config, "proxy-groups": groups };
-}
-
-export function composeRegions(script: string) {
-  const marker = "function main(config) {";
-  if (!script.includes(marker)) throw Error("No managed function");
-  return (
-    script.replace(marker, "function basePolicy(config) {") +
-    "\nfunction main(config) {return (" +
-    attachRegions.toString() +
-    ")(basePolicy(config)," +
-    JSON.stringify(regions) +
-    ");}\n"
+  const firstSlot = groups.findIndex((g: any) =>
+    g.name.startsWith("🎯 节点 | 自定义 "),
   );
+  for (const g of groups.slice(0, firstSlot)) {
+    if (g.name.startsWith("📞 通话 | ")) continue;
+    g.proxies = [g.proxies[0], ...labels, ...g.proxies.slice(1)];
+  }
+  groups.splice(firstSlot, 0, ...out);
+  return { ...config, "proxy-groups": groups };
 }
 
 export const stashMembers = {
@@ -141,16 +128,20 @@ export const stashMembers = {
 // Stash treats empty groups as DIRECT. Keep a non-direct first member.
 export function addStashRegions(groups: Record<string, any>[]) {
   const labels = regions.map((r) => r.name);
-  for (const g of groups) {
+  const firstSlot = groups.findIndex((g) =>
+    g.name.startsWith("🎯 节点 | 自定义 "),
+  );
+  for (const g of groups.slice(0, firstSlot)) {
+    if (g.name.startsWith("📞 通话 | ")) continue;
     g.proxies = [g.proxies[0], ...labels, ...g.proxies.slice(1)];
   }
   groups.splice(
-    1,
+    firstSlot,
     0,
     ...regions.map((r) => ({
       name: r.name,
       type: "select",
-      proxies: ["REJECT"],
+      proxies: ["⛔ REJECT"],
       ...stashMembers,
       filter: "(?i)(" + r.pattern + ")",
       ...(r.name.endsWith(" 印度")

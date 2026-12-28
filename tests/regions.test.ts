@@ -54,9 +54,10 @@ for (const [version, base] of [
     expect(out.rules).toEqual(orig.rules);
     expect(out.dns).toEqual(orig.dns);
     const groups = out["proxy-groups"];
-    const end = 1 + groups.length - 585;
-    const tail = groups.slice(1, end);
-    expect(groups[end].name).toContain(" 策略 | ");
+    const start = groups.findIndex((g: any) => g.name.startsWith("🌐 地区"));
+    const end = groups.findIndex((g: any) => g.name.startsWith("🎯 节点"));
+    const tail = groups.slice(start, end);
+    expect(groups[start - 1].name).toContain(" 策略 | ");
     expect(tail.flatMap((g: any) => g.proxies).sort()).toEqual(
       [...names].sort(),
     );
@@ -68,10 +69,13 @@ for (const [version, base] of [
     ).toContain("🇺🇸 美国家宽 02");
     expect(tail.at(-1).proxies).toEqual(["火星", "SG / JP", "LA"]);
     expect(tail.some((g: any) => g.name === "🌐 地区 | 🇮🇳 印度")).toBe(false);
-    expect(groups[0].proxies[0]).toBe(names[0]);
-    for (const g of [groups[0], ...groups.slice(end)]) {
+    expect(groups[0].proxies[0]).toBe("🎯 节点 | 自定义 01");
+    expect(groups[end].proxies).toEqual(names);
+    for (const g of groups
+      .slice(0, start)
+      .filter((g: any) => !g.name.startsWith("📞"))) {
       expect(g.proxies).toContain("🌐 地区 | 🇯🇵 日本");
-      expect(g.proxies).toContain(names[0]);
+      expect(g.proxies).not.toContain(names[0]);
     }
     expect(run(name, out)).toEqual(out);
     const p = {
@@ -79,25 +83,19 @@ for (const [version, base] of [
         source: { type: "http", url: "https://example.invalid/" },
       },
     };
-    expect(run(name, p)).toEqual(run(base, p));
+    const leaves = run(name, p)["proxy-groups"].filter((g: any) => g.use);
+    expect(leaves).toHaveLength(5);
+    expect(leaves.every((g: any) => g.use[0] === "source")).toBe(true);
   });
 }
 test("Stash guards regions without nodes", () => {
   const groups = parse(read("stash/managed-platforms-regions.stoverride"))[
     "proxy-groups"
   ];
-  expect(groups[0].proxies[0]).toBe("REJECT");
-  for (const base of ["managed", "filtered"])
-    expect(
-      [groups[0], ...groups.slice(1 + regions.length)].map((g: any) => g.name),
-    ).toEqual(
-      parse(read("stash/" + base + "-platforms.stoverride"))[
-        "proxy-groups"
-      ].map((g: any) => g.name),
-    );
-  expect(groups).toHaveLength(585 + regions.length);
-  for (const g of groups.slice(1, 1 + regions.length)) {
-    expect(g.proxies).toEqual(["REJECT"]);
+  const regionGroups = groups.filter((g: any) => g.name.startsWith("🌐 地区"));
+  expect(regionGroups).toHaveLength(regions.length);
+  for (const g of regionGroups) {
+    expect(g.proxies).toEqual(["⛔ REJECT"]);
     expect(new RegExp(g.filter.slice(4), "i").test(g.name)).toBe(true);
   }
 });

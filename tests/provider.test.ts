@@ -31,6 +31,7 @@ for (const key of [
       expect(config[k]).toEqual(normal[k]);
     expect(config["proxy-groups"]).toEqual(
       normal["proxy-groups"].map((g: any) => {
+        if (!g["include-all-proxies"]) return g;
         delete g["include-all-proxies"];
         delete g["include-all-providers"];
         return { ...g, use: ["nr-user-nodes"] };
