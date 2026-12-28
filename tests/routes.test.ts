@@ -90,7 +90,7 @@ test("missing presets or rules fail even if omitted from manifest", () => {
   const online = manifest.channel !== "offline";
   checkEntries(manifest.files, online);
   for (const key of Object.keys(manifest.files).filter((k) =>
-    /^(flclash\/Network|stash\/(standard|filtered)|rules\/(ipv4|ipv6|filter|global|direct)\.yaml)/.test(
+    /^(flclash\/Network|panels\/stash-egress\.stoverride|stash\/(standard|filtered)|rules\/(ipv4|ipv6|filter|global|direct)\.yaml)/.test(
       k,
     ),
   )) {
@@ -99,16 +99,19 @@ test("missing presets or rules fail even if omitted from manifest", () => {
     expect(() => checkEntries(rest, online)).toThrow(key);
   }
 });
-test("artifacts", () => {
+test("manifest domain count", () => {
   expect(manifest.count).toBeGreaterThan(7900);
   expect(manifest.count).toBeLessThan(9900);
-  for (const [path, hash] of Object.entries(manifest.files)) {
+});
+// Large offline YAML files should not consume the timeout for other artifacts.
+for (const [path, hash] of Object.entries(manifest.files)) {
+  test("artifact " + path, () => {
     const body = read(path);
     expect(createHash("sha256").update(body).digest("hex")).toBe(hash);
     if (path.endsWith(".yaml") || path.endsWith(".stoverride"))
       expect(parse(body)).toBeTruthy();
-  }
-});
+  });
+}
 test("optional filtering", () => {
   expect(match("ad.doubleclick.net")).toBe("original");
   expect(match("ad.doubleclick.net", true)).toBe("REJECT");
