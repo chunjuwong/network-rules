@@ -32,6 +32,12 @@ dns: #!replace
     - 223.5.5.5
     - 119.29.29.29
   nameserver-policy:
+    +.local:
+      - system
+    +.localhost:
+      - system
+    +.home.arpa:
+      - system
     epdg.epc.mnc260.mcc310.pub.3gppnetwork.org:
       - 223.5.5.5
       - 119.29.29.29
@@ -42,6 +48,18 @@ dns: #!replace
       - 223.5.5.5
       - 119.29.29.29
     epdg.epc.mnc001.mcc530.pub.3gppnetwork.org:
+      - 223.5.5.5
+      - 119.29.29.29
+    www.apple.com.cn:
+      - 223.5.5.5
+      - 119.29.29.29
+    login.partner.microsoftonline.cn:
+      - 223.5.5.5
+      - 119.29.29.29
+    login.chinacloudapi.cn:
+      - 223.5.5.5
+      - 119.29.29.29
+    mooncake.ecs.office.com:
       - 223.5.5.5
       - 119.29.29.29
     rule-set:nr-direct:
@@ -74,6 +92,10 @@ rules: #!replace
   - DOMAIN,ss.epdg.epc.mnc260.mcc310.pub.3gppnetwork.org,📞 通话 | Tello
   - DOMAIN,ss.epdg.epc.geo.mnc260.mcc310.pub.3gppnetwork.org,📞 通话 | Tello
   - DOMAIN,epdg.epc.mnc001.mcc530.pub.3gppnetwork.org,📞 通话 | One NZ
+  - DOMAIN,www.apple.com.cn,DIRECT
+  - DOMAIN,login.partner.microsoftonline.cn,DIRECT
+  - DOMAIN,login.chinacloudapi.cn,DIRECT
+  - DOMAIN,mooncake.ecs.office.com,DIRECT
   - DOMAIN-SUFFIX,tiktokcdn-us.com.edgesuite.net,🎵 平台 | TikTok
   - DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net,🤖 平台 | OpenAI
   - DOMAIN-SUFFIX,northwestregisteredagent.com,🌍 海外平台
@@ -899,6 +921,9 @@ rules: #!replace
   - RULE-SET,nr-direct,DIRECT
   - RULE-SET,nr-cn-ipv4,DIRECT,no-resolve
   - RULE-SET,nr-cn-ipv6,DIRECT,no-resolve
+  - PROTOCOL,STUN,🌐 主节点
+  - AND,((DST-PORT,3478),(DOMAIN-REGEX,(^|[.])(stuns?|turns?)[0-9]*[.])),🌐 主节点
+  - AND,((DST-PORT,5349),(DOMAIN-REGEX,(^|[.])(stuns?|turns?)[0-9]*[.])),🌐 主节点
   - MATCH,🐟 漏网之鱼
 proxy-groups: #!replace
   - name: 🌐 主节点
