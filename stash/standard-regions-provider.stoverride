@@ -26,7 +26,6 @@ rule-providers: #!replace
 dns: #!replace
   follow-rule: true
   nameserver:
-    - https://1.1.1.1/dns-query
     - https://1.0.0.1/dns-query
   proxy-server-nameserver:
     - 223.5.5.5
@@ -62,6 +61,1650 @@ dns: #!replace
     mooncake.ecs.office.com:
       - 223.5.5.5
       - 119.29.29.29
+    +.tiktokcdn-us.com.edgesuite.net:
+      - https://1.1.1.1/dns-query
+    +.openai.com.cdn.cloudflare.net:
+      - https://1.1.1.1/dns-query
+    +.northwestregisteredagent.com:
+      - https://1.1.1.1/dns-query
+    +.tiktokcdn.com.akamaized.net:
+      - https://1.1.1.1/dns-query
+    +.tiktokcdn.com.edgesuite.net:
+      - https://1.1.1.1/dns-query
+    +.canadapost-postescanada.ca:
+      - https://1.1.1.1/dns-query
+    +.tiktokv.com.edgesuite.net:
+      - https://1.1.1.1/dns-query
+    +.confluence.atlassian.com:
+      - https://1.1.1.1/dns-query
+    +.tiktokv.com.edgekey.net:
+      - https://1.1.1.1/dns-query
+    +.pubmed.ncbi.nlm.nih.gov:
+      - https://1.1.1.1/dns-query
+    +.interactivebrokers.com:
+      - https://1.1.1.1/dns-query
+    +.dropboxusercontent.com:
+      - https://1.1.1.1/dns-query
+    +.googleusercontent.com:
+      - https://1.1.1.1/dns-query
+    +.tiktokglobalshopv.com:
+      - https://1.1.1.1/dns-query
+    +.discordactivities.com:
+      - https://1.1.1.1/dns-query
+    +.protonusercontent.com:
+      - https://1.1.1.1/dns-query
+    +.chatgpt.livekit.cloud:
+      - https://1.1.1.1/dns-query
+    +.claudeusercontent.com:
+      - https://1.1.1.1/dns-query
+    +.githubusercontent.com:
+      - https://1.1.1.1/dns-query
+    +.quickbooks.intuit.com:
+      - https://1.1.1.1/dns-query
+    +.google-analytics.com:
+      - https://1.1.1.1/dns-query
+    +.googleadservices.com:
+      - https://1.1.1.1/dns-query
+    +.googletagmanager.com:
+      - https://1.1.1.1/dns-query
+    +.youtube-nocookie.com:
+      - https://1.1.1.1/dns-query
+    +.twittercommunity.com:
+      - https://1.1.1.1/dns-query
+    +.claudemcpcontent.com:
+      - https://1.1.1.1/dns-query
+    +.harborcompliance.com:
+      - https://1.1.1.1/dns-query
+    +.microsoftonline.com:
+      - https://1.1.1.1/dns-query
+    +.claudemcpclient.com:
+      - https://1.1.1.1/dns-query
+    +.cricketwireless.com:
+      - https://1.1.1.1/dns-query
+    +.play.geforcenow.com:
+      - https://1.1.1.1/dns-query
+    +.googleweblight.com:
+      - https://1.1.1.1/dns-query
+    +.apple-cloudkit.com:
+      - https://1.1.1.1/dns-query
+    +.microsoftazure.com:
+      - https://1.1.1.1/dns-query
+    +.whispersystems.org:
+      - https://1.1.1.1/dns-query
+    +.oaiusercontent.com:
+      - https://1.1.1.1/dns-query
+    +.cjdropshipping.com:
+      - https://1.1.1.1/dns-query
+    +.jira.atlassian.com:
+      - https://1.1.1.1/dns-query
+    +.steamcommunity.com:
+      - https://1.1.1.1/dns-query
+    +.keepersecurity.com:
+      - https://1.1.1.1/dns-query
+    +.bandainamcoent.com:
+      - https://1.1.1.1/dns-query
+    +.washingtonpost.com:
+      - https://1.1.1.1/dns-query
+    +.springernature.com:
+      - https://1.1.1.1/dns-query
+    +.windowsupdate.com:
+      - https://1.1.1.1/dns-query
+    +.tiktokrow-cdn.com:
+      - https://1.1.1.1/dns-query
+    +.tiktokstaticb.com:
+      - https://1.1.1.1/dns-query
+    +.discordstatus.com:
+      - https://1.1.1.1/dns-query
+    +.zohowebstatic.com:
+      - https://1.1.1.1/dns-query
+    +.relay.firefox.com:
+      - https://1.1.1.1/dns-query
+    +.githubcopilot.com:
+      - https://1.1.1.1/dns-query
+    +.githubpreview.dev:
+      - https://1.1.1.1/dns-query
+    +.githubsupport.com:
+      - https://1.1.1.1/dns-query
+    +.shopifystatus.com:
+      - https://1.1.1.1/dns-query
+    +.paypalobjects.com:
+      - https://1.1.1.1/dns-query
+    +.paramountplus.com:
+      - https://1.1.1.1/dns-query
+    +.stackoverflow.com:
+      - https://1.1.1.1/dns-query
+    +.post.japanpost.jp:
+      - https://1.1.1.1/dns-query
+    +.discoveryplus.com:
+      - https://1.1.1.1/dns-query
+    +.rockstargames.com:
+      - https://1.1.1.1/dns-query
+    +.sciencedirect.com:
+      - https://1.1.1.1/dns-query
+    +.microsoft365.com:
+      - https://1.1.1.1/dns-query
+    +.visualstudio.com:
+      - https://1.1.1.1/dns-query
+    +.portal.azure.com:
+      - https://1.1.1.1/dns-query
+    +.cdninstagram.com:
+      - https://1.1.1.1/dns-query
+    +.tiktok-minis.com:
+      - https://1.1.1.1/dns-query
+    +.tiktokcdn-eu.com:
+      - https://1.1.1.1/dns-query
+    +.tiktokcdn-us.com:
+      - https://1.1.1.1/dns-query
+    +.tiktokeu-cdn.com:
+      - https://1.1.1.1/dns-query
+    +.media-amazon.com:
+      - https://1.1.1.1/dns-query
+    +.twitteroauth.com:
+      - https://1.1.1.1/dns-query
+    +.redditstatic.com:
+      - https://1.1.1.1/dns-query
+    +.cdn-telegram.org:
+      - https://1.1.1.1/dns-query
+    +.telegram-cdn.org:
+      - https://1.1.1.1/dns-query
+    +.protonstatus.com:
+      - https://1.1.1.1/dns-query
+    +.forwardemail.net:
+      - https://1.1.1.1/dns-query
+    +.github.community:
+      - https://1.1.1.1/dns-query
+    +.githubassets.com:
+      - https://1.1.1.1/dns-query
+    +.githubstatus.com:
+      - https://1.1.1.1/dns-query
+    +.pythonhosted.org:
+      - https://1.1.1.1/dns-query
+    +.cloud.oracle.com:
+      - https://1.1.1.1/dns-query
+    +.digitalocean.com:
+      - https://1.1.1.1/dns-query
+    +.privateemail.com:
+      - https://1.1.1.1/dns-query
+    +.shopifycloud.com:
+      - https://1.1.1.1/dns-query
+    +.stripeassets.com:
+      - https://1.1.1.1/dns-query
+    +.steamcontent.com:
+      - https://1.1.1.1/dns-query
+    +.steampowered.com:
+      - https://1.1.1.1/dns-query
+    +.unrealengine.com:
+      - https://1.1.1.1/dns-query
+    +.browserleaks.com:
+      - https://1.1.1.1/dns-query
+    +.lycamobile.co.uk:
+      - https://1.1.1.1/dns-query
+    +.mercadolibre.com:
+      - https://1.1.1.1/dns-query
+    +.buymeacoffee.com:
+      - https://1.1.1.1/dns-query
+    +.lemonsqueezy.com:
+      - https://1.1.1.1/dns-query
+    +.sproutsocial.com:
+      - https://1.1.1.1/dns-query
+    +.surveymonkey.com:
+      - https://1.1.1.1/dns-query
+    +.researchgate.net:
+      - https://1.1.1.1/dns-query
+    +.googlevideo.com:
+      - https://1.1.1.1/dns-query
+    +.ttoverseaus.net:
+      - https://1.1.1.1/dns-query
+    +.mastodon.social:
+      - https://1.1.1.1/dns-query
+    +.postmarkapp.com:
+      - https://1.1.1.1/dns-query
+    +.ultramobile.com:
+      - https://1.1.1.1/dns-query
+    +.claudepages.dev:
+      - https://1.1.1.1/dns-query
+    +.letsencrypt.org:
+      - https://1.1.1.1/dns-query
+    +.woocommerce.com:
+      - https://1.1.1.1/dns-query
+    +.bigcommerce.com:
+      - https://1.1.1.1/dns-query
+    +.tradingview.com:
+      - https://1.1.1.1/dns-query
+    +.shipstation.com:
+      - https://1.1.1.1/dns-query
+    +.crunchyroll.com:
+      - https://1.1.1.1/dns-query
+    +.playstation.com:
+      - https://1.1.1.1/dns-query
+    +.dnsleaktest.com:
+      - https://1.1.1.1/dns-query
+    +.sourcegraph.com:
+      - https://1.1.1.1/dns-query
+    +.planetscale.com:
+      - https://1.1.1.1/dns-query
+    +.squarespace.com:
+      - https://1.1.1.1/dns-query
+    +.square-enix.com:
+      - https://1.1.1.1/dns-query
+    +.theguardian.com:
+      - https://1.1.1.1/dns-query
+    +.asia.nikkei.com:
+      - https://1.1.1.1/dns-query
+    +.khanacademy.org:
+      - https://1.1.1.1/dns-query
+    +.tripadvisor.com:
+      - https://1.1.1.1/dns-query
+    +.deliveroo.co.uk:
+      - https://1.1.1.1/dns-query
+    +.googleapis.com:
+      - https://1.1.1.1/dns-query
+    +.googleblog.com:
+      - https://1.1.1.1/dns-query
+    +.googlemail.com:
+      - https://1.1.1.1/dns-query
+    +.googleplay.com:
+      - https://1.1.1.1/dns-query
+    +.tik-tokapi.com:
+      - https://1.1.1.1/dns-query
+    +.tiktok-row.net:
+      - https://1.1.1.1/dns-query
+    +.tiktokminis.us:
+      - https://1.1.1.1/dns-query
+    +.tiktokshop.com:
+      - https://1.1.1.1/dns-query
+    +.tiktokvapp.com:
+      - https://1.1.1.1/dns-query
+    +.primevideo.com:
+      - https://1.1.1.1/dns-query
+    +.lemon8-app.com:
+      - https://1.1.1.1/dns-query
+    +.discordapp.com:
+      - https://1.1.1.1/dns-query
+    +.discordapp.net:
+      - https://1.1.1.1/dns-query
+    +.protonmail.com:
+      - https://1.1.1.1/dns-query
+    +.protonmail.net:
+      - https://1.1.1.1/dns-query
+    +.zohopublic.com:
+      - https://1.1.1.1/dns-query
+    +.zohostatic.com:
+      - https://1.1.1.1/dns-query
+    +.purelymail.com:
+      - https://1.1.1.1/dns-query
+    +.simplelogin.co:
+      - https://1.1.1.1/dns-query
+    +.simplelogin.io:
+      - https://1.1.1.1/dns-query
+    +.oaistatsig.com:
+      - https://1.1.1.1/dns-query
+    +.huggingface.co:
+      - https://1.1.1.1/dns-query
+    +.midjourney.com:
+      - https://1.1.1.1/dns-query
+    +.dependabot.com:
+      - https://1.1.1.1/dns-query
+    +.githubnext.com:
+      - https://1.1.1.1/dns-query
+    +.aws.amazon.com:
+      - https://1.1.1.1/dns-query
+    +.cloudflare.com:
+      - https://1.1.1.1/dns-query
+    +.shopifycdn.com:
+      - https://1.1.1.1/dns-query
+    +.shopifysvc.com:
+      - https://1.1.1.1/dns-query
+    +.aliexpress.com:
+      - https://1.1.1.1/dns-query
+    +.stripe.network:
+      - https://1.1.1.1/dns-query
+    +.worldfirst.com:
+      - https://1.1.1.1/dns-query
+    +.auspost.com.au:
+      - https://1.1.1.1/dns-query
+    +.similarweb.com:
+      - https://1.1.1.1/dns-query
+    +.slack-edge.com:
+      - https://1.1.1.1/dns-query
+    +.nflxsearch.net:
+      - https://1.1.1.1/dns-query
+    +.disneyplus.com:
+      - https://1.1.1.1/dns-query
+    +.soundcloud.com:
+      - https://1.1.1.1/dns-query
+    +.mailersend.com:
+      - https://1.1.1.1/dns-query
+    +.mailerlite.com:
+      - https://1.1.1.1/dns-query
+    +.mintmobile.com:
+      - https://1.1.1.1/dns-query
+    +.vodafone.co.uk:
+      - https://1.1.1.1/dns-query
+    +.codesandbox.io:
+      - https://1.1.1.1/dns-query
+    +.chocolatey.org:
+      - https://1.1.1.1/dns-query
+    +.salesforce.com:
+      - https://1.1.1.1/dns-query
+    +.freshbooks.com:
+      - https://1.1.1.1/dns-query
+    +.yunexpress.com:
+      - https://1.1.1.1/dns-query
+    +.smartsheet.com:
+      - https://1.1.1.1/dns-query
+    +.lucidchart.com:
+      - https://1.1.1.1/dns-query
+    +.excalidraw.com:
+      - https://1.1.1.1/dns-query
+    +.wetransfer.com:
+      - https://1.1.1.1/dns-query
+    +.curseforge.com:
+      - https://1.1.1.1/dns-query
+    +.skillshare.com:
+      - https://1.1.1.1/dns-query
+    +.whatismyip.com:
+      - https://1.1.1.1/dns-query
+    +.skyscanner.net:
+      - https://1.1.1.1/dns-query
+    +.freelancer.com:
+      - https://1.1.1.1/dns-query
+    +.google.com.hk:
+      - https://1.1.1.1/dns-query
+    +.google.com.tw:
+      - https://1.1.1.1/dns-query
+    +.recaptcha.net:
+      - https://1.1.1.1/dns-query
+    +.microsoft.com:
+      - https://1.1.1.1/dns-query
+    +.minecraft.net:
+      - https://1.1.1.1/dns-query
+    +.office365.com:
+      - https://1.1.1.1/dns-query
+    +.instagram.com:
+      - https://1.1.1.1/dns-query
+    +.messenger.com:
+      - https://1.1.1.1/dns-query
+    +.tiktokcdn.com:
+      - https://1.1.1.1/dns-query
+    +.ttlivecdn.com:
+      - https://1.1.1.1/dns-query
+    +.ttwstatic.com:
+      - https://1.1.1.1/dns-query
+    +.tweetdeck.com:
+      - https://1.1.1.1/dns-query
+    +.pinterest.com:
+      - https://1.1.1.1/dns-query
+    +.discord.media:
+      - https://1.1.1.1/dns-query
+    +.line-apps.com:
+      - https://1.1.1.1/dns-query
+    +.protonmail.ch:
+      - https://1.1.1.1/dns-query
+    +.protonvpn.com:
+      - https://1.1.1.1/dns-query
+    +.protonvpn.net:
+      - https://1.1.1.1/dns-query
+    +.startmail.com:
+      - https://1.1.1.1/dns-query
+    +.mailfence.com:
+      - https://1.1.1.1/dns-query
+    +.mailchimp.com:
+      - https://1.1.1.1/dns-query
+    +.bitwarden.com:
+      - https://1.1.1.1/dns-query
+    +.1password.com:
+      - https://1.1.1.1/dns-query
+    +.oaistatic.com:
+      - https://1.1.1.1/dns-query
+    +.searchgpt.com:
+      - https://1.1.1.1/dns-query
+    +.anthropic.com:
+      - https://1.1.1.1/dns-query
+    +.perplexity.ai:
+      - https://1.1.1.1/dns-query
+    +.openrouter.ai:
+      - https://1.1.1.1/dns-query
+    +.replicate.com:
+      - https://1.1.1.1/dns-query
+    +.elevenlabs.io:
+      - https://1.1.1.1/dns-query
+    +.githubapp.com:
+      - https://1.1.1.1/dns-query
+    +.bitbucket.org:
+      - https://1.1.1.1/dns-query
+    +.kubernetes.io:
+      - https://1.1.1.1/dns-query
+    +.jetbrains.com:
+      - https://1.1.1.1/dns-query
+    +.rust-lang.org:
+      - https://1.1.1.1/dns-query
+    +.amazonses.com:
+      - https://1.1.1.1/dns-query
+    +.namecheap.com:
+      - https://1.1.1.1/dns-query
+    +.spaceship.com:
+      - https://1.1.1.1/dns-query
+    +.wordpress.com:
+      - https://1.1.1.1/dns-query
+    +.wordpress.org:
+      - https://1.1.1.1/dns-query
+    +.shoplazza.com:
+      - https://1.1.1.1/dns-query
+    +.stripe.events:
+      - https://1.1.1.1/dns-query
+    +.stripe.global:
+      - https://1.1.1.1/dns-query
+    +.stripecdn.com:
+      - https://1.1.1.1/dns-query
+    +.airwallex.com:
+      - https://1.1.1.1/dns-query
+    +.pingpongx.com:
+      - https://1.1.1.1/dns-query
+    +.legalzoom.com:
+      - https://1.1.1.1/dns-query
+    +.adobesign.com:
+      - https://1.1.1.1/dns-query
+    +.royalmail.com:
+      - https://1.1.1.1/dns-query
+    +.aftership.com:
+      - https://1.1.1.1/dns-query
+    +.amplitude.com:
+      - https://1.1.1.1/dns-query
+    +.hootsuite.com:
+      - https://1.1.1.1/dns-query
+    +.nflxvideo.net:
+      - https://1.1.1.1/dns-query
+    +.peacocktv.com:
+      - https://1.1.1.1/dns-query
+    +.epicgames.com:
+      - https://1.1.1.1/dns-query
+    +.riotgames.com:
+      - https://1.1.1.1/dns-query
+    +.wikimedia.org:
+      - https://1.1.1.1/dns-query
+    +.wikipedia.org:
+      - https://1.1.1.1/dns-query
+    +.bloomberg.com:
+      - https://1.1.1.1/dns-query
+    +.test-ipv6.com:
+      - https://1.1.1.1/dns-query
+    +.deepinfra.com:
+      - https://1.1.1.1/dns-query
+    +.grammarly.com:
+      - https://1.1.1.1/dns-query
+    +.higgsfield.ai:
+      - https://1.1.1.1/dns-query
+    +.photoroom.com:
+      - https://1.1.1.1/dns-query
+    +.insomnia.rest:
+      - https://1.1.1.1/dns-query
+    +.sonarcloud.io:
+      - https://1.1.1.1/dns-query
+    +.packagist.org:
+      - https://1.1.1.1/dns-query
+    +.datadoghq.com:
+      - https://1.1.1.1/dns-query
+    +.backblaze.com:
+      - https://1.1.1.1/dns-query
+    +.cloudways.com:
+      - https://1.1.1.1/dns-query
+    +.hostinger.com:
+      - https://1.1.1.1/dns-query
+    +.rakuten.co.jp:
+      - https://1.1.1.1/dns-query
+    +.tokopedia.com:
+      - https://1.1.1.1/dns-query
+    +.robinhood.com:
+      - https://1.1.1.1/dns-query
+    +.gls-group.com:
+      - https://1.1.1.1/dns-query
+    +.shiprocket.in:
+      - https://1.1.1.1/dns-query
+    +.fullstory.com:
+      - https://1.1.1.1/dns-query
+    +.appsflyer.com:
+      - https://1.1.1.1/dns-query
+    +.freshdesk.com:
+      - https://1.1.1.1/dns-query
+    +.whimsical.com:
+      - https://1.1.1.1/dns-query
+    +.mediafire.com:
+      - https://1.1.1.1/dns-query
+    +.plus.espn.com:
+      - https://1.1.1.1/dns-query
+    +.hoyoverse.com:
+      - https://1.1.1.1/dns-query
+    +.supercell.com:
+      - https://1.1.1.1/dns-query
+    +.wargaming.net:
+      - https://1.1.1.1/dns-query
+    +.nexusmods.com:
+      - https://1.1.1.1/dns-query
+    +.economist.com:
+      - https://1.1.1.1/dns-query
+    +.aljazeera.com:
+      - https://1.1.1.1/dns-query
+    +.speedtest.net:
+      - https://1.1.1.1/dns-query
+    +.foodpanda.com:
+      - https://1.1.1.1/dns-query
+    +.instacart.com:
+      - https://1.1.1.1/dns-query
+    +.glassdoor.com:
+      - https://1.1.1.1/dns-query
+    +.wellfound.com:
+      - https://1.1.1.1/dns-query
+    +.google.co.jp:
+      - https://1.1.1.1/dns-query
+    +.google.co.uk:
+      - https://1.1.1.1/dns-query
+    +.mzstatic.com:
+      - https://1.1.1.1/dns-query
+    +.onedrive.com:
+      - https://1.1.1.1/dns-query
+    +.facebook.com:
+      - https://1.1.1.1/dns-query
+    +.whatsapp.com:
+      - https://1.1.1.1/dns-query
+    +.whatsapp.net:
+      - https://1.1.1.1/dns-query
+    +.ttcdn-us.com:
+      - https://1.1.1.1/dns-query
+    +.amazon.co.jp:
+      - https://1.1.1.1/dns-query
+    +.amazon.co.uk:
+      - https://1.1.1.1/dns-query
+    +.snapchat.com:
+      - https://1.1.1.1/dns-query
+    +.linkedin.com:
+      - https://1.1.1.1/dns-query
+    +.tdesktop.com:
+      - https://1.1.1.1/dns-query
+    +.telegram.dog:
+      - https://1.1.1.1/dns-query
+    +.telegram.org:
+      - https://1.1.1.1/dns-query
+    +.signal.group:
+      - https://1.1.1.1/dns-query
+    +.zohoapis.com:
+      - https://1.1.1.1/dns-query
+    +.zohomail.com:
+      - https://1.1.1.1/dns-query
+    +.yastatic.net:
+      - https://1.1.1.1/dns-query
+    +.tutanota.com:
+      - https://1.1.1.1/dns-query
+    +.fastmail.com:
+      - https://1.1.1.1/dns-query
+    +.hushmail.com:
+      - https://1.1.1.1/dns-query
+    +.anonaddy.com:
+      - https://1.1.1.1/dns-query
+    +.improvmx.com:
+      - https://1.1.1.1/dns-query
+    +.hcaptcha.com:
+      - https://1.1.1.1/dns-query
+    +.1password.eu:
+      - https://1.1.1.1/dns-query
+    +.canokeys.org:
+      - https://1.1.1.1/dns-query
+    +.skinny.co.nz:
+      - https://1.1.1.1/dns-query
+    +.three.com.hk:
+      - https://1.1.1.1/dns-query
+    +.t-mobile.com:
+      - https://1.1.1.1/dns-query
+    +.usmobile.com:
+      - https://1.1.1.1/dns-query
+    +.getnomad.app:
+      - https://1.1.1.1/dns-query
+    +.sendgrid.com:
+      - https://1.1.1.1/dns-query
+    +.sendgrid.net:
+      - https://1.1.1.1/dns-query
+    +.windsurf.com:
+      - https://1.1.1.1/dns-query
+    +.stability.ai:
+      - https://1.1.1.1/dns-query
+    +.runwayml.com:
+      - https://1.1.1.1/dns-query
+    +.anaconda.com:
+      - https://1.1.1.1/dns-query
+    +.anaconda.org:
+      - https://1.1.1.1/dns-query
+    +.supabase.com:
+      - https://1.1.1.1/dns-query
+    +.namesilo.com:
+      - https://1.1.1.1/dns-query
+    +.shopline.com:
+      - https://1.1.1.1/dns-query
+    +.printful.com:
+      - https://1.1.1.1/dns-query
+    +.printify.com:
+      - https://1.1.1.1/dns-query
+    +.payoneer.com:
+      - https://1.1.1.1/dns-query
+    +.checkout.com:
+      - https://1.1.1.1/dns-query
+    +.firstbase.io:
+      - https://1.1.1.1/dns-query
+    +.docusign.com:
+      - https://1.1.1.1/dns-query
+    +.docusign.net:
+      - https://1.1.1.1/dns-query
+    +.goshippo.com:
+      - https://1.1.1.1/dns-query
+    +.easyship.com:
+      - https://1.1.1.1/dns-query
+    +.flexport.com:
+      - https://1.1.1.1/dns-query
+    +.mixpanel.com:
+      - https://1.1.1.1/dns-query
+    +.intercom.com:
+      - https://1.1.1.1/dns-query
+    +.airtable.com:
+      - https://1.1.1.1/dns-query
+    +.evernote.com:
+      - https://1.1.1.1/dns-query
+    +.fortnite.com:
+      - https://1.1.1.1/dns-query
+    +.blizzard.com:
+      - https://1.1.1.1/dns-query
+    +.nintendo.com:
+      - https://1.1.1.1/dns-query
+    +.coursera.org:
+      - https://1.1.1.1/dns-query
+    +.substack.com:
+      - https://1.1.1.1/dns-query
+    +.fireworks.ai:
+      - https://1.1.1.1/dns-query
+    +.descript.com:
+      - https://1.1.1.1/dns-query
+    +.synthesia.io:
+      - https://1.1.1.1/dns-query
+    +.character.ai:
+      - https://1.1.1.1/dns-query
+    +.nextdoor.com:
+      - https://1.1.1.1/dns-query
+    +.dashlane.com:
+      - https://1.1.1.1/dns-query
+    +.nordpass.com:
+      - https://1.1.1.1/dns-query
+    +.giffgaff.com:
+      - https://1.1.1.1/dns-query
+    +.roamless.com:
+      - https://1.1.1.1/dns-query
+    +.hashnode.com:
+      - https://1.1.1.1/dns-query
+    +.circleci.com:
+      - https://1.1.1.1/dns-query
+    +.rubygems.org:
+      - https://1.1.1.1/dns-query
+    +.scaleway.com:
+      - https://1.1.1.1/dns-query
+    +.bluehost.com:
+      - https://1.1.1.1/dns-query
+    +.shipmonk.com:
+      - https://1.1.1.1/dns-query
+    +.squareup.com:
+      - https://1.1.1.1/dns-query
+    +.afterpay.com:
+      - https://1.1.1.1/dns-query
+    +.zellepay.com:
+      - https://1.1.1.1/dns-query
+    +.fidelity.com:
+      - https://1.1.1.1/dns-query
+    +.coinbase.com:
+      - https://1.1.1.1/dns-query
+    +.rippling.com:
+      - https://1.1.1.1/dns-query
+    +.bamboohr.com:
+      - https://1.1.1.1/dns-query
+    +.nzpost.co.nz:
+      - https://1.1.1.1/dns-query
+    +.shiphero.com:
+      - https://1.1.1.1/dns-query
+    +.matomo.cloud:
+      - https://1.1.1.1/dns-query
+    +.calendly.com:
+      - https://1.1.1.1/dns-query
+    +.ticktick.com:
+      - https://1.1.1.1/dns-query
+    +.basecamp.com:
+      - https://1.1.1.1/dns-query
+    +.typeform.com:
+      - https://1.1.1.1/dns-query
+    +.modrinth.com:
+      - https://1.1.1.1/dns-query
+    +.duolingo.com:
+      - https://1.1.1.1/dns-query
+    +.ubereats.com:
+      - https://1.1.1.1/dns-query
+    +.doordash.com:
+      - https://1.1.1.1/dns-query
+    +.gstatic.com:
+      - https://1.1.1.1/dns-query
+    +.youtube.com:
+      - https://1.1.1.1/dns-query
+    +.hotmail.com:
+      - https://1.1.1.1/dns-query
+    +.outlook.com:
+      - https://1.1.1.1/dns-query
+    +.threads.com:
+      - https://1.1.1.1/dns-query
+    +.threads.net:
+      - https://1.1.1.1/dns-query
+    +.tiktokd.net:
+      - https://1.1.1.1/dns-query
+    +.tiktokd.org:
+      - https://1.1.1.1/dns-query
+    +.tiktokv.com:
+      - https://1.1.1.1/dns-query
+    +.audible.com:
+      - https://1.1.1.1/dns-query
+    +.twitter.com:
+      - https://1.1.1.1/dns-query
+    +.bitmoji.com:
+      - https://1.1.1.1/dns-query
+    +.bsky.social:
+      - https://1.1.1.1/dns-query
+    +.telegram.me:
+      - https://1.1.1.1/dns-query
+    +.discord.com:
+      - https://1.1.1.1/dns-query
+    +.discord.dev:
+      - https://1.1.1.1/dns-query
+    +.signal.link:
+      - https://1.1.1.1/dns-query
+    +.signal.tube:
+      - https://1.1.1.1/dns-query
+    +.zoho.com.au:
+      - https://1.1.1.1/dns-query
+    +.zohocdn.com:
+      - https://1.1.1.1/dns-query
+    +.tutanota.de:
+      - https://1.1.1.1/dns-query
+    +.mailbox.org:
+      - https://1.1.1.1/dns-query
+    +.disroot.org:
+      - https://1.1.1.1/dns-query
+    +.titan.email:
+      - https://1.1.1.1/dns-query
+    +.mxroute.com:
+      - https://1.1.1.1/dns-query
+    +.mailgun.com:
+      - https://1.1.1.1/dns-query
+    +.klaviyo.com:
+      - https://1.1.1.1/dns-query
+    +.spark.co.nz:
+      - https://1.1.1.1/dns-query
+    +.verizon.com:
+      - https://1.1.1.1/dns-query
+    +.chatgpt.com:
+      - https://1.1.1.1/dns-query
+    +.claude.site:
+      - https://1.1.1.1/dns-query
+    +.together.ai:
+      - https://1.1.1.1/dns-query
+    +.lmstudio.ai:
+      - https://1.1.1.1/dns-query
+    +.github.blog:
+      - https://1.1.1.1/dns-query
+    +.yarnpkg.com:
+      - https://1.1.1.1/dns-query
+    +.hetzner.com:
+      - https://1.1.1.1/dns-query
+    +.railway.app:
+      - https://1.1.1.1/dns-query
+    +.railway.com:
+      - https://1.1.1.1/dns-query
+    +.mongodb.com:
+      - https://1.1.1.1/dns-query
+    +.netlify.com:
+      - https://1.1.1.1/dns-query
+    +.godaddy.com:
+      - https://1.1.1.1/dns-query
+    +.dynadot.com:
+      - https://1.1.1.1/dns-query
+    +.porkbun.com:
+      - https://1.1.1.1/dns-query
+    +.zerossl.com:
+      - https://1.1.1.1/dns-query
+    +.webflow.com:
+      - https://1.1.1.1/dns-query
+    +.shopify.com:
+      - https://1.1.1.1/dns-query
+    +.shopify.dev:
+      - https://1.1.1.1/dns-query
+    +.walmart.com:
+      - https://1.1.1.1/dns-query
+    +.alibaba.com:
+      - https://1.1.1.1/dns-query
+    +.gumroad.com:
+      - https://1.1.1.1/dns-query
+    +.patreon.com:
+      - https://1.1.1.1/dns-query
+    +.revolut.com:
+      - https://1.1.1.1/dns-query
+    +.mercury.com:
+      - https://1.1.1.1/dns-query
+    +.relayfi.com:
+      - https://1.1.1.1/dns-query
+    +.17track.net:
+      - https://1.1.1.1/dns-query
+    +.shipbob.com:
+      - https://1.1.1.1/dns-query
+    +.semrush.com:
+      - https://1.1.1.1/dns-query
+    +.hubspot.com:
+      - https://1.1.1.1/dns-query
+    +.zendesk.com:
+      - https://1.1.1.1/dns-query
+    +.clickup.com:
+      - https://1.1.1.1/dns-query
+    +.obsidian.md:
+      - https://1.1.1.1/dns-query
+    +.dropbox.com:
+      - https://1.1.1.1/dns-query
+    +.netflix.com:
+      - https://1.1.1.1/dns-query
+    +.netflix.net:
+      - https://1.1.1.1/dns-query
+    +.nflxext.com:
+      - https://1.1.1.1/dns-query
+    +.nflximg.com:
+      - https://1.1.1.1/dns-query
+    +.nflximg.net:
+      - https://1.1.1.1/dns-query
+    +.spotify.com:
+      - https://1.1.1.1/dns-query
+    +.ubisoft.com:
+      - https://1.1.1.1/dns-query
+    +.reuters.com:
+      - https://1.1.1.1/dns-query
+    +.nytimes.com:
+      - https://1.1.1.1/dns-query
+    +.archive.org:
+      - https://1.1.1.1/dns-query
+    +.cerebras.ai:
+      - https://1.1.1.1/dns-query
+    +.opencode.ai:
+      - https://1.1.1.1/dns-query
+    +.genspark.ai:
+      - https://1.1.1.1/dns-query
+    +.lovable.dev:
+      - https://1.1.1.1/dns-query
+    +.lumalabs.ai:
+      - https://1.1.1.1/dns-query
+    +.freepik.com:
+      - https://1.1.1.1/dns-query
+    +.leonardo.ai:
+      - https://1.1.1.1/dns-query
+    +.ideogram.ai:
+      - https://1.1.1.1/dns-query
+    +.mailjet.com:
+      - https://1.1.1.1/dns-query
+    +.mailtrap.io:
+      - https://1.1.1.1/dns-query
+    +.beehiiv.com:
+      - https://1.1.1.1/dns-query
+    +.visible.com:
+      - https://1.1.1.1/dns-query
+    +.2degrees.nz:
+      - https://1.1.1.1/dns-query
+    +.holafly.com:
+      - https://1.1.1.1/dns-query
+    +.postman.com:
+      - https://1.1.1.1/dns-query
+    +.flathub.org:
+      - https://1.1.1.1/dns-query
+    +.upstash.com:
+      - https://1.1.1.1/dns-query
+    +.grafana.com:
+      - https://1.1.1.1/dns-query
+    +.coupang.com:
+      - https://1.1.1.1/dns-query
+    +.bestbuy.com:
+      - https://1.1.1.1/dns-query
+    +.wayfair.com:
+      - https://1.1.1.1/dns-query
+    +.zalando.com:
+      - https://1.1.1.1/dns-query
+    +.whatnot.com:
+      - https://1.1.1.1/dns-query
+    +.binance.com:
+      - https://1.1.1.1/dns-query
+    +.workday.com:
+      - https://1.1.1.1/dns-query
+    +.gorgias.com:
+      - https://1.1.1.1/dns-query
+    +.todoist.com:
+      - https://1.1.1.1/dns-query
+    +.stan.com.au:
+      - https://1.1.1.1/dns-query
+    +.bilibili.tv:
+      - https://1.1.1.1/dns-query
+    +.pandora.com:
+      - https://1.1.1.1/dns-query
+    +.quizlet.com:
+      - https://1.1.1.1/dns-query
+    +.booking.com:
+      - https://1.1.1.1/dns-query
+    +.expedia.com:
+      - https://1.1.1.1/dns-query
+    +.google.com:
+      - https://1.1.1.1/dns-query
+    +.google.dev:
+      - https://1.1.1.1/dns-query
+    +.icloud.com:
+      - https://1.1.1.1/dns-query
+    +.office.com:
+      - https://1.1.1.1/dns-query
+    +.office.net:
+      - https://1.1.1.1/dns-query
+    +.oculus.com:
+      - https://1.1.1.1/dns-query
+    +.muscdn.com:
+      - https://1.1.1.1/dns-query
+    +.musical.ly:
+      - https://1.1.1.1/dns-query
+    +.tiktok.com:
+      - https://1.1.1.1/dns-query
+    +.tiktokv.eu:
+      - https://1.1.1.1/dns-query
+    +.tiktokv.us:
+      - https://1.1.1.1/dns-query
+    +.tiktokw.eu:
+      - https://1.1.1.1/dns-query
+    +.tiktokw.us:
+      - https://1.1.1.1/dns-query
+    +.amazon.com:
+      - https://1.1.1.1/dns-query
+    +.kindle.com:
+      - https://1.1.1.1/dns-query
+    +.sc-cdn.net:
+      - https://1.1.1.1/dns-query
+    +.tumblr.com:
+      - https://1.1.1.1/dns-query
+    +.capcut.com:
+      - https://1.1.1.1/dns-query
+    +.reddit.com:
+      - https://1.1.1.1/dns-query
+    +.pinimg.com:
+      - https://1.1.1.1/dns-query
+    +.telegra.ph:
+      - https://1.1.1.1/dns-query
+    +.telesco.pe:
+      - https://1.1.1.1/dns-query
+    +.discord.gg:
+      - https://1.1.1.1/dns-query
+    +.signal.art:
+      - https://1.1.1.1/dns-query
+    +.signal.org:
+      - https://1.1.1.1/dns-query
+    +.yandex.com:
+      - https://1.1.1.1/dns-query
+    +.runbox.com:
+      - https://1.1.1.1/dns-query
+    +.rambler.ru:
+      - https://1.1.1.1/dns-query
+    +.migadu.com:
+      - https://1.1.1.1/dns-query
+    +.resend.com:
+      - https://1.1.1.1/dns-query
+    +.yubico.com:
+      - https://1.1.1.1/dns-query
+    +.token2.com:
+      - https://1.1.1.1/dns-query
+    +.airalo.com:
+      - https://1.1.1.1/dns-query
+    +.telnyx.com:
+      - https://1.1.1.1/dns-query
+    +.twilio.com:
+      - https://1.1.1.1/dns-query
+    +.openai.com:
+      - https://1.1.1.1/dns-query
+    +.claude.app:
+      - https://1.1.1.1/dns-query
+    +.claude.com:
+      - https://1.1.1.1/dns-query
+    +.claude.dev:
+      - https://1.1.1.1/dns-query
+    +.claude.new:
+      - https://1.1.1.1/dns-query
+    +.cursor.com:
+      - https://1.1.1.1/dns-query
+    +.ollama.com:
+      - https://1.1.1.1/dns-query
+    +.zapier.com:
+      - https://1.1.1.1/dns-query
+    +.github.com:
+      - https://1.1.1.1/dns-query
+    +.github.dev:
+      - https://1.1.1.1/dns-query
+    +.gitlab.com:
+      - https://1.1.1.1/dns-query
+    +.nodejs.org:
+      - https://1.1.1.1/dns-query
+    +.golang.org:
+      - https://1.1.1.1/dns-query
+    +.gradle.org:
+      - https://1.1.1.1/dns-query
+    +.docker.com:
+      - https://1.1.1.1/dns-query
+    +.linode.com:
+      - https://1.1.1.1/dns-query
+    +.render.com:
+      - https://1.1.1.1/dns-query
+    +.vercel.com:
+      - https://1.1.1.1/dns-query
+    +.framer.com:
+      - https://1.1.1.1/dns-query
+    +.shopee.com:
+      - https://1.1.1.1/dns-query
+    +.lazada.com:
+      - https://1.1.1.1/dns-query
+    +.spocket.co:
+      - https://1.1.1.1/dns-query
+    +.paypal.com:
+      - https://1.1.1.1/dns-query
+    +.stripe.com:
+      - https://1.1.1.1/dns-query
+    +.paddle.com:
+      - https://1.1.1.1/dns-query
+    +.ahrefs.com:
+      - https://1.1.1.1/dns-query
+    +.crisp.chat:
+      - https://1.1.1.1/dns-query
+    +.buffer.com:
+      - https://1.1.1.1/dns-query
+    +.notion.com:
+      - https://1.1.1.1/dns-query
+    +.trello.com:
+      - https://1.1.1.1/dns-query
+    +.monday.com:
+      - https://1.1.1.1/dns-query
+    +.linear.app:
+      - https://1.1.1.1/dns-query
+    +.pcloud.com:
+      - https://1.1.1.1/dns-query
+    +.nflxso.net:
+      - https://1.1.1.1/dns-query
+    +.dssott.com:
+      - https://1.1.1.1/dns-query
+    +.hbomax.com:
+      - https://1.1.1.1/dns-query
+    +.deezer.com:
+      - https://1.1.1.1/dns-query
+    +.sndcdn.com:
+      - https://1.1.1.1/dns-query
+    +.battle.net:
+      - https://1.1.1.1/dns-query
+    +.roblox.com:
+      - https://1.1.1.1/dns-query
+    +.medium.com:
+      - https://1.1.1.1/dns-query
+    +.mistral.ai:
+      - https://1.1.1.1/dns-query
+    +.cohere.com:
+      - https://1.1.1.1/dns-query
+    +.granola.ai:
+      - https://1.1.1.1/dns-query
+    +.replit.com:
+      - https://1.1.1.1/dns-query
+    +.base44.com:
+      - https://1.1.1.1/dns-query
+    +.heygen.com:
+      - https://1.1.1.1/dns-query
+    +.threema.ch:
+      - https://1.1.1.1/dns-query
+    +.element.io:
+      - https://1.1.1.1/dns-query
+    +.tinder.com:
+      - https://1.1.1.1/dns-query
+    +.bumble.com:
+      - https://1.1.1.1/dns-query
+    +.weverse.io:
+      - https://1.1.1.1/dns-query
+    +.stytch.com:
+      - https://1.1.1.1/dns-query
+    +.workos.com:
+      - https://1.1.1.1/dns-query
+    +.alosim.com:
+      - https://1.1.1.1/dns-query
+    +.firsty.app:
+      - https://1.1.1.1/dns-query
+    +.vonage.com:
+      - https://1.1.1.1/dns-query
+    +.codepen.io:
+      - https://1.1.1.1/dns-query
+    +.heroku.com:
+      - https://1.1.1.1/dns-query
+    +.elastic.co:
+      - https://1.1.1.1/dns-query
+    +.wasabi.com:
+      - https://1.1.1.1/dns-query
+    +.fastly.com:
+      - https://1.1.1.1/dns-query
+    +.akamai.com:
+      - https://1.1.1.1/dns-query
+    +.beacons.ai:
+      - https://1.1.1.1/dns-query
+    +.target.com:
+      - https://1.1.1.1/dns-query
+    +.costco.com:
+      - https://1.1.1.1/dns-query
+    +.newegg.com:
+      - https://1.1.1.1/dns-query
+    +.vinted.com:
+      - https://1.1.1.1/dns-query
+    +.klarna.com:
+      - https://1.1.1.1/dns-query
+    +.schwab.com:
+      - https://1.1.1.1/dns-query
+    +.webull.com:
+      - https://1.1.1.1/dns-query
+    +.kraken.com:
+      - https://1.1.1.1/dns-query
+    +.remote.com:
+      - https://1.1.1.1/dns-query
+    +.clerky.com:
+      - https://1.1.1.1/dns-query
+    +.aramex.com:
+      - https://1.1.1.1/dns-query
+    +.hotjar.com:
+      - https://1.1.1.1/dns-query
+    +.adjust.com:
+      - https://1.1.1.1/dns-query
+    +.tubitv.com:
+      - https://1.1.1.1/dns-query
+    +.tvnz.co.nz:
+      - https://1.1.1.1/dns-query
+    +.capcom.com:
+      - https://1.1.1.1/dns-query
+    +.apnews.com:
+      - https://1.1.1.1/dns-query
+    +.ipwhois.io:
+      - https://1.1.1.1/dns-query
+    +.ipleak.net:
+      - https://1.1.1.1/dns-query
+    +.airbnb.com:
+      - https://1.1.1.1/dns-query
+    +.hotels.com:
+      - https://1.1.1.1/dns-query
+    +.upwork.com:
+      - https://1.1.1.1/dns-query
+    +.fiverr.com:
+      - https://1.1.1.1/dns-query
+    +.toptal.com:
+      - https://1.1.1.1/dns-query
+    +.indeed.com:
+      - https://1.1.1.1/dns-query
+    +.ggpht.com:
+      - https://1.1.1.1/dns-query
+    +.gmail.com:
+      - https://1.1.1.1/dns-query
+    +.google.ai:
+      - https://1.1.1.1/dns-query
+    +.ytimg.com:
+      - https://1.1.1.1/dns-query
+    +.apple.com:
+      - https://1.1.1.1/dns-query
+    +.nuget.org:
+      - https://1.1.1.1/dns-query
+    +.fbcdn.net:
+      - https://1.1.1.1/dns-query
+    +.fbsbx.com:
+      - https://1.1.1.1/dns-query
+    +.igcdn.com:
+      - https://1.1.1.1/dns-query
+    +.twimg.com:
+      - https://1.1.1.1/dns-query
+    +.twvid.com:
+      - https://1.1.1.1/dns-query
+    +.quora.com:
+      - https://1.1.1.1/dns-query
+    +.licdn.com:
+      - https://1.1.1.1/dns-query
+    +.kakao.com:
+      - https://1.1.1.1/dns-query
+    +.viber.com:
+      - https://1.1.1.1/dns-query
+    +.signal.me:
+      - https://1.1.1.1/dns-query
+    +.proton.ch:
+      - https://1.1.1.1/dns-query
+    +.proton.me:
+      - https://1.1.1.1/dns-query
+    +.yandex.ru:
+      - https://1.1.1.1/dns-query
+    +.yahoo.com:
+      - https://1.1.1.1/dns-query
+    +.posteo.de:
+      - https://1.1.1.1/dns-query
+    +.naver.com:
+      - https://1.1.1.1/dns-query
+    +.brevo.com:
+      - https://1.1.1.1/dns-query
+    +.auth0.com:
+      - https://1.1.1.1/dns-query
+    +.clerk.com:
+      - https://1.1.1.1/dns-query
+    +.tello.com:
+      - https://1.1.1.1/dns-query
+    +.hkcsl.com:
+      - https://1.1.1.1/dns-query
+    +.saily.com:
+      - https://1.1.1.1/dns-query
+    +.ubigi.com:
+      - https://1.1.1.1/dns-query
+    +.9esim.com:
+      - https://1.1.1.1/dns-query
+    +.claude.ai:
+      - https://1.1.1.1/dns-query
+    +.cursor.sh:
+      - https://1.1.1.1/dns-query
+    +.npmjs.com:
+      - https://1.1.1.1/dns-query
+    +.npmjs.org:
+      - https://1.1.1.1/dns-query
+    +.deno.land:
+      - https://1.1.1.1/dns-query
+    +.maven.org:
+      - https://1.1.1.1/dns-query
+    +.crates.io:
+      - https://1.1.1.1/dns-query
+    +.docker.io:
+      - https://1.1.1.1/dns-query
+    +.vultr.com:
+      - https://1.1.1.1/dns-query
+    +.neon.tech:
+      - https://1.1.1.1/dns-query
+    +.icann.org:
+      - https://1.1.1.1/dns-query
+    +.shein.com:
+      - https://1.1.1.1/dns-query
+    +.dsers.com:
+      - https://1.1.1.1/dns-query
+    +.adyen.com:
+      - https://1.1.1.1/dns-query
+    +.doola.com:
+      - https://1.1.1.1/dns-query
+    +.bizee.com:
+      - https://1.1.1.1/dns-query
+    +.adobe.com:
+      - https://1.1.1.1/dns-query
+    +.fedex.com:
+      - https://1.1.1.1/dns-query
+    +.notion.so:
+      - https://1.1.1.1/dns-query
+    +.slack.com:
+      - https://1.1.1.1/dns-query
+    +.figma.com:
+      - https://1.1.1.1/dns-query
+    +.canva.com:
+      - https://1.1.1.1/dns-query
+    +.asana.com:
+      - https://1.1.1.1/dns-query
+    +.tidal.com:
+      - https://1.1.1.1/dns-query
+    +.vimeo.com:
+      - https://1.1.1.1/dns-query
+    +.ttvnw.net:
+      - https://1.1.1.1/dns-query
+    +.twitch.tv:
+      - https://1.1.1.1/dns-query
+    +.bbc.co.uk:
+      - https://1.1.1.1/dns-query
+    +.udemy.com:
+      - https://1.1.1.1/dns-query
+    +.arxiv.org:
+      - https://1.1.1.1/dns-query
+    +.ipify.org:
+      - https://1.1.1.1/dns-query
+    +.modal.com:
+      - https://1.1.1.1/dns-query
+    +.gamma.app:
+      - https://1.1.1.1/dns-query
+    +.deepl.com:
+      - https://1.1.1.1/dns-query
+    +.pixiv.net:
+      - https://1.1.1.1/dns-query
+    +.enpass.io:
+      - https://1.1.1.1/dns-query
+    +.sinch.com:
+      - https://1.1.1.1/dns-query
+    +.sentry.io:
+      - https://1.1.1.1/dns-query
+    +.runpod.io:
+      - https://1.1.1.1/dns-query
+    +.lambda.ai:
+      - https://1.1.1.1/dns-query
+    +.gandi.net:
+      - https://1.1.1.1/dns-query
+    +.hover.com:
+      - https://1.1.1.1/dns-query
+    +.linktr.ee:
+      - https://1.1.1.1/dns-query
+    +.iherb.com:
+      - https://1.1.1.1/dns-query
+    +.depop.com:
+      - https://1.1.1.1/dns-query
+    +.faire.com:
+      - https://1.1.1.1/dns-query
+    +.ko-fi.com:
+      - https://1.1.1.1/dns-query
+    +.venmo.com:
+      - https://1.1.1.1/dns-query
+    +.monzo.com:
+      - https://1.1.1.1/dns-query
+    +.chime.com:
+      - https://1.1.1.1/dns-query
+    +.gusto.com:
+      - https://1.1.1.1/dns-query
+    +.branch.io:
+      - https://1.1.1.1/dns-query
+    +.front.com:
+      - https://1.1.1.1/dns-query
+    +.later.com:
+      - https://1.1.1.1/dns-query
+    +.tving.com:
+      - https://1.1.1.1/dns-query
+    +.qobuz.com:
+      - https://1.1.1.1/dns-query
+    +.jstor.org:
+      - https://1.1.1.1/dns-query
+    +.ipinfo.io:
+      - https://1.1.1.1/dns-query
+    +.agoda.com:
+      - https://1.1.1.1/dns-query
+    +.kayak.com:
+      - https://1.1.1.1/dns-query
+    +.klook.com:
+      - https://1.1.1.1/dns-query
+    +.youtu.be:
+      - https://1.1.1.1/dns-query
+    +.bing.com:
+      - https://1.1.1.1/dns-query
+    +.live.com:
+      - https://1.1.1.1/dns-query
+    +.xbox.com:
+      - https://1.1.1.1/dns-query
+    +.igtv.com:
+      - https://1.1.1.1/dns-query
+    +.meta.com:
+      - https://1.1.1.1/dns-query
+    +.snap.com:
+      - https://1.1.1.1/dns-query
+    +.bsky.app:
+      - https://1.1.1.1/dns-query
+    +.zoom.com:
+      - https://1.1.1.1/dns-query
+    +.zoho.com:
+      - https://1.1.1.1/dns-query
+    +.tuta.com:
+      - https://1.1.1.1/dns-query
+    +.yimg.com:
+      - https://1.1.1.1/dns-query
+    +.mail.com:
+      - https://1.1.1.1/dns-query
+    +.daum.net:
+      - https://1.1.1.1/dns-query
+    +.duck.com:
+      - https://1.1.1.1/dns-query
+    +.okta.com:
+      - https://1.1.1.1/dns-query
+    +.2fas.com:
+      - https://1.1.1.1/dns-query
+    +.chat.com:
+      - https://1.1.1.1/dns-query
+    +.sora.com:
+      - https://1.1.1.1/dns-query
+    +.grok.com:
+      - https://1.1.1.1/dns-query
+    +.groq.com:
+      - https://1.1.1.1/dns-query
+    +.suno.com:
+      - https://1.1.1.1/dns-query
+    +.make.com:
+      - https://1.1.1.1/dns-query
+    +.deno.com:
+      - https://1.1.1.1/dns-query
+    +.pypi.org:
+      - https://1.1.1.1/dns-query
+    +.shop.app:
+      - https://1.1.1.1/dns-query
+    +.ebay.com:
+      - https://1.1.1.1/dns-query
+    +.etsy.com:
+      - https://1.1.1.1/dns-query
+    +.temu.com:
+      - https://1.1.1.1/dns-query
+    +.wise.com:
+      - https://1.1.1.1/dns-query
+    +.brex.com:
+      - https://1.1.1.1/dns-query
+    +.xero.com:
+      - https://1.1.1.1/dns-query
+    +.usps.com:
+      - https://1.1.1.1/dns-query
+    +.miro.com:
+      - https://1.1.1.1/dns-query
+    +.hulu.com:
+      - https://1.1.1.1/dns-query
+    +.kick.com:
+      - https://1.1.1.1/dns-query
+    +.manus.im:
+      - https://1.1.1.1/dns-query
+    +.otter.ai:
+      - https://1.1.1.1/dns-query
+    +.bolt.new:
+      - https://1.1.1.1/dns-query
+    +.pika.art:
+      - https://1.1.1.1/dns-query
+    +.kwai.com:
+      - https://1.1.1.1/dns-query
+    +.hinge.co:
+      - https://1.1.1.1/dns-query
+    +.ee.co.uk:
+      - https://1.1.1.1/dns-query
+    +.o2.co.uk:
+      - https://1.1.1.1/dns-query
+    +.redis.io:
+      - https://1.1.1.1/dns-query
+    +.carrd.co:
+      - https://1.1.1.1/dns-query
+    +.polar.sh:
+      - https://1.1.1.1/dns-query
+    +.cash.app:
+      - https://1.1.1.1/dns-query
+    +.deel.com:
+      - https://1.1.1.1/dns-query
+    +.evri.com:
+      - https://1.1.1.1/dns-query
+    +.sync.com:
+      - https://1.1.1.1/dns-query
+    +.dazn.com:
+      - https://1.1.1.1/dns-query
+    +.pluto.tv:
+      - https://1.1.1.1/dns-query
+    +.abema.tv:
+      - https://1.1.1.1/dns-query
+    +.unext.jp:
+      - https://1.1.1.1/dns-query
+    +.viki.com:
+      - https://1.1.1.1/dns-query
+    +.wetv.vip:
+      - https://1.1.1.1/dns-query
+    +.trip.com:
+      - https://1.1.1.1/dns-query
+    +.uber.com:
+      - https://1.1.1.1/dns-query
+    +.lyft.com:
+      - https://1.1.1.1/dns-query
+    +.grab.com:
+      - https://1.1.1.1/dns-query
+    +.1drv.ms:
+      - https://1.1.1.1/dns-query
+    +.msn.com:
+      - https://1.1.1.1/dns-query
+    +.redd.it:
+      - https://1.1.1.1/dns-query
+    +.lnkd.in:
+      - https://1.1.1.1/dns-query
+    +.line.me:
+      - https://1.1.1.1/dns-query
+    +.zoom.us:
+      - https://1.1.1.1/dns-query
+    +.zoho.eu:
+      - https://1.1.1.1/dns-query
+    +.zoho.in:
+      - https://1.1.1.1/dns-query
+    +.tuta.io:
+      - https://1.1.1.1/dns-query
+    +.aol.com:
+      - https://1.1.1.1/dns-query
+    +.gmx.com:
+      - https://1.1.1.1/dns-query
+    +.gmx.net:
+      - https://1.1.1.1/dns-query
+    +.hey.com:
+      - https://1.1.1.1/dns-query
+    +.mail.ru:
+      - https://1.1.1.1/dns-query
+    +.addy.io:
+      - https://1.1.1.1/dns-query
+    +.att.com:
+      - https://1.1.1.1/dns-query
+    +.poe.com:
+      - https://1.1.1.1/dns-query
+    +.dify.ai:
+      - https://1.1.1.1/dns-query
+    +.ghcr.io:
+      - https://1.1.1.1/dns-query
+    +.pnpm.io:
+      - https://1.1.1.1/dns-query
+    +.brew.sh:
+      - https://1.1.1.1/dns-query
+    +.zed.dev:
+      - https://1.1.1.1/dns-query
+    +.ovh.com:
+      - https://1.1.1.1/dns-query
+    +.wix.com:
+      - https://1.1.1.1/dns-query
+    +.irs.gov:
+      - https://1.1.1.1/dns-query
+    +.dhl.com:
+      - https://1.1.1.1/dns-query
+    +.ups.com:
+      - https://1.1.1.1/dns-query
+    +.box.com:
+      - https://1.1.1.1/dns-query
+    +.mega.nz:
+      - https://1.1.1.1/dns-query
+    +.max.com:
+      - https://1.1.1.1/dns-query
+    +.scdn.co:
+      - https://1.1.1.1/dns-query
+    +.plex.tv:
+      - https://1.1.1.1/dns-query
+    +.gog.com:
+      - https://1.1.1.1/dns-query
+    +.bbc.com:
+      - https://1.1.1.1/dns-query
+    +.edx.org:
+      - https://1.1.1.1/dns-query
+    +.bigo.tv:
+      - https://1.1.1.1/dns-query
+    +.zalo.me:
+      - https://1.1.1.1/dns-query
+    +.bere.al:
+      - https://1.1.1.1/dns-query
+    +.kit.com:
+      - https://1.1.1.1/dns-query
+    +.duo.com:
+      - https://1.1.1.1/dns-query
+    +.n26.com:
+      - https://1.1.1.1/dns-query
+    +.dpd.com:
+      - https://1.1.1.1/dns-query
+    +.coda.io:
+      - https://1.1.1.1/dns-query
+    +.fubo.tv:
+      - https://1.1.1.1/dns-query
+    +.viu.com:
+      - https://1.1.1.1/dns-query
+    +.itch.io:
+      - https://1.1.1.1/dns-query
+    +.cnn.com:
+      - https://1.1.1.1/dns-query
+    +.wsj.com:
+      - https://1.1.1.1/dns-query
+    +.bolt.eu:
+      - https://1.1.1.1/dns-query
+    +.goo.gl:
+      - https://1.1.1.1/dns-query
+    +.me.com:
+      - https://1.1.1.1/dns-query
+    +.fb.com:
+      - https://1.1.1.1/dns-query
+    +.tg.dev:
+      - https://1.1.1.1/dns-query
+    +.dis.gd:
+      - https://1.1.1.1/dns-query
+    +.one.nz:
+      - https://1.1.1.1/dns-query
+    +.n8n.io:
+      - https://1.1.1.1/dns-query
+    +.git.io:
+      - https://1.1.1.1/dns-query
+    +.bun.sh:
+      - https://1.1.1.1/dns-query
+    +.go.dev:
+      - https://1.1.1.1/dns-query
+    +.ea.com:
+      - https://1.1.1.1/dns-query
+    +.ft.com:
+      - https://1.1.1.1/dns-query
+    +.fal.ai:
+      - https://1.1.1.1/dns-query
+    +.imo.im:
+      - https://1.1.1.1/dns-query
+    +.dev.to:
+      - https://1.1.1.1/dns-query
+    +.fly.io:
+      - https://1.1.1.1/dns-query
+    +.iq.com:
+      - https://1.1.1.1/dns-query
+    +.2k.com:
+      - https://1.1.1.1/dns-query
+    +.fb.me:
+      - https://1.1.1.1/dns-query
+    +.ig.me:
+      - https://1.1.1.1/dns-query
+    +.wa.me:
+      - https://1.1.1.1/dns-query
+    +.x.com:
+      - https://1.1.1.1/dns-query
+    +.tx.me:
+      - https://1.1.1.1/dns-query
+    +.pm.me:
+      - https://1.1.1.1/dns-query
+    +.ya.ru:
+      - https://1.1.1.1/dns-query
+    +.hf.co:
+      - https://1.1.1.1/dns-query
+    +.g.co:
+      - https://1.1.1.1/dns-query
+    +.t.co:
+      - https://1.1.1.1/dns-query
+    +.t.me:
+      - https://1.1.1.1/dns-query
+    +.x.ai:
+      - https://1.1.1.1/dns-query
+    rule-set:nr-global:
+      - https://1.1.1.1/dns-query
     rule-set:nr-direct:
       - 223.5.5.5
       - 119.29.29.29
@@ -87,7 +1730,7 @@ rules: #!replace
   - IP-CIDR,223.5.5.5/32,DIRECT,no-resolve
   - IP-CIDR,119.29.29.29/32,DIRECT,no-resolve
   - IP-CIDR,1.1.1.1/32,🌐 主节点,no-resolve
-  - IP-CIDR,1.0.0.1/32,🌐 主节点,no-resolve
+  - IP-CIDR,1.0.0.1/32,🐟 漏网之鱼,no-resolve
   - DOMAIN,epdg.epc.mnc260.mcc310.pub.3gppnetwork.org,📞 通话 | Tello
   - DOMAIN,ss.epdg.epc.mnc260.mcc310.pub.3gppnetwork.org,📞 通话 | Tello
   - DOMAIN,ss.epdg.epc.geo.mnc260.mcc310.pub.3gppnetwork.org,📞 通话 | Tello
@@ -921,9 +2564,6 @@ rules: #!replace
   - RULE-SET,nr-direct,DIRECT
   - RULE-SET,nr-cn-ipv4,DIRECT,no-resolve
   - RULE-SET,nr-cn-ipv6,DIRECT,no-resolve
-  - PROTOCOL,STUN,🌐 主节点
-  - AND,((DST-PORT,3478),(DOMAIN-REGEX,(^|[.])(stuns?|turns?)[0-9]*[.])),🌐 主节点
-  - AND,((DST-PORT,5349),(DOMAIN-REGEX,(^|[.])(stuns?|turns?)[0-9]*[.])),🌐 主节点
   - MATCH,🐟 漏网之鱼
 proxy-groups: #!replace
   - name: 🌐 主节点
