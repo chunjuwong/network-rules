@@ -20,7 +20,7 @@
 <label id="advBox"><input id="advanced" type="checkbox"> AI、媒体、下载分组，默认跟随主出口</label>
 <label><input id="privacy" type="checkbox"> 拦截精选广告与遥测域名，可能影响营销统计</label>
 <small>关闭过滤时营销后台仍走主出口，其他请求照常匹配。原订阅可能已有拦截。</small>
-<label><input id="wifi" type="checkbox"> Wi-Fi Calling 实验项，3GPP 域名排除 Fake-IP</label>
+<label><input id="wifi" type="checkbox"> Wi-Fi Calling 实验项，仅对 Tello 和 One NZ 已列网关排除 Fake-IP</label>
 <label id="remoteBox"><input id="remote" type="checkbox"> 通过 GitHub 每日检查规则更新</label></details>
 <button id="save">下载配置</button><div id="error" role="alert"></div></section>
 <h3>安装与撤销</h3><p id="help"></p>
@@ -37,6 +37,22 @@
 <output id="comparison"></output></details></section>
 <small>本页不发送或持久保存输入。请在可信设备打开，勿分享含订阅地址的文件。请先保留原配置，再切换测试。</small><div id="links"></div></main>
 <script>
+function callingGateways() {
+  return [
+    {
+      name: "📞 通话 | Tello",
+      hosts: [
+        "epdg.epc.mnc260.mcc310.pub.3gppnetwork.org",
+        "ss.epdg.epc.mnc260.mcc310.pub.3gppnetwork.org",
+        "ss.epdg.epc.geo.mnc260.mcc310.pub.3gppnetwork.org",
+      ],
+    },
+    {
+      name: "📞 通话 | One NZ",
+      hosts: ["epdg.epc.mnc001.mcc530.pub.3gppnetwork.org"],
+    },
+  ];
+}
 function suggestGroup(doc                     )         {
   const groups = doc["proxy-groups"] ?? [],
     nodes = doc.proxies ?? [],
@@ -227,8 +243,7 @@ function generate(data         , o         ) {
             data.domestic.map((d) => ["+." + d, bootstrap.slice()]),
           ),
     });
-  if (o.wifi)
-    dns["fake-ip-filter"] = ["+.3gppnetwork.org", "+.pub.3gppnetwork.org"];
+  if (o.wifi) dns["fake-ip-filter"] = callingGateways().flatMap((g) => g.hosts);
   if (Object.keys(dns).length) extra.dns = dns;
   function apply(
     c                     ,
