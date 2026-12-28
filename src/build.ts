@@ -70,7 +70,7 @@ function put(path: string, s: string) {
       "standard-regions",
       "filtered-regions",
     ].includes(key)
-      ? key.replace(/^standard/, "managed")
+      ? key
       : "network";
     s = s.replace(
       /^name: .*$/m,
