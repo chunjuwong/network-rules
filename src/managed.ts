@@ -72,6 +72,19 @@ export function presetLabel(shared: boolean, regional: boolean) {
   return regional ? "带地区" : "";
 }
 
+// Only consult these after platform, filtering, LAN, calling and CN rules.
+// Do not guess the protocol of arbitrary UDP, QUIC, games or IPsec by port.
+function rtcFallback(stash: boolean) {
+  const label = "(^|[.])(stuns?|turns?)[0-9]*[.]";
+  return [
+    ...(stash ? ["PROTOCOL,STUN,🌐 主节点"] : []),
+    ...[3478, 5349].map(
+      (port) =>
+        "AND,((DST-PORT," + port + "),(DOMAIN-REGEX," + label + ")),🌐 主节点",
+    ),
+  ];
+}
+
 export function managed(
   data: Catalog,
   options: Options,
@@ -149,6 +162,9 @@ export function managed(
     { length: regional ? 5 : 10 },
     (_, i) => "🎯 节点 | 自定义 " + String(i + 1).padStart(2, "0"),
   );
+  if (doc.rules.at(-1) !== "MATCH,🐟 漏网之鱼")
+    throw Error("Expected the final unknown-traffic selector");
+  doc.rules.splice(-1, 0, ...rtcFallback(stash));
   const calls = callingGateways();
   const hosts = calls.flatMap((c) => c.hosts);
   const at = doc.rules.indexOf("IP-CIDR,1.0.0.1/32,🌐 主节点,no-resolve");
@@ -191,7 +207,14 @@ export function managed(
       name: "🟢 DIRECT",
       type: "select",
       proxies: ["DIRECT"],
-      ...(stash ? {} : { icon: actionBadge("DIRECT") }),
+      // A local connectivity check for this selector only. Keep the user's
+      // global proxy test endpoint and subscription health checks untouched.
+      ...(stash
+        ? {}
+        : {
+            icon: actionBadge("DIRECT"),
+            url: "https://connect.rom.miui.com/generate_204",
+          }),
     },
     {
       name: "⛔ REJECT",

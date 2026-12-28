@@ -2,7 +2,7 @@
 
 [返回安装](../README.md#安装) · [配置数据](../src/platforms.json)
 
-Beta 13 所有托管版只显示下列 50 个独立入口。下方 561 条目录保留全部候选归属，其余条目走「海外平台」。通话组与同名网站独立。
+Beta 14 所有托管版只显示下列 50 个独立入口。下方 561 条目录保留全部候选归属，其余条目走「海外平台」。通话组与同名网站独立。
 
 1Password、Adobe、Amazon、Anthropic、Apple、AWS、Bitwarden、Canva、Cloudflare、Cursor、DHL、Discord、Disney+、Docker、Dropbox、eBay、Figma、GitHub、GitLab、Google、Hugging Face、LINE、LinkedIn、Meta、Microsoft、Netflix、Notion、One NZ、OpenAI、OpenRouter、PayPal、Perplexity、Poe、Proton、Reddit、Shopify、Signal、Slack、Spotify、Steam、Stripe、Telegram、Tello、TikTok、Vercel、Wikipedia、Wise、X、xAI、Zoom
 

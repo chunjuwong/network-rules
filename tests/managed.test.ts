@@ -82,19 +82,11 @@ for (const name of ["standard", "filtered"]) {
       expect(s).toMatch(new RegExp("^" + key + ":( \\{\\})? #!replace$", "m"));
     const x = parse(s),
       y = apply(name, sample);
-    const targets = new Map(
-      y["proxy-groups"].map((g: any, i: number) => [
-        g.name,
-        x["proxy-groups"][i].name,
-      ]),
-    );
-    expect(x.rules).toEqual(
-      y.rules.map((rule: string) => {
-        const parts = rule.split(",");
-        if (targets.has(parts[2])) parts[2] = String(targets.get(parts[2]));
-        return parts.join(",");
-      }),
-    );
+    expect(x.rules).toEqual([
+      ...y.rules.slice(0, -3),
+      "PROTOCOL,STUN,🌐 主节点",
+      ...y.rules.slice(-3),
+    ]);
     expect(x["proxy-groups"][0].proxies[0]).toBe("⛔ REJECT");
     expect(x.dns["follow-rule"]).toBe(true);
     expect(y.dns["respect-rules"]).toBe(true);

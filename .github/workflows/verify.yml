@@ -46,6 +46,9 @@ jobs:
           node scripts/call-probe.mjs --egress --locked
           node scripts/call-probe.mjs --egress
           node scripts/call-probe.mjs --egress --alternate
+          node scripts/call-probe.mjs --rtc
+          node scripts/call-probe.mjs --rtc --alternate
+          node scripts/call-probe.mjs --rtc --locked
           node scripts/call-probe.mjs --locked
           node scripts/call-probe.mjs
       - name: Test channel builds
@@ -54,6 +57,7 @@ jobs:
         run: |
           pnpm build && pnpm test
           CONCORD="$RUNNER_TEMP/concord" node src/core.ts
+          CONCORD="$RUNNER_TEMP/concord" node scripts/call-probe.mjs --rtc
           cp dist/manifest.json "$RUNNER_TEMP/expected"
           pnpm build
           cmp dist/manifest.json "$RUNNER_TEMP/expected"

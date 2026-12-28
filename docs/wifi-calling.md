@@ -1,4 +1,4 @@
-# Wi-Fi Calling · 本地 Beta 13
+# Wi-Fi Calling · Beta 14
 
 托管版在「🐟 漏网之鱼」后、平台前显示「📞 通话 | Tello」和「📞 通话 | One NZ」。两个入口默认选择 ⛔ REJECT。带地区版各有 5 个自定义节点可选，其他托管版各有 10 个。增强入口保留供应商分组。离线助手的 Wi-Fi Calling 选项仅排除下表精确网关的 Fake IP。
 

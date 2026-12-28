@@ -65,7 +65,7 @@ Android 使用系统 VPN 提供路由与 DNS，不需要寻找 Windows 的严格
 
 ## Geo 资源和项目规则
 
-**Beta 13 托管版仍使用项目的国内域名与双栈网段表。** 两端都支持 GeoSite。更新客户端 Geo 库不会自动替换现有 `nr-direct`、`nr-cn-ipv4`、`nr-cn-ipv6` 规则。当前无需为导入项目额外换源，也不要自行把 `GEOSITE,cn,DIRECT` 放在平台规则之前。
+**Beta 14 托管版仍使用项目的国内域名与双栈网段表。** 两端都支持 GeoSite。更新客户端 Geo 库不会自动替换现有 `nr-direct`、`nr-cn-ipv4`、`nr-cn-ipv6` 规则。当前无需为导入项目额外换源，也不要自行把 `GEOSITE,cn,DIRECT` 放在平台规则之前。
 
 - FlClash 可在「资源 → Geo」检查或同步所用数据库。自选源时核对格式、分类名称和更新时间。[默认来源](https://github.com/concord-net/FlClash/blob/v0.9.7/lib/models/clash_config.dart#L20-L27) · [资源管理](https://github.com/concord-net/FlClash/blob/v0.9.7/lib/views/resources.dart)
 - Stash 可在添加 GEOSITE 规则时使用 GeoSite 浏览器核对分类。不同客户端或不同版本的同名集合可能覆盖不同域名。分类可选不代表它已用于 DNS 或连接分流。[规则类型](https://stash.wiki/rules/rule-types) · [iOS 更新记录](https://stash.wiki/release-notes/ios)
@@ -82,4 +82,4 @@ Android 使用系统 VPN 提供路由与 DNS，不需要寻找 Windows 的严格
 
 若改动带来异常，先恢复最后改动的客户端选项并重载。取消关联脚本或停用覆写不会自动撤销客户端设置或系统 VPN 选项。
 
-本页针对 Beta 13 标准版和过滤版，参考 FlClash 0.9.7、Stash 5.1 系列及官方文档。除标明的 Windows 对照外，平台建议依据文档和源码，仍需相应设备验收。
+本页针对 Beta 14 标准版和过滤版，参考 FlClash 0.9.7、Stash 5.1 系列及官方文档。除标明的 Windows 对照外，平台建议依据文档和源码，仍需相应设备验收。

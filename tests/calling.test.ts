@@ -125,6 +125,26 @@ for (const file of files.filter(
       expect(resolve(main, { [main]: region })).toBe("REJECT");
     }
     const rules: string[] = doc.rules;
+    // Pin both tail and target so a broad UDP / port override cannot pass
+    // merely because it also ends in the default REJECT path.
+    const rtc = [
+      ...(js ? [] : ["PROTOCOL,STUN,🌐 主节点"]),
+      ...[3478, 5349].map(
+        (port) =>
+          "AND,((DST-PORT," +
+          port +
+          "),(DOMAIN-REGEX,(^|[.])(stuns?|turns?)[0-9]*[.])),🌐 主节点",
+      ),
+    ];
+    expect(rules.slice(-1 - rtc.length)).toEqual([...rtc, "MATCH,🐟 漏网之鱼"]);
+    expect(
+      rules.filter((s) => /^(AND|PROTOCOL|NETWORK|DST-PORT),/.test(s)),
+    ).toEqual(rtc);
+    const directUrl = "https://connect.rom.miui.com/generate_204";
+    expect(
+      groups.filter((g: any) => g.url).map((g: any) => [g.name, g.url]),
+    ).toEqual(js ? [["🟢 DIRECT", directUrl]] : []);
+    expect(doc["test-url"]).toBeUndefined();
     const direct = new Set<string>([
       "local",
       "localhost",
@@ -149,7 +169,9 @@ for (const file of files.filter(
       for (const d of parse(read("rules/" + k + ".yaml")).payload)
         direct.add(d.replace(/^\+\./, ""));
     const unexpected = rules.filter((rule) => {
-      const [kind, value, target] = rule.split(",");
+      const [kind, value, simpleTarget] = rule.split(",");
+      const target =
+        kind === "AND" ? rule.slice(rule.lastIndexOf(",") + 1) : simpleTarget;
       if (kind === "MATCH")
         return value !== "🐟 漏网之鱼" || resolve(value) !== "REJECT";
       if (target === "DIRECT") return !direct.has(value);

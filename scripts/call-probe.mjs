@@ -89,8 +89,11 @@ await once(tmp, "listening");
 const port = tmp.address().port;
 await new Promise((ok) => tmp.close(ok));
 
+const rtc = process.argv.includes("--rtc");
 const script = fs.readFileSync(
-  "dist/flclash/Network Rules · 过滤版带策略和地区.js",
+  rtc
+    ? "dist/flclash/Network Rules · 标准版带地区.js"
+    : "dist/flclash/Network Rules · 过滤版带策略和地区.js",
   "utf8",
 );
 const doc = runInNewContext(
@@ -98,7 +101,7 @@ const doc = runInNewContext(
   { input: mocks },
   { timeout: 2000 },
 );
-const egress = process.argv.includes("--egress");
+const egress = rtc || process.argv.includes("--egress");
 const locked = process.argv.includes("--locked");
 const chosen = process.argv.includes("--alternate") ? "RELAY" : "FALLBACK";
 const groups = doc["proxy-groups"];
@@ -188,21 +191,63 @@ const cfg = {
 };
 const domains = ["api.openai.com", "api.ipify.org", "probe.invalid"];
 if (egress) {
-  // Use the built, self-contained managed policy. No remote rule loads.
-  assert(!doc["rule-providers"], "Run with an offline build");
+  // Exercise the published rule-set format without contacting remote servers.
+  if (doc["rule-providers"]) {
+    cfg["rule-providers"] = {};
+    for (const [key, entry] of Object.entries(doc["rule-providers"])) {
+      const name = path.posix.basename(new URL(entry.url).pathname);
+      assert(/^(direct|global|filter|ipv4|ipv6)\.yaml$/.test(name));
+      fs.copyFileSync(path.join("dist", "rules", name), path.join(dir, name));
+      cfg["rule-providers"][key] = {
+        type: "file",
+        behavior: entry.behavior,
+        path: "./" + name,
+      };
+    }
+  }
   cfg.rules = doc.rules.map((r) =>
     r.includes("127.0.0.0/8") ? r : r.replace(/,DIRECT(?=,|$)/, ",NATIVE"),
   );
   cfg.dns = {
     ...doc.dns,
-    // SOCKS UDP requires a resolved address. Supply test-only answers for the three payload names.
+    // An earlier rule-set policy can take precedence over a later exact name.
+    // Use the local upstream for the whole domestic set, even on remote builds.
     "nameserver-policy": {
-      ...doc.dns["nameserver-policy"],
+      ...Object.fromEntries(
+        Object.keys(doc.dns["nameserver-policy"]).map((key) => [key, [local]]),
+      ),
       ...Object.fromEntries(domains.map((h) => [h, [local]])),
     },
     listen: cfg.dns.listen,
     "fake-ip-filter": [...doc.dns["fake-ip-filter"], "+.example.org"],
   };
+}
+// Give the final MATCH a different mock transport from the primary selection.
+// The synthetic DNS answers only enable SOCKS UDP. They do not select an exit.
+const otherExit = chosen === "RELAY" ? "FALLBACK" : "RELAY";
+const rtcCases = [
+  ["stun.l.google.com", 19302, chosen],
+  ["stun.voip.blackberry.com", 3478, chosen],
+  ["global.stun.twilio.com", 3478, chosen],
+  ["stun.cloudflare.com", 3478, chosen],
+  ["stun2.example.invalid", 3478, chosen],
+  ["eu.turn.example.invalid", 5349, chosen],
+  ["stun2.example.invalid", 443, otherExit],
+  ["game.example.invalid", 3478, otherExit],
+  ["return.example.invalid", 5349, otherExit],
+  ["192.0.2.78", 3478, otherExit],
+  ["game.example.invalid", 500, otherExit],
+  ["game.example.invalid", 4500, otherExit],
+  ["stun.qq.com", 3478, "NATIVE"],
+];
+if (rtc) {
+  if (!locked) {
+    group("🎯 节点 | 自定义 02").proxies = [otherExit];
+    group("🐟 漏网之鱼").proxies = ["🎯 节点 | 自定义 02"];
+  }
+  for (const [h, , expected] of rtcCases)
+    if (!net.isIP(h) && expected !== "NATIVE")
+      cfg.dns["nameserver-policy"][h] = [local];
 }
 const file = path.join(dir, "cfg.yaml");
 fs.writeFileSync(file, stringify(cfg));
@@ -243,7 +288,7 @@ async function test(h, p, id) {
   });
   s.destroy();
 }
-async function tcp(h) {
+async function tcp(h, destinationPort = 8443) {
   const s = net.createConnection(port, host);
   s.setTimeout(2200, () => s.destroy());
   await once(s, "connect");
@@ -252,13 +297,79 @@ async function tcp(h) {
   s.on("error", () => {});
   const end = new Promise((done) => s.once("close", done));
   s.resume();
-  s.write(Buffer.from([5, 1, 0, 3, h.length, ...Buffer.from(h), 0x20, 0xfb]));
+  s.write(
+    Buffer.from([
+      5,
+      1,
+      0,
+      3,
+      h.length,
+      ...Buffer.from(h),
+      destinationPort >> 8,
+      destinationPort & 255,
+    ]),
+  );
   await end;
 }
 try {
   await wait(egress ? 2500 : 1400);
   if (core.exitCode !== null) throw Error(log.slice(-450));
-  if (egress) {
+  if (rtc) {
+    let id = 30;
+    for (const [hostName, dst, expected] of rtcCases) {
+      if (locked && expected !== chosen) continue;
+      await test(hostName, dst, ++id);
+      if (process.env.DEBUG_EGRESS)
+        console.log(
+          results.at(-1),
+          log
+            .split("\n")
+            .filter((line) => line.includes(hostName))
+            .slice(-3),
+        );
+      assert.equal(
+        results.at(-1).branch,
+        locked ? "none" : expected,
+        hostName + ":" + dst,
+      );
+    }
+    if (!locked) {
+      await tcp("eu.turn.example.invalid", 5349);
+      await tcp("www.example.invalid", 443);
+      assert(
+        tcpHits.some(
+          (t) => t.target === "eu.turn.example.invalid" && t.name === chosen,
+        ),
+      );
+      assert(
+        tcpHits.some(
+          (t) => t.target === "www.example.invalid" && t.name === otherExit,
+        ),
+      );
+    }
+    await query.resolve4("probe.example.org").catch(() => {});
+    await wait(350);
+    if (locked) {
+      assert.deepEqual(contacts, []);
+      assert.deepEqual(tcpHits, []);
+      assert(
+        log.includes("stun.voip.blackberry.com:3478") &&
+          log.includes("[REJECT]"),
+      );
+    } else
+      for (const addr of ["1.1.1.1", "1.0.0.1"]) {
+        const probes = tcpHits.filter(
+          (t) => t.target === addr && t.port === 443,
+        );
+        assert(probes.length && probes.every((t) => t.name === chosen));
+      }
+    console.log(
+      "RTC mock routing",
+      locked ? "locked" : chosen,
+      results.length,
+      "UDP controls passed",
+    );
+  } else if (egress) {
     for (const [index, h] of domains.entries()) {
       await tcp(h);
       await test(h, 443, 21 + index);

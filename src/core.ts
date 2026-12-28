@@ -108,6 +108,7 @@ try {
         for (const [i, g] of built["proxy-groups"].entries()) {
           if (
             groups[i]?.name !== g.name ||
+            (g.url && groups[i]?.url !== g.url) ||
             groups[i]?.proxies?.[0] !== g.proxies[0] ||
             (g.icon && groups[i]?.icon !== g.icon)
           )

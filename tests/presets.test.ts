@@ -77,7 +77,11 @@ for (const [k, title] of [
         expect(slim.dns).toEqual(full.dns);
         const expected = full.rules;
         expect(slim.rules).toEqual(expected);
-        expect(stash.rules).toEqual(expected);
+        expect(stash.rules).toEqual([
+          ...expected.slice(0, -3),
+          "PROTOCOL,STUN,🌐 主节点",
+          ...expected.slice(-3),
+        ]);
         expect(expected).toContain("DOMAIN-SUFFIX,apple.com,🍎 平台 | Apple");
         if (process.env.CHANNEL) {
           const provider = parse(read("stash/" + key + "-provider.stoverride"));
