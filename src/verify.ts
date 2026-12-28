@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { checkEntries } from "./artifacts.ts";
 import { createHash } from "node:crypto";
 import { setTimeout as wait } from "node:timers/promises";
 const [ref, source, dest] = process.argv.slice(2);
@@ -44,6 +45,11 @@ async function check() {
   }
   const m = JSON.parse((await get("manifest.json")).toString());
   if (source && m.source !== source) throw Error("source mismatch");
+  // Historical releases may predate the current entry matrix.
+  if (source) {
+    if (m.channel !== ref) throw Error("channel mismatch");
+    checkEntries(m.files, true);
+  }
   for (const k of [
     "index.html",
     "rules/direct.yaml",

@@ -30,7 +30,7 @@ function nodesOnly(c: Record<string, any>, policy: Record<string, any>) {
   const kept = proxies.filter(
     (n) =>
       !["direct", "reject", "pass", "reject-drop"].includes(
-        String(n?.type).toLowerCase(),
+        String(n?.type).trim().toLowerCase(),
       ),
   );
   const names = kept.map((n) => n?.name);
@@ -43,7 +43,9 @@ function nodesOnly(c: Record<string, any>, policy: Record<string, any>) {
         !n.trim() ||
         n !== n.trim() ||
         /[\r\n]/.test(n) ||
-        /^(🌐 主代理|DIRECT|REJECT|REJECT-DROP|PASS|GLOBAL)$/i.test(n),
+        /^(🌐 主代理|DIRECT|REJECT(?:-DROP|-NO-DROP|-TINYGIF|-IMG|-DICT|-ARRAY|-200|-VIDEO)?|PASS|PASS-RULE|COMPATIBLE|GLOBAL)$/i.test(
+          n,
+        ),
     ) ||
     new Set(names).size !== names.length
   )
@@ -51,6 +53,36 @@ function nodesOnly(c: Record<string, any>, policy: Record<string, any>) {
   const selectors = policy["proxy-groups"];
   const reserved = new Set(selectors.map((g: any) => g.name));
   if (names.some((n) => reserved.has(n))) return policy;
+  // Vendor groups have been removed. Keep intact chains between explicit
+  // nodes, but never silently strip a hop or depend on a generated selector.
+  const links = new Map(kept.map((n) => [n.name, n["dialer-proxy"]]));
+  const checked = new Set<string>();
+  function validChain(start: string) {
+    const seen = new Set<string>();
+    let next = start;
+    while (next && next !== "DIRECT" && next !== "REJECT") {
+      if (checked.has(next)) break;
+      if (!links.has(next) || seen.has(next)) return false;
+      seen.add(next);
+      next = links.get(next);
+    }
+    for (const name of seen) checked.add(name);
+    return true;
+  }
+  if (names.some((n) => !validChain(n))) return policy;
+  for (const name of providers) {
+    const p = sources[name];
+    if (
+      !name.trim() ||
+      name === "default" ||
+      !p ||
+      typeof p !== "object" ||
+      Array.isArray(p) ||
+      !validChain(p.proxy) ||
+      !validChain(p.override?.["dialer-proxy"])
+    )
+      return policy;
+  }
   const result: Record<string, unknown> = {
     ...policy,
     "proxy-groups": selectors.map((g: any) => {
@@ -167,6 +199,23 @@ export function managed(
   doc.rules.splice(-1, 0, ...rtcFallback(stash));
   const calls = callingGateways();
   const hosts = calls.flatMap((c) => c.hosts);
+  // Scope mainland exceptions to documented services, including the one
+  // nested below the global office.com policy. Never infer routing from .cn.
+  const mainland = [
+    "www.apple.com.cn",
+    "login.partner.microsoftonline.cn",
+    "login.chinacloudapi.cn",
+    "mooncake.ecs.office.com",
+  ];
+  const firstProduct = doc.rules.findIndex((rule: string) =>
+    rule.includes(" 平台 | "),
+  );
+  if (firstProduct < 0) throw Error("No platform boundary");
+  doc.rules.splice(
+    firstProduct,
+    0,
+    ...mainland.map((h) => "DOMAIN," + h + ",DIRECT"),
+  );
   const at = doc.rules.indexOf("IP-CIDR,1.0.0.1/32,🌐 主节点,no-resolve");
   if (at < 0) throw Error("Missing bootstrap rules");
   doc.rules.splice(
@@ -177,7 +226,13 @@ export function managed(
   doc.dns["fake-ip-filter"] = hosts;
   doc.dns["nameserver-policy"] = {
     ...Object.fromEntries(
-      hosts.map((h) => [h, [...doc.dns["proxy-server-nameserver"]]]),
+      ["+.local", "+.localhost", "+.home.arpa"].map((h) => [h, ["system"]]),
+    ),
+    ...Object.fromEntries(
+      [...hosts, ...mainland].map((h) => [
+        h,
+        [...doc.dns["proxy-server-nameserver"]],
+      ]),
     ),
     ...doc.dns["nameserver-policy"],
   };

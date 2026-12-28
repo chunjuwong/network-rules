@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import assert from "node:assert/strict";
 import { writeFileSync, readFileSync, mkdtempSync, rmSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { runInNewContext } from "node:vm";
@@ -69,7 +70,30 @@ try {
     "Network Rules · 过滤版带策略和地区",
   ]) {
     const script = readFileSync("dist/flclash/" + file + ".js", "utf8");
+    const node = { type: "socks5", server: "127.0.0.1", port: 1081 };
     for (const c of [
+      ...(file.endsWith("标准版带地区")
+        ? [
+            {
+              proxies: [
+                { ...node, name: "US 01", "dialer-proxy": "HK 01" },
+                { ...node, name: "HK 01" },
+              ],
+            },
+            {
+              proxies: [
+                { ...node, name: "A", "dialer-proxy": "B" },
+                { ...node, name: "B", "dialer-proxy": "A" },
+              ],
+            },
+            { proxies: [{ ...node, name: "A", "dialer-proxy": "vendor" }] },
+            {
+              "proxy-providers": {
+                default: { type: "http", url: "https://example.invalid/nodes" },
+              },
+            },
+          ]
+        : []),
       { proxies: [], mode: "direct", rules: ["MATCH,DIRECT"] },
       {
         proxies: [
@@ -104,7 +128,26 @@ try {
           ),
         );
         if (r.warnings.length) throw Error(JSON.stringify(r.warnings));
-        const groups = parse(r.document)["proxy-groups"];
+        const parsed = parse(r.document);
+        assert.deepEqual(
+          parsed.rules,
+          [...built.rules],
+          "Core changed rule order or actions",
+        );
+        for (const k of [
+          "nameserver-policy",
+          "nameserver",
+          "proxy-server-nameserver",
+          "respect-rules",
+          "enhanced-mode",
+          "fake-ip-filter",
+        ])
+          assert.deepEqual(
+            parsed.dns[k],
+            JSON.parse(JSON.stringify(built.dns[k])),
+            "Core changed DNS " + k,
+          );
+        const groups = parsed["proxy-groups"];
         for (const [i, g] of built["proxy-groups"].entries()) {
           if (
             groups[i]?.name !== g.name ||

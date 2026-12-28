@@ -117,6 +117,7 @@ export function platformPolicy(
       ([d, p]) =>
         "DOMAIN-SUFFIX," + d + "," + (featured.includes(p) ? p : overseas),
     );
+  const covered = new Set<string>();
   doc.rules = [
     ...rules.slice(0, first),
     ...productRules,
@@ -129,6 +130,20 @@ export function platformPolicy(
         r.endsWith(",🌐 主代理") ? r.slice(0, -main.length) + overseas : r,
       ),
     "MATCH," + unknown,
-  ];
+  ].filter((rule: string) => {
+    // Only a preceding unconditional suffix can make this suffix unreachable.
+    // Preserve earlier child exceptions, and never assume a provider loaded.
+    if (!rule.startsWith("DOMAIN-SUFFIX,")) return true;
+    const domain = rule.split(",")[1];
+    let d = domain;
+    while (true) {
+      if (covered.has(d)) return false;
+      const at = d.indexOf(".");
+      if (at < 0) break;
+      d = d.slice(at + 1);
+    }
+    covered.add(domain);
+    return true;
+  });
   return groups;
 }

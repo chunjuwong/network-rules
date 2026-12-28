@@ -145,7 +145,29 @@ for (const file of files.filter(
       groups.filter((g: any) => g.url).map((g: any) => [g.name, g.url]),
     ).toEqual(js ? [["🟢 DIRECT", directUrl]] : []);
     expect(doc["test-url"]).toBeUndefined();
+    const mainland = [
+      "www.apple.com.cn",
+      "login.partner.microsoftonline.cn",
+      "login.chinacloudapi.cn",
+      "mooncake.ecs.office.com",
+    ];
+    for (const h of mainland) {
+      const index = rules.indexOf("DOMAIN," + h + ",DIRECT");
+      expect(index).toBeGreaterThan(0);
+      expect(index).toBeLessThan(
+        rules.findIndex((r) => r.includes(" 平台 | ")),
+      );
+      expect(doc.dns["nameserver-policy"][h]).toEqual([
+        "223.5.5.5",
+        "119.29.29.29",
+      ]);
+    }
+    for (const h of ["local", "localhost", "home.arpa"]) {
+      expect(rules).toContain("DOMAIN-SUFFIX," + h + ",DIRECT");
+      expect(doc.dns["nameserver-policy"]["+." + h]).toEqual(["system"]);
+    }
     const direct = new Set<string>([
+      ...mainland,
       "local",
       "localhost",
       "home.arpa",

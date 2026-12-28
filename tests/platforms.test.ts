@@ -25,6 +25,21 @@ for (const version of ["standard", "filtered"]) {
         "带策略.js",
     ) + "\nmain({proxies:[node]})";
   const doc = runInNewContext(script, { node });
+  test(version + " has no unreachable inline suffix or duplicate rule", () => {
+    const rules: string[] = doc.rules;
+    expect(new Set(rules).size).toBe(rules.length);
+    const seen = new Set<string>();
+    const shadowed = [];
+    for (const rule of rules) {
+      if (!rule.startsWith("DOMAIN-SUFFIX,")) continue;
+      const d = rule.split(",")[1];
+      const labels = d.split(".");
+      if (labels.some((_, i) => seen.has(labels.slice(i).join("."))))
+        shadowed.push(d);
+      seen.add(d);
+    }
+    expect(shadowed).toEqual([]);
+  });
   const stash = parse(read("stash/" + version + "-strategies.stoverride"));
   test(version + " selectors never attach category rules", () => {
     expect(strategies.length).toBe(20);

@@ -47,7 +47,8 @@ jobs:
           node scripts/call-probe.mjs --egress
           node scripts/call-probe.mjs --egress --alternate
           node scripts/call-probe.mjs --rtc
-          node scripts/call-probe.mjs --rtc --alternate
+          node scripts/call-probe.mjs --rtc --alternate --fake-ip
+          node scripts/call-probe.mjs --live
           node scripts/call-probe.mjs --rtc --locked
           node scripts/call-probe.mjs --locked
           node scripts/call-probe.mjs
@@ -58,6 +59,7 @@ jobs:
           pnpm build && pnpm test
           CONCORD="$RUNNER_TEMP/concord" node src/core.ts
           CONCORD="$RUNNER_TEMP/concord" node scripts/call-probe.mjs --rtc
+          CONCORD="$RUNNER_TEMP/concord" node scripts/call-probe.mjs --live
           cp dist/manifest.json "$RUNNER_TEMP/expected"
           pnpm build
           cmp dist/manifest.json "$RUNNER_TEMP/expected"

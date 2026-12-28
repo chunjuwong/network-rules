@@ -4,6 +4,32 @@ import { parse } from "yaml";
 import { test, expect } from "vitest";
 import { regions } from "../src/regions.ts";
 const read = (path: string) => readFileSync("dist/" + path, "utf8");
+test("large subscriptions preserve all nodes once per region partition and per slot", () => {
+  const prefixes = ["香港", "US", "日本", "SG", "未知", "香港 US"];
+  const proxies = Array.from({ length: 3000 }, (_, i) => ({
+    name: prefixes[i % prefixes.length] + " " + i,
+    type: "socks5",
+    server: "127.0.0.1",
+    port: 1080,
+  }));
+  for (const path of Object.keys(
+    JSON.parse(read("manifest.json")).files,
+  ).filter((k) => k.startsWith("flclash/Network Rules"))) {
+    const script = read(path) + ";main(input)";
+    const apply = (input: object) =>
+      runInNewContext(script, { input }, { timeout: 8000 });
+    const doc = apply({ proxies });
+    expect(JSON.stringify(apply(doc)) === JSON.stringify(doc)).toBe(true);
+    const names = proxies.map((p) => p.name);
+    const groups = doc["proxy-groups"];
+    const slots = groups.filter((g: any) => g.name.startsWith("🎯 节点"));
+    expect(slots).toHaveLength(path.includes("地区") ? 5 : 10);
+    for (const g of slots) expect(g.proxies.slice(1)).toEqual(names);
+    const regional = groups.filter((g: any) => /地区 |未识别节点/.test(g.name));
+    const members = regional.flatMap((g: any) => g.proxies.slice(1));
+    expect(members.sort()).toEqual(path.includes("地区") ? names.sort() : []);
+  }
+});
 test("enhanced entry does not change vendor groups", () => {
   const source = {
     proxies: ["JP01", "US02"].map((name) => ({ name, type: "socks5" })),

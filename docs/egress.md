@@ -38,3 +38,19 @@ Beta 14 在 FlClash 的项目组「🟢 DIRECT」上单独设置 `https://connec
 3. 若多个国内站也失败，对照同一网络下的域名解析、IPv4 / IPv6 和内网地址访问。检查额外 DNS 覆写、门户认证和防火墙。保留原设置，逐项对照。
 
 测速通过只说明该目标在当时可达。REJECT 不提供有效网络连接，不能用其延迟衡量网络质量。
+
+## 托管版的 DNS 例外
+
+| 范围 | 连接 | 交给内核的查询 |
+| --- | --- | --- |
+| local、localhost、home.arpa 及其子域 | DIRECT | system |
+| www.apple.com.cn、login.partner.microsoftonline.cn、login.chinacloudapi.cn、mooncake.ecs.office.com | 精确主机直连 | 国内解析器 |
+| 其他海外名称 | 由产品、海外平台或漏网之鱼决定 | 默认海外 DoH 经主节点 |
+
+本地名称交给系统解析，可避免主动交给默认海外 DoH。系统 DNS 可能指向路由器、公司或公共 DNS，实际去向受网络、TUN 和系统设置影响。此项不保证内网保密、mDNS 发现或打印机可用。测试时核对系统实际使用的上游，并分别试内网域名和 IP。浏览器自带的加密 DNS 可能另走一条路径。
+
+中国区例外依据 [Apple 中国大陆](https://www.apple.com.cn/)、[Microsoft Entra 中国区](https://learn.microsoft.com/zh-cn/entra/identity-platform/authentication-national-cloud) 和 [Intune 中国区终结点](https://learn.microsoft.com/ga-ie/intune/fundamentals/endpoints-china)。只匹配表中主机，保留其他 office.com 和 Apple 全球产品原有路径。
+
+## FlClash 导入后没有可选节点
+
+静态节点中转可以引用另一个保留的静态节点。若中转链引用供应商分组、缺少下一跳、出现环、代理集名称为 `default` 或节点名占用内置动作，脚本不导入该批订阅成员。请检查订阅的 `dialer-proxy`、代理集 `proxy` 和 `override.dialer-proxy`。脚本无法预先检查远程代理集下载后的成员。国内与局域网的直连规则继续生效，切勿将主节点拒绝理解为全机断网。

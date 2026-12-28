@@ -1,5 +1,8 @@
 node_modules/
 dist/
 private/
+private-call-*/
+private-test-*/
+private-probe-*/
 *.log
 .env*

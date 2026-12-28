@@ -120,6 +120,42 @@ test("fail closed for empty or colliding static node names", () => {
     expect(locked["proxy-groups"][0].proxies[0]).toBe("⛔ REJECT");
   }
 });
+test("keep intact multi-hop chains; reject cycles, missing hops and reserved names", () => {
+  const via = (name: string, hop: string) => ({
+    ...nodes[0],
+    name,
+    "dialer-proxy": hop,
+  });
+  const remote = { type: "http", url: "https://example.invalid/nodes" };
+  const good = {
+    proxies: [via("C", "B"), via("B", "A"), ...nodes],
+    "proxy-providers": { source: { ...remote, proxy: "C" } },
+  };
+  const applied = apply("standard", good);
+  expect(applied.proxies).toEqual(good.proxies);
+  expect(applied["proxy-providers"]).toEqual(good["proxy-providers"]);
+  for (const input of [
+    { proxies: [via("A", "vendor")] },
+    { proxies: [via("A", "A")] },
+    { proxies: [via("A", "B"), via("B", "A")] },
+    { proxies: [via("A", "🌐 主节点")] },
+    ...["COMPATIBLE", "PASS-RULE", "REJECT-200"].map((name) => ({
+      proxies: [{ ...nodes[0], name }],
+    })),
+    { "proxy-providers": { default: remote } },
+    { "proxy-providers": { source: { ...remote, proxy: "vendor" } } },
+    {
+      "proxy-providers": {
+        source: { ...remote, override: { "dialer-proxy": "vendor" } },
+      },
+    },
+  ]) {
+    const doc = apply("standard", input);
+    expect(doc.proxies).toBeUndefined();
+    expect(doc["proxy-providers"]).toBeUndefined();
+    expect(doc["proxy-groups"][0].proxies[0]).toBe("⛔ REJECT");
+  }
+});
 test("filter has no intersection with business domains", () => {
   const suffixes = (k: string) =>
     parse(read("rules/" + k + ".yaml")).payload.map((d: string) => d.slice(2));

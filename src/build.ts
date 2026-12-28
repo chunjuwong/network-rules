@@ -1,5 +1,14 @@
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { dirname } from "node:path";
+import {
+  readFileSync,
+  writeFileSync,
+  mkdirSync,
+  existsSync,
+  lstatSync,
+  readdirSync,
+  unlinkSync,
+} from "node:fs";
+import { checkEntries } from "./artifacts.ts";
+import { dirname, relative, join } from "node:path";
 import { isIP } from "node:net";
 import { createHash } from "node:crypto";
 import { parse, stringify } from "yaml";
@@ -313,6 +322,38 @@ put(
       "\n</script></html>",
   ),
 );
+checkEntries(files, !!base);
+// Switching channels in place may leave obsolete provider overlays. Only
+// retire a known generated file whose previous manifest still authenticates it.
+const old = existsSync("dist/manifest.json")
+  ? JSON.parse(readFileSync("dist/manifest.json", "utf8")).files
+  : {};
+const stale: string[] = [];
+for (const entry of readdirSync("dist", {
+  recursive: true,
+  withFileTypes: true,
+})) {
+  if (entry.isDirectory()) continue;
+  const path = relative("dist", join(entry.parentPath, entry.name)).replaceAll(
+    "\\",
+    "/",
+  );
+  if (entry.isSymbolicLink()) throw Error("Unexpected link in dist: " + path);
+  if (path === "manifest.json" || Object.hasOwn(files, path)) continue;
+  if (
+    base ||
+    !/^stash\/(standard|filtered)(-strategies)?(-regions)?-provider\.stoverride$/.test(
+      path,
+    ) ||
+    !lstatSync("dist/" + path).isFile() ||
+    createHash("sha256")
+      .update(readFileSync("dist/" + path))
+      .digest("hex") !== old?.[path]
+  )
+    throw Error("Unexpected or modified output retained: " + path);
+  stale.push(path);
+}
+for (const path of stale) unlinkSync("dist/" + path);
 put(
   "manifest.json",
   JSON.stringify(

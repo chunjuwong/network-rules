@@ -1,5 +1,6 @@
 import { createServer } from "node:net";
 import { createSocket } from "node:dgram";
+import { freePort } from "./probe-port.mjs";
 import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { resolve, join } from "node:path";
@@ -44,11 +45,7 @@ for (const chosen of ["first", "second"]) {
       return { name, port: a.port, server };
     }),
   );
-  const udp = createSocket("udp4");
-  udp.bind(0, host);
-  await once(udp, "listening");
-  const port = udp.address().port;
-  udp.close();
+  const port = await freePort();
   const c = parse(
     generate(data, {
       client: "flclash",
@@ -70,7 +67,9 @@ for (const chosen of ["first", "second"]) {
     server: host,
     port: n.port,
   }));
-  c["proxy-groups"] = [{ name: "🌐 主代理", type: "select", proxies: [chosen] }];
+  c["proxy-groups"] = [
+    { name: "🌐 主代理", type: "select", proxies: [chosen] },
+  ];
   c.dns.listen = host + ":" + port;
   c.dns["fake-ip-filter"] = ["+.example.org"];
   c["log-level"] = "warning";

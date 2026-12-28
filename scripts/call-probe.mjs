@@ -9,6 +9,9 @@ import { once } from "node:events";
 import { setTimeout as wait } from "node:timers/promises";
 import { stringify } from "yaml";
 import path from "node:path";
+import { createServer } from "node:http";
+import { randomBytes } from "node:crypto";
+import { freePort } from "./probe-port.mjs";
 const host = "127.0.0.1",
   dir = fs.mkdtempSync(path.resolve("private-call-")),
   bin = process.env.CONCORD || "concord";
@@ -26,11 +29,16 @@ async function udp() {
   return s;
 }
 const fake = await udp(),
-  dnsPort = (await udp()).address().port;
-keep.pop().close();
+  dnsPort = await freePort();
+const localQueries = [];
 fake.on("message", (m, r) => {
   let p = 12;
-  while (m[p]) p += m[p] + 1;
+  const labels = [];
+  while (m[p]) {
+    labels.push(m.subarray(p + 1, p + 1 + m[p]).toString());
+    p += m[p] + 1;
+  }
+  localQueries.push([labels.join("."), m.readUInt16BE(p + 1)]);
   const q = Buffer.from(m.subarray(0, p + 5));
   q.writeUInt16BE(0x8180, 2);
   q.writeUInt16BE(0, 10);
@@ -47,9 +55,12 @@ fake.on("message", (m, r) => {
     r.address,
   );
 });
+const live = process.argv.includes("--live");
 const tcpHits = [];
 const mocks = [];
-for (const name of ["RELAY", "NATIVE", "FALLBACK"]) {
+for (const name of live
+  ? ["HK 01", "NATIVE", "US 01"]
+  : ["RELAY", "NATIVE", "FALLBACK"]) {
   const receiver = await udp(),
     up = receiver.address().port;
   receiver.on("message", (b) => {
@@ -83,13 +94,8 @@ for (const name of ["RELAY", "NATIVE", "FALLBACK"]) {
     udp: true,
   });
 }
-const tmp = net.createServer();
-tmp.listen(0, host);
-await once(tmp, "listening");
-const port = tmp.address().port;
-await new Promise((ok) => tmp.close(ok));
-
-const rtc = process.argv.includes("--rtc");
+const port = await freePort([dnsPort]);
+const rtc = live || process.argv.includes("--rtc");
 const script = fs.readFileSync(
   rtc
     ? "dist/flclash/Network Rules · 标准版带地区.js"
@@ -114,8 +120,10 @@ assert.deepEqual([...group("🟢 DIRECT").proxies], ["DIRECT"]);
 assert.deepEqual([...group("⛔ REJECT").proxies], ["REJECT"]);
 // Record the original alias separately for a real loopback transport check.
 const alias = { ...group("🟢 DIRECT"), name: "local-direct-control" };
-groups.push(alias);
-group("🟢 DIRECT").proxies = ["NATIVE"];
+if (!live) {
+  groups.push(alias);
+  group("🟢 DIRECT").proxies = ["NATIVE"];
+}
 const localServers = await Promise.all(
   ["direct", "reject"].map(async (label) => {
     const server = net.createServer((s) => {
@@ -152,10 +160,10 @@ async function checkAction(i) {
   else assert(reply.includes("reached-direct"));
 }
 
-if (egress && !locked) {
+if (egress && !locked && !live) {
   group("🌐 主节点").proxies = ["🎯 节点 | 自定义 01"];
   group("🎯 节点 | 自定义 01").proxies = [chosen];
-} else if (!locked) {
+} else if (!locked && !live) {
   group("📞 通话 | Tello").proxies = ["🎯 节点 | 自定义 02"];
   group("🎯 节点 | 自定义 01").proxies = ["FALLBACK"];
   group("🎯 节点 | 自定义 02").proxies = ["RELAY"];
@@ -241,13 +249,52 @@ const rtcCases = [
   ["stun.qq.com", 3478, "NATIVE"],
 ];
 if (rtc) {
-  if (!locked) {
+  if (!locked && !live) {
     group("🎯 节点 | 自定义 02").proxies = [otherExit];
     group("🐟 漏网之鱼").proxies = ["🎯 节点 | 自定义 02"];
   }
   for (const [h, , expected] of rtcCases)
     if (!net.isIP(h) && expected !== "NATIVE")
       cfg.dns["nameserver-policy"][h] = [local];
+}
+const secret = randomBytes(24).toString("hex");
+let controller,
+  endpoint,
+  refresh = 200,
+  requests = 0,
+  version = 1;
+if (live) {
+  controller = host + ":" + (await freePort([port, dnsPort]));
+  Object.assign(cfg, { "external-controller": controller, secret });
+  const http = createServer((req, res) => {
+    if (req.url === "/stall") return;
+    if (req.url === "/rules") {
+      requests++;
+      res
+        .writeHead(refresh)
+        .end(
+          refresh === 200
+            ? "payload:\n  - refresh" + version + ".invalid\n"
+            : "unavailable",
+        );
+    } else res.writeHead(204).end();
+  });
+  http.listen(0, host);
+  await once(http, "listening");
+  keep.push(http);
+  endpoint = "http://" + host + ":" + http.address().port;
+  // Only this isolated provider can be updated, always via loopback.
+  cfg["rule-providers"] ??= {};
+  cfg["rule-providers"].probe = {
+    type: "http",
+    behavior: "domain",
+    path: "./probe.yaml",
+    url: endpoint + "/rules",
+    interval: 86400,
+  };
+  cfg.rules.unshift("RULE-SET,probe,NATIVE");
+  for (const h of ["refresh1.invalid", "refresh2.invalid"])
+    cfg.dns["nameserver-policy"][h] = [local];
 }
 const file = path.join(dir, "cfg.yaml");
 fs.writeFileSync(file, stringify(cfg));
@@ -314,11 +361,18 @@ async function tcp(h, destinationPort = 8443) {
 try {
   await wait(egress ? 2500 : 1400);
   if (core.exitCode !== null) throw Error(log.slice(-450));
-  if (rtc) {
+  if (live) {
+    await checkLive();
+  } else if (rtc) {
     let id = 30;
     for (const [hostName, dst, expected] of rtcCases) {
       if (locked && expected !== chosen) continue;
-      await test(hostName, dst, ++id);
+      let address = hostName;
+      if (process.argv.includes("--fake-ip") && !net.isIP(hostName)) {
+        [address] = await query.resolve4(hostName);
+        assert.match(address, /^198[.](18|19)[.]/);
+      }
+      await test(address, dst, ++id);
       if (process.env.DEBUG_EGRESS)
         console.log(
           results.at(-1),
@@ -352,10 +406,17 @@ try {
     if (locked) {
       assert.deepEqual(contacts, []);
       assert.deepEqual(tcpHits, []);
-      assert(
-        log.includes("stun.voip.blackberry.com:3478") &&
-          log.includes("[REJECT]"),
-      );
+      for (const [h, p, expected] of rtcCases)
+        if (expected === chosen)
+          assert(
+            log
+              .split("\n")
+              .some(
+                (line) =>
+                  line.includes(h + ":" + p) && line.includes("[REJECT]"),
+              ),
+            h,
+          );
     } else
       for (const addr of ["1.1.1.1", "1.0.0.1"]) {
         const probes = tcpHits.filter(
@@ -476,7 +537,176 @@ try {
     core.kill();
     await once(core, "exit");
   }
-  for (const x of keep) x.close();
+  for (const x of keep) {
+    x.closeAllConnections?.();
+    x.close();
+  }
   query.cancel();
   fs.rmSync(dir, { recursive: true, force: true });
+}
+
+async function checkLive() {
+  const api = (path, method = "GET", name) =>
+    fetch("http://" + controller + path, {
+      method,
+      headers: {
+        authorization: "Bearer " + secret,
+        "content-type": "application/json",
+      },
+      body: name ? JSON.stringify({ name }) : undefined,
+      signal: AbortSignal.timeout(4500),
+      redirect: "error",
+    });
+  const key = (name) => "/proxies/" + encodeURIComponent(name);
+  const read = async (name) => {
+    const r = await api(key(name));
+    assert.equal(r.status, 200, name);
+    return r.json();
+  };
+  const select = async (name, value) => {
+    const r = await api(key(name), "PUT", value);
+    assert.equal(r.status, 204, name + " -> " + value + " " + (await r.text()));
+    assert.equal((await read(name)).now, value);
+  };
+  const main = "🌐 主节点",
+    match = "🐟 漏网之鱼",
+    slot = "🎯 节点 | 自定义 01",
+    rejected = "⛔ REJECT";
+  const region = (code) =>
+    groups.find(
+      (g) => g.name.startsWith("🌐 地区 |") && g.proxies.includes(code),
+    ).name;
+  const us = region("US 01"),
+    hk = region("HK 01");
+  for (const g of groups)
+    assert.equal((await read(g.name)).now, g.proxies[0], g.name);
+  assert.equal(
+    (await read("🟢 DIRECT")).testUrl,
+    "https://connect.rom.miui.com/generate_204",
+  );
+  for (const name of ["DIRECT", "🟢 DIRECT"]) {
+    const delay = (path) =>
+      api(
+        key(name) +
+          "/delay?timeout=550&url=" +
+          encodeURIComponent(endpoint + path),
+      );
+    for (const path of ["/ok", "/stall", "/ok"]) {
+      const response = await delay(path);
+      assert.equal(
+        response.ok,
+        path !== "/stall",
+        name + path + " " + (await response.text()),
+      );
+    }
+  }
+  console.log("live defaults and DIRECT 204 / timeout / recovery passed");
+  let id = 80;
+  const route = async (h, p, expected) => {
+    const offset = log.length;
+    await test(h, p, ++id);
+    const lines = log
+      .slice(offset)
+      .split("\n")
+      .filter((line) => line.includes(h + ":" + p));
+    if (process.env.DEBUG_EGRESS)
+      console.log(h, expected, log.slice(offset).slice(-260));
+    assert.equal(
+      results.at(-1).branch,
+      expected,
+      h + " " + lines.slice(-2).join(" "),
+    );
+    if (expected === "none")
+      assert(
+        lines.some((l) => l.includes("[REJECT]")),
+        h + " missing rejection",
+      );
+  };
+  const stun = "stun.voip.blackberry.com",
+    unknown = "game.example.invalid";
+  await select(hk, "HK 01");
+  await select(match, hk);
+  await route(stun, 3478, "none");
+  await route(unknown, 3478, "HK 01");
+  await select(main, us);
+  await route(stun, 3478, "none");
+  await select(us, "US 01");
+  // Substitute only the upstream transports. TXT avoids synthetic A answers.
+  const offset = tcpHits.length;
+  for (const h of [
+    "printer.home.arpa",
+    "printer.local",
+    "localtest.localhost",
+    "www.apple.com.cn",
+    "login.partner.microsoftonline.cn",
+    "login.chinacloudapi.cn",
+    "mooncake.ecs.office.com",
+  ]) {
+    await assert.rejects(query.resolveTxt(h), { code: "ENODATA" });
+    assert(
+      localQueries.some(([name, type]) => name === h && type === 16),
+      h,
+    );
+  }
+  assert.deepEqual(tcpHits.slice(offset), []);
+  console.log("LAN and mainland TXT policy matching passed");
+  await route(stun, 3478, "US 01");
+  await route(unknown, 3478, "HK 01");
+  const google = groups.find((g) => g.name.endsWith(" 平台 | Google")).name;
+  await select(google, rejected);
+  await route("stun.l.google.com", 19302, "none");
+  await select(google, main);
+  await route("stun.l.google.com", 19302, "US 01");
+  await route(gateway, 4500, "none");
+  await route(nz, 500, "none");
+  await route("stun.qq.com", 3478, "NATIVE");
+  for (const h of [
+    "www.apple.com.cn",
+    "login.partner.microsoftonline.cn",
+    "login.chinacloudapi.cn",
+    "mooncake.ecs.office.com",
+  ])
+    await route(h, 443, "NATIVE");
+  await select(main, slot);
+  await route(stun, 3478, "none");
+  for (const code of ["HK 01", "US 01"]) {
+    await select(slot, code);
+    await route(stun, 3478, code);
+    const offset = tcpHits.length;
+    await tcp("eu.turn.example.invalid", 5349);
+    assert.deepEqual(
+      tcpHits
+        .slice(offset)
+        .filter((t) => t.port === 5349)
+        .map((t) => t.name),
+      [code],
+    );
+    const at = tcpHits.length;
+    await query.resolveTxt("switch" + id + ".example.org").catch(() => {});
+    await wait(250);
+    const dns = tcpHits.slice(at).filter((t) => t.port === 443);
+    assert(
+      dns.length && dns.every((t) => t.name === code),
+      JSON.stringify(dns),
+    );
+  }
+  await select(match, rejected);
+  await route(unknown, 3478, "none");
+  await route(stun, 3478, "US 01");
+  await select(main, rejected);
+  await route(stun, 3478, "none");
+  console.log(
+    "live region, slot, separate MATCH, call locks and re-lock passed",
+  );
+  for (const status of [200, 503, 200]) {
+    refresh = status;
+    const before = requests;
+    const response = await api("/providers/rules/probe", "PUT");
+    assert(requests > before);
+    assert.equal(response.ok, status === 200, await response.text());
+    await route("refresh" + version + ".invalid", 443, "NATIVE");
+    if (status === 503) version = 2;
+  }
+  await route("refresh1.invalid", 443, "none");
+  console.log("local rule update 200 / 503 / recovery passed");
 }

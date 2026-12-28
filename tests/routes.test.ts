@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { parse } from "yaml";
 import { createHash } from "node:crypto";
+import { checkEntries } from "../src/artifacts.ts";
 import type { Options, generate } from "../src/engine.ts";
 const read = (f: string) => readFileSync("dist/" + f, "utf8");
 const manifest = JSON.parse(read("manifest.json"));
@@ -85,6 +86,19 @@ test.each([
   "epdg.epc.mnc000.mcc000.pub.3gppnetwork.org",
   "shared.cloudfront.net",
 ])("%s falls through", (h) => expect(match(h)).toBe("original"));
+test("missing presets or rules fail even if omitted from manifest", () => {
+  const online = manifest.channel !== "offline";
+  checkEntries(manifest.files, online);
+  for (const key of Object.keys(manifest.files).filter((k) =>
+    /^(flclash\/Network|stash\/(standard|filtered)|rules\/(ipv4|ipv6|filter|global|direct)\.yaml)/.test(
+      k,
+    ),
+  )) {
+    const rest = { ...manifest.files };
+    delete rest[key];
+    expect(() => checkEntries(rest, online)).toThrow(key);
+  }
+});
 test("artifacts", () => {
   expect(manifest.count).toBeGreaterThan(7900);
   expect(manifest.count).toBeLessThan(9900);
