@@ -1,22 +1,22 @@
 name: Network Rules · 出口检测
 icon: https://raw.githubusercontent.com/chunjuwong/network-rules/main/docs/stash/network.png
-desc: 仅供托管版叠加。每 5 分钟分别向 IP.SB 查询三个出口，直连时会显示本机公网 IP。
+desc: 仅供托管版叠加。每 5 分钟向 IPinfo 查询三个出口的国家或地区、城市和 IP。直连时会显示本机公网 IP。
 tiles:
-  - name: nr-egress-v2-main
+  - name: nr-egress-v3-main
     argument: 🌐 主节点
     interval: 300
     title: 主节点
     content: 等待检测
     icon: network
     backgroundColor: "#215CA4"
-  - name: nr-egress-v2-overseas
+  - name: nr-egress-v3-overseas
     argument: 🌍 海外平台
     interval: 300
     title: 海外平台
     content: 等待检测
     icon: globe
     backgroundColor: "#107569"
-  - name: nr-egress-v2-fallback
+  - name: nr-egress-v3-fallback
     argument: 🐟 漏网之鱼
     interval: 300
     title: 漏网之鱼
@@ -24,7 +24,7 @@ tiles:
     icon: fish.fill
     backgroundColor: "#7251A2"
 script-providers:
-  nr-egress-v2-main:
+  nr-egress-v3-main:
     payload: |
       // Stash iOS 5.x Tile. Each invocation measures one existing selection.
       const group = typeof $argument === "string" ? $argument : "";
@@ -118,6 +118,61 @@ script-providers:
         );
       }
 
+      function locationLine(data) {
+        const code =
+          typeof data.country === "string" ? data.country.toUpperCase() : "";
+        let country = "";
+        if (/^[A-Z]{2}$/.test(code) && code !== "ZZ") {
+          const flag = String.fromCodePoint(
+            ...[...code].map((c) => c.charCodeAt(0) + 127397),
+          );
+          const short = {
+            HK: "香港",
+            MO: "澳门",
+            TW: "台湾",
+            US: "美国",
+            JP: "日本",
+            SG: "新加坡",
+            CN: "中国",
+          };
+          let name = short[code] || code;
+          if (!short[code] && typeof Intl !== "undefined" && Intl.DisplayNames) {
+            try {
+              name =
+                new Intl.DisplayNames(["zh-Hans"], { type: "region" }).of(code) ||
+                code;
+            } catch {
+              // Keep the country code on runtimes without region names.
+            }
+          }
+          country = flag + " " + name;
+        }
+        const raw = typeof data.city === "string" ? data.city.trim() : "";
+        const cities = new Map([
+          ["Hong Kong", "香港"],
+          ["Singapore", "新加坡"],
+          ["Tokyo", "东京"],
+          ["Osaka", "大阪"],
+          ["Taipei", "台北"],
+          ["Seoul", "首尔"],
+          ["Los Angeles", "洛杉矶"],
+          ["San Jose", "圣何塞"],
+          ["San Francisco", "旧金山"],
+          ["New York City", "纽约"],
+          ["New York", "纽约"],
+          ["Seattle", "西雅图"],
+          ["London", "伦敦"],
+          ["Frankfurt am Main", "法兰克福"],
+        ]);
+        const city =
+          raw.length <= 80 && !/[\x00-\x1f\x7f\u2028\u2029]/.test(raw)
+            ? cities.get(raw) || raw
+            : "";
+        return [country, city && !country.endsWith(" " + city) ? city : ""]
+          .filter(Boolean)
+          .join(" · ");
+      }
+
       async function measure() {
         if (!["🌐 主节点", "🌍 海外平台", "🐟 漏网之鱼"].includes(group))
           return show("面板参数无效");
@@ -126,13 +181,14 @@ script-providers:
         stage = before.path ? "节点请求" : "组名请求";
         const request = {
           url:
-            "https://api.ip.sb/geoip?nr=" +
+            "https://ipinfo.io/json?nr=" +
             Date.now() +
             "-" +
             Math.random().toString(36).slice(2),
           headers: {
             "X-Stash-Selected-Proxy": encodeURIComponent(before.name),
-            "User-Agent": "NetworkRules-StashTile/1.1",
+            "User-Agent": "NetworkRules-StashTile/1.2",
+            Accept: "application/json",
             "Cache-Control": "no-cache, no-store",
             Connection: "close",
           },
@@ -155,7 +211,7 @@ script-providers:
         } catch {
           return show("响应异常");
         }
-        if (!validIP(data?.ip)) return show("无有效 IP");
+        if (data?.bogon || !validIP(data?.ip)) return show("无有效 IP");
         if (before.path) {
           stage = "策略复核";
           const after = await selection();
@@ -164,17 +220,12 @@ script-providers:
           if (before.path !== after.path) return show("已切换，待重测");
         }
         stage = "结果显示";
-        const code = data.country_code;
-        const badge =
-          typeof code === "string" && /^[A-Z]{2}$/.test(code)
-            ? String.fromCodePoint(...[...code].map((c) => c.charCodeAt(0) + 127397))
-            : "IP";
-        show((before.path ? "" : "组测 ") + badge + " " + data.ip);
+        show([locationLine(data), data.ip].filter(Boolean).join("\n"));
       }
 
       setTimeout(() => show(stage + "超时"), 7500);
       measure().catch(() => show(stage + "异常"));
-  nr-egress-v2-overseas:
+  nr-egress-v3-overseas:
     payload: |
       // Stash iOS 5.x Tile. Each invocation measures one existing selection.
       const group = typeof $argument === "string" ? $argument : "";
@@ -268,6 +319,61 @@ script-providers:
         );
       }
 
+      function locationLine(data) {
+        const code =
+          typeof data.country === "string" ? data.country.toUpperCase() : "";
+        let country = "";
+        if (/^[A-Z]{2}$/.test(code) && code !== "ZZ") {
+          const flag = String.fromCodePoint(
+            ...[...code].map((c) => c.charCodeAt(0) + 127397),
+          );
+          const short = {
+            HK: "香港",
+            MO: "澳门",
+            TW: "台湾",
+            US: "美国",
+            JP: "日本",
+            SG: "新加坡",
+            CN: "中国",
+          };
+          let name = short[code] || code;
+          if (!short[code] && typeof Intl !== "undefined" && Intl.DisplayNames) {
+            try {
+              name =
+                new Intl.DisplayNames(["zh-Hans"], { type: "region" }).of(code) ||
+                code;
+            } catch {
+              // Keep the country code on runtimes without region names.
+            }
+          }
+          country = flag + " " + name;
+        }
+        const raw = typeof data.city === "string" ? data.city.trim() : "";
+        const cities = new Map([
+          ["Hong Kong", "香港"],
+          ["Singapore", "新加坡"],
+          ["Tokyo", "东京"],
+          ["Osaka", "大阪"],
+          ["Taipei", "台北"],
+          ["Seoul", "首尔"],
+          ["Los Angeles", "洛杉矶"],
+          ["San Jose", "圣何塞"],
+          ["San Francisco", "旧金山"],
+          ["New York City", "纽约"],
+          ["New York", "纽约"],
+          ["Seattle", "西雅图"],
+          ["London", "伦敦"],
+          ["Frankfurt am Main", "法兰克福"],
+        ]);
+        const city =
+          raw.length <= 80 && !/[\x00-\x1f\x7f\u2028\u2029]/.test(raw)
+            ? cities.get(raw) || raw
+            : "";
+        return [country, city && !country.endsWith(" " + city) ? city : ""]
+          .filter(Boolean)
+          .join(" · ");
+      }
+
       async function measure() {
         if (!["🌐 主节点", "🌍 海外平台", "🐟 漏网之鱼"].includes(group))
           return show("面板参数无效");
@@ -276,13 +382,14 @@ script-providers:
         stage = before.path ? "节点请求" : "组名请求";
         const request = {
           url:
-            "https://api.ip.sb/geoip?nr=" +
+            "https://ipinfo.io/json?nr=" +
             Date.now() +
             "-" +
             Math.random().toString(36).slice(2),
           headers: {
             "X-Stash-Selected-Proxy": encodeURIComponent(before.name),
-            "User-Agent": "NetworkRules-StashTile/1.1",
+            "User-Agent": "NetworkRules-StashTile/1.2",
+            Accept: "application/json",
             "Cache-Control": "no-cache, no-store",
             Connection: "close",
           },
@@ -305,7 +412,7 @@ script-providers:
         } catch {
           return show("响应异常");
         }
-        if (!validIP(data?.ip)) return show("无有效 IP");
+        if (data?.bogon || !validIP(data?.ip)) return show("无有效 IP");
         if (before.path) {
           stage = "策略复核";
           const after = await selection();
@@ -314,17 +421,12 @@ script-providers:
           if (before.path !== after.path) return show("已切换，待重测");
         }
         stage = "结果显示";
-        const code = data.country_code;
-        const badge =
-          typeof code === "string" && /^[A-Z]{2}$/.test(code)
-            ? String.fromCodePoint(...[...code].map((c) => c.charCodeAt(0) + 127397))
-            : "IP";
-        show((before.path ? "" : "组测 ") + badge + " " + data.ip);
+        show([locationLine(data), data.ip].filter(Boolean).join("\n"));
       }
 
       setTimeout(() => show(stage + "超时"), 7500);
       measure().catch(() => show(stage + "异常"));
-  nr-egress-v2-fallback:
+  nr-egress-v3-fallback:
     payload: |
       // Stash iOS 5.x Tile. Each invocation measures one existing selection.
       const group = typeof $argument === "string" ? $argument : "";
@@ -418,6 +520,61 @@ script-providers:
         );
       }
 
+      function locationLine(data) {
+        const code =
+          typeof data.country === "string" ? data.country.toUpperCase() : "";
+        let country = "";
+        if (/^[A-Z]{2}$/.test(code) && code !== "ZZ") {
+          const flag = String.fromCodePoint(
+            ...[...code].map((c) => c.charCodeAt(0) + 127397),
+          );
+          const short = {
+            HK: "香港",
+            MO: "澳门",
+            TW: "台湾",
+            US: "美国",
+            JP: "日本",
+            SG: "新加坡",
+            CN: "中国",
+          };
+          let name = short[code] || code;
+          if (!short[code] && typeof Intl !== "undefined" && Intl.DisplayNames) {
+            try {
+              name =
+                new Intl.DisplayNames(["zh-Hans"], { type: "region" }).of(code) ||
+                code;
+            } catch {
+              // Keep the country code on runtimes without region names.
+            }
+          }
+          country = flag + " " + name;
+        }
+        const raw = typeof data.city === "string" ? data.city.trim() : "";
+        const cities = new Map([
+          ["Hong Kong", "香港"],
+          ["Singapore", "新加坡"],
+          ["Tokyo", "东京"],
+          ["Osaka", "大阪"],
+          ["Taipei", "台北"],
+          ["Seoul", "首尔"],
+          ["Los Angeles", "洛杉矶"],
+          ["San Jose", "圣何塞"],
+          ["San Francisco", "旧金山"],
+          ["New York City", "纽约"],
+          ["New York", "纽约"],
+          ["Seattle", "西雅图"],
+          ["London", "伦敦"],
+          ["Frankfurt am Main", "法兰克福"],
+        ]);
+        const city =
+          raw.length <= 80 && !/[\x00-\x1f\x7f\u2028\u2029]/.test(raw)
+            ? cities.get(raw) || raw
+            : "";
+        return [country, city && !country.endsWith(" " + city) ? city : ""]
+          .filter(Boolean)
+          .join(" · ");
+      }
+
       async function measure() {
         if (!["🌐 主节点", "🌍 海外平台", "🐟 漏网之鱼"].includes(group))
           return show("面板参数无效");
@@ -426,13 +583,14 @@ script-providers:
         stage = before.path ? "节点请求" : "组名请求";
         const request = {
           url:
-            "https://api.ip.sb/geoip?nr=" +
+            "https://ipinfo.io/json?nr=" +
             Date.now() +
             "-" +
             Math.random().toString(36).slice(2),
           headers: {
             "X-Stash-Selected-Proxy": encodeURIComponent(before.name),
-            "User-Agent": "NetworkRules-StashTile/1.1",
+            "User-Agent": "NetworkRules-StashTile/1.2",
+            Accept: "application/json",
             "Cache-Control": "no-cache, no-store",
             Connection: "close",
           },
@@ -455,7 +613,7 @@ script-providers:
         } catch {
           return show("响应异常");
         }
-        if (!validIP(data?.ip)) return show("无有效 IP");
+        if (data?.bogon || !validIP(data?.ip)) return show("无有效 IP");
         if (before.path) {
           stage = "策略复核";
           const after = await selection();
@@ -464,12 +622,7 @@ script-providers:
           if (before.path !== after.path) return show("已切换，待重测");
         }
         stage = "结果显示";
-        const code = data.country_code;
-        const badge =
-          typeof code === "string" && /^[A-Z]{2}$/.test(code)
-            ? String.fromCodePoint(...[...code].map((c) => c.charCodeAt(0) + 127397))
-            : "IP";
-        show((before.path ? "" : "组测 ") + badge + " " + data.ip);
+        show([locationLine(data), data.ip].filter(Boolean).join("\n"));
       }
 
       setTimeout(() => show(stage + "超时"), 7500);
