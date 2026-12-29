@@ -47,6 +47,10 @@ test("the optional panel contains no routing settings and is absent from every p
   );
   for (const tile of tiles) {
     expect(tile.interval).toBe(300);
+    expect(tile).not.toHaveProperty("url");
+    expect(panel["script-providers"][tile.name].payload).not.toMatch(
+      /组测|ip\.sb|maps:\/\//i,
+    );
     expect(Object.keys(panel["script-providers"][tile.name])).toEqual([
       "payload",
     ]);
@@ -148,7 +152,8 @@ async function run(
           callback(
             options.error ? "offline" : null,
             { statusCode: options.status ?? 200 },
-            options.body ?? '{"ip":"203.0.113.9","country_code":"US"}',
+            options.body ??
+              '{"ip":"203.0.113.9","country":"US","city":"Los Angeles"}',
           );
         },
       },
@@ -159,6 +164,7 @@ async function run(
   expire();
   expect(results).toHaveLength(1);
   expect(results[0].title).toBe(tile.title);
+  expect(Object.keys(results[0]).sort()).toEqual(["content", "title"]);
   return { ...results[0], requests };
 }
 
@@ -168,7 +174,7 @@ test("three independent requests, inherited and alternate selections, encoded no
   const c = await run(
     2,
     {},
-    { body: '{"ip":"2001:db8::8","country_code":"HK"}' },
+    { body: '{"ip":"2001:db8::8","country":"HK","city":"Hong Kong"}' },
   );
   const d = await run(2, { [other]: "🟢 DIRECT" });
   const requests = [a, b, c, d].map(({ requests }) => {
@@ -179,7 +185,7 @@ test("three independent requests, inherited and alternate selections, encoded no
       timeout: 5,
     });
     expect(requests[0].url).toMatch(
-      /^https:\/\/api\.ip\.sb\/geoip\?nr=[0-9]+-[a-z0-9]+$/,
+      /^https:\/\/ipinfo\.io\/json\?nr=[0-9]+-[a-z0-9]+$/,
     );
     return requests[0];
   });
@@ -189,14 +195,14 @@ test("three independent requests, inherited and alternate selections, encoded no
       decodeURIComponent(r.headers["X-Stash-Selected-Proxy"]),
     ),
   ).toEqual(["🇺🇸 US & 01", "🇺🇸 US & 01", "香港 01", "DIRECT"]);
-  expect(a.content).toBe("🇺🇸 203.0.113.9");
-  expect(c.content).toBe("🇭🇰 2001:db8::8");
+  expect(a.content).toBe("🇺🇸 美国 · 洛杉矶\n203.0.113.9");
+  expect(c.content).toBe("🇭🇰 香港\n2001:db8::8");
 });
 
 test("failed shortcut can use read-only /proxies and still enforces locks", async () => {
   for (const controls of ["http", "http-string"] as const) {
     const result = await run(1, {}, { controls });
-    expect(result.content).toBe("🇺🇸 203.0.113.9");
+    expect(result.content).toBe("🇺🇸 美国 · 洛杉矶\n203.0.113.9");
     expect(result.requests[0].headers["X-Stash-Selected-Proxy"]).toBe(
       encodeURIComponent(defaults[us]),
     );
@@ -214,17 +220,42 @@ test("failed shortcut can use read-only /proxies and still enforces locks", asyn
   );
 });
 
-test("controller-free tiles always send their own encoded selector and mark unverified results", async () => {
+test("controller-free tiles bind each IPinfo request to its own group without retrying", async () => {
+  const examples = [
+    ["US", "Los Angeles", "🇺🇸 美国 · 洛杉矶"],
+    ["JP", "Tokyo", "🇯🇵 日本 · 东京"],
+    ["HK", "Kowloon", "🇭🇰 香港 · Kowloon"],
+  ];
   for (const [i, tile] of tiles.entries()) {
-    const result = await run(i, {}, { controls: "none" });
+    const [country, city, location] = examples[i];
+    const ip = "203.0.113." + (i + 1);
+    const result = await run(
+      i,
+      {},
+      { controls: "none", body: JSON.stringify({ country, city, ip }) },
+    );
     expect(result.requests).toHaveLength(1);
+    expect(new URL(result.requests[0].url).hostname).toBe("ipinfo.io");
     expect(result.requests[0].headers["X-Stash-Selected-Proxy"]).toBe(
       encodeURIComponent(tile.argument),
     );
-    expect(result.content).toBe("组测 🇺🇸 203.0.113.9");
+    expect(result.content).toBe(location + "\n" + ip);
     const failed = await run(i, {}, { controls: "none", error: true });
     expect(failed.requests).toHaveLength(1);
     expect(failed.content).toBe("组名请求失败");
+  }
+});
+
+test("missing or malformed IPinfo location never substitutes a node name or old city", async () => {
+  for (const [fields, expected] of [
+    [{ country: "US" }, "🇺🇸 美国\n203.0.113.9"],
+    [{ country: "JP", city: "Tokyo\n203.0.113.2" }, "🇯🇵 日本\n203.0.113.9"],
+    [{ country: "DE", city: "Berlin" }, "🇩🇪 德国 · Berlin\n203.0.113.9"],
+    [{ country: "invalid", city: null }, "203.0.113.9"],
+    [{ bogon: true }, "无有效 IP"],
+  ] as const) {
+    const body = JSON.stringify({ ip: "203.0.113.9", ...fields });
+    expect((await run(0, {}, { body })).content).toBe(expected);
   }
 });
 

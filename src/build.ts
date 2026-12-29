@@ -279,9 +279,9 @@ put(
   stringify(
     {
       name: "Network Rules · 出口检测",
-      desc: "仅供托管版叠加。每 5 分钟分别向 IP.SB 查询三个出口，直连时会显示本机公网 IP。",
+      desc: "仅供托管版叠加。每 5 分钟向 IPinfo 查询三个出口的国家或地区、城市和 IP。直连时会显示本机公网 IP。",
       tiles: probes.map(([id, group, icon, backgroundColor]) => ({
-        name: "nr-egress-v2-" + id,
+        name: "nr-egress-v3-" + id,
         argument: group,
         interval: 300,
         title: group.slice(group.indexOf(" ") + 1),
@@ -290,7 +290,7 @@ put(
         backgroundColor,
       })),
       "script-providers": Object.fromEntries(
-        probes.map(([id]) => ["nr-egress-v2-" + id, { payload }]),
+        probes.map(([id]) => ["nr-egress-v3-" + id, { payload }]),
       ),
     },
     { lineWidth: 0 },

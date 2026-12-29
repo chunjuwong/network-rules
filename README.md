@@ -19,7 +19,7 @@
 
 **Stash 可选面板** · [一键添加出口检测](https://link.stash.ws/install-override/raw.githubusercontent.com/chunjuwong/network-rules/beta/panels/stash-egress.stoverride) · [订阅地址](https://raw.githubusercontent.com/chunjuwong/network-rules/beta/panels/stash-egress.stoverride) · [使用说明](docs/stash-panel.md)
 
-单独显示主节点、海外平台、漏网之鱼三个出口的 IP 和地区。保留原来的托管分流覆写，可独立停用面板。
+通过 IPinfo 分别显示主节点、海外平台、漏网之鱼的出口国家或地区、城市和 IP。保留原来的托管分流覆写，可独立停用面板。
 
 > Beta 15 按目的域名选择业务出口。[多出口说明](docs/egress.md)列出两端 DNS 的差异与共享实时通信的限制。升级后可沿用原订阅地址。若「漏网之鱼」选了 DIRECT，未归类中继和相关本地海外 DNS 查询可能直连。
 

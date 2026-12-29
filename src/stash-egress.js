@@ -90,6 +90,61 @@ function validIP(ip) {
   );
 }
 
+function locationLine(data) {
+  const code =
+    typeof data.country === "string" ? data.country.toUpperCase() : "";
+  let country = "";
+  if (/^[A-Z]{2}$/.test(code) && code !== "ZZ") {
+    const flag = String.fromCodePoint(
+      ...[...code].map((c) => c.charCodeAt(0) + 127397),
+    );
+    const short = {
+      HK: "香港",
+      MO: "澳门",
+      TW: "台湾",
+      US: "美国",
+      JP: "日本",
+      SG: "新加坡",
+      CN: "中国",
+    };
+    let name = short[code] || code;
+    if (!short[code] && typeof Intl !== "undefined" && Intl.DisplayNames) {
+      try {
+        name =
+          new Intl.DisplayNames(["zh-Hans"], { type: "region" }).of(code) ||
+          code;
+      } catch {
+        // Keep the country code on runtimes without region names.
+      }
+    }
+    country = flag + " " + name;
+  }
+  const raw = typeof data.city === "string" ? data.city.trim() : "";
+  const cities = new Map([
+    ["Hong Kong", "香港"],
+    ["Singapore", "新加坡"],
+    ["Tokyo", "东京"],
+    ["Osaka", "大阪"],
+    ["Taipei", "台北"],
+    ["Seoul", "首尔"],
+    ["Los Angeles", "洛杉矶"],
+    ["San Jose", "圣何塞"],
+    ["San Francisco", "旧金山"],
+    ["New York City", "纽约"],
+    ["New York", "纽约"],
+    ["Seattle", "西雅图"],
+    ["London", "伦敦"],
+    ["Frankfurt am Main", "法兰克福"],
+  ]);
+  const city =
+    raw.length <= 80 && !/[\x00-\x1f\x7f\u2028\u2029]/.test(raw)
+      ? cities.get(raw) || raw
+      : "";
+  return [country, city && !country.endsWith(" " + city) ? city : ""]
+    .filter(Boolean)
+    .join(" · ");
+}
+
 async function measure() {
   if (!["🌐 主节点", "🌍 海外平台", "🐟 漏网之鱼"].includes(group))
     return show("面板参数无效");
@@ -98,13 +153,14 @@ async function measure() {
   stage = before.path ? "节点请求" : "组名请求";
   const request = {
     url:
-      "https://api.ip.sb/geoip?nr=" +
+      "https://ipinfo.io/json?nr=" +
       Date.now() +
       "-" +
       Math.random().toString(36).slice(2),
     headers: {
       "X-Stash-Selected-Proxy": encodeURIComponent(before.name),
-      "User-Agent": "NetworkRules-StashTile/1.1",
+      "User-Agent": "NetworkRules-StashTile/1.2",
+      Accept: "application/json",
       "Cache-Control": "no-cache, no-store",
       Connection: "close",
     },
@@ -127,7 +183,7 @@ async function measure() {
   } catch {
     return show("响应异常");
   }
-  if (!validIP(data?.ip)) return show("无有效 IP");
+  if (data?.bogon || !validIP(data?.ip)) return show("无有效 IP");
   if (before.path) {
     stage = "策略复核";
     const after = await selection();
@@ -136,12 +192,7 @@ async function measure() {
     if (before.path !== after.path) return show("已切换，待重测");
   }
   stage = "结果显示";
-  const code = data.country_code;
-  const badge =
-    typeof code === "string" && /^[A-Z]{2}$/.test(code)
-      ? String.fromCodePoint(...[...code].map((c) => c.charCodeAt(0) + 127397))
-      : "IP";
-  show((before.path ? "" : "组测 ") + badge + " " + data.ip);
+  show([locationLine(data), data.ip].filter(Boolean).join("\n"));
 }
 
 setTimeout(() => show(stage + "超时"), 7500);
